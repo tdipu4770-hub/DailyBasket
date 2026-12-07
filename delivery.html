@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176d3c">
+<title>DailyBasket Delivery Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6f3;color:#243128}
+header{background:#176d3c;color:white;padding:22px 17px}
+header h2{font-size:24px}
+header p{font-size:13px;margin-top:7px;color:#d8f3df}
+main{max-width:800px;margin:auto;padding:18px 15px 40px}
+.welcome{margin:8px 0 20px}
+.welcome h2{font-size:21px}
+.welcome p{color:#748074;font-size:13px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.section{background:white;border:1px solid #e5ebe4;border-radius:14px;padding:17px}
+.card span{font-size:25px}
+.card p{font-size:13px;color:#748074;margin:9px 0}
+.card strong{font-size:24px;color:#176d3c}
+.section{margin-top:18px}
+.section h3{margin-bottom:15px;font-size:18px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 7px}
+input{width:100%;padding:13px;border:1px solid #dce4dc;border-radius:9px;font-size:15px}
+button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;font-weight:bold;font-size:14px}
+.primary{width:100%;margin-top:14px}
+.secondary{background:#e9f4eb;color:#176d3c}
+.notice{font-size:13px;line-height:1.5;color:#778277;margin-top:12px}
+.result{background:#eff7ef;padding:14px;border-radius:10px;margin-top:13px;display:none;word-break:break-word}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h2>🚚 DailyBasket</h2>
+<p>Delivery Partner Dashboard</p>
+</header>
+
+<main>
+<div class="welcome">
+<h2>Hello, Delivery Partner! 👋</h2>
+<p>Manage your assigned grocery deliveries.</p>
+</div>
+
+<div class="stats">
+<div class="card"><span>📦</span><p>Assigned Orders</p><strong>0</strong></div>
+<div class="card"><span>🚚</span><p>In Transit</p><strong>0</strong></div>
+<div class="card"><span>✅</span><p>Delivered</p><strong>0</strong></div>
+<div class="card"><span>⏳</span><p>Pending</p><strong>0</strong></div>
+</div>
+
+<div class="section">
+<h3>🔎 Find Order</h3>
+<label>Enter Order ID</label>
+<input id="orderId" placeholder="Example: DB1001">
+<button class="primary" onclick="findOrder()">Find Order</button>
+<div id="orderResult" class="result"></div>
+<p class="notice">Order information will be retrieved from Firebase after connection.</p>
+</div>
+
+<div class="section">
+<h3>📷 Scan Bill QR Code</h3>
+<label>Open camera to scan QR</label>
+<div id="reader"></div>
+<button class="primary" onclick="startScanner()">Start QR Scanner</button>
+<button class="primary secondary" onclick="stopScanner()">Stop Scanner</button>
+<p class="notice">Camera access requires permission and an HTTPS website. Manual Order ID entry will also be available.</p>
+</div>
+
+<div class="section">
+<h3>📋 Delivery Information</h3>
+<div id="deliveryInfo" class="result"></div>
+<p class="notice">Customer name, phone, address and order details will appear here after Firebase connection.</p>
+</div>
+
+<div class="section">
+<h3>📦 Update Delivery Status</h3>
+<button class="primary" onclick="alert('Firebase connection is required to update order status.')">Mark as Picked Up</button>
+<button class="primary" onclick="alert('Firebase connection is required to update order status.')">Mark as Delivered</button>
+</div>
+
+<div class="section">
+<h3>📞 Customer Support</h3>
+<p class="notice">Contact the admin if you face any delivery problem or customer complaint.</p>
+</div>
+</main>
+
+<script>
+function findOrder(){
+const id=document.getElementById("orderId").value.trim();
+if(!id){alert("Please enter an Order ID.");return;}
+alert("Order ID: "+id+". Firebase connection is required to retrieve order details.");
+}
+let scanner=null;
+async function startScanner(){
+if(!window.isSecureContext){
+alert("Camera needs an HTTPS website. Please use manual Order ID for now.");
+return;
+}
+if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+alert("Camera is unavailable in this browser.");
+return;
+}
+try{
+const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+stream.getTracks().forEach(track=>track.stop());
+alert("Camera permission granted. QR scanner library will be connected next.");
+}catch(e){
+alert("Camera permission denied or unavailable. Please allow camera access.");
+}
+}
+function stopScanner(){
+if(scanner){scanner.stop();scanner=null;}
+alert("Scanner stopped.");
+}
+</script>
+</body>
+</html>
