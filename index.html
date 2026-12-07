@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16834a">
+<title>DailyBasket - Fresh Groceries</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f6f8f5;color:#202820}
+header{background:#16834a;color:white;padding:18px 16px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#d7ff9b}
+.location{font-size:12px;margin-top:8px}
+.search{margin-top:18px}
+.search input{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;outline:none}
+main{padding:18px 15px 90px;max-width:900px;margin:auto}
+.welcome{margin:8px 0 18px}
+.welcome h2{font-size:23px}
+.welcome p{color:#718071;font-size:14px;margin-top:6px}
+.banner{background:linear-gradient(120deg,#dff7dc,#effbe7);padding:23px;border-radius:17px;margin-bottom:23px}
+.banner h2{color:#176d3c;font-size:22px}
+.banner p{color:#426b4a;margin-top:8px;font-size:14px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
+.section-title h3{font-size:19px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.category{background:white;border:1px solid #e5eae3;border-radius:12px;padding:13px 17px;white-space:nowrap;font-size:14px}
+.products{background:white;border:1px dashed #d4ded2;border-radius:16px;padding:35px 15px;text-align:center}
+.products .emoji{font-size:42px}
+.products h3{margin:12px 0 7px}
+.products p{color:#7b8679;font-size:14px;line-height:1.5}
+.cart{background:#16834a;color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8ece7;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#69736a;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
+nav button.active{color:#16834a;font-weight:bold}
+nav span{font-size:20px}
+footer{text-align:center;color:#8a9388;font-size:12px;margin:25px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">Daily<span>Basket</span> 🛒</div>
+    <button class="cart" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+  <div class="location">📍 Delivering to your selected address</div>
+  <div class="search">
+    <input id="search" type="search" placeholder="🔍 Search vegetables, fruits, groceries...">
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>Hello, Welcome! 👋</h2>
+    <p>Your daily needs, delivered fresh to your doorstep.</p>
+  </section>
+
+  <section class="banner">
+    <h2>Freshness at Your Doorstep 🌿</h2>
+    <p>Shop your everyday groceries with DailyBasket.</p>
+  </section>
+
+  <div class="section-title">
+    <h3>Shop by Category</h3>
+  </div>
+
+  <div class="categories">
+    <div class="category">🥬 Vegetables</div>
+    <div class="category">🍎 Fruits</div>
+    <div class="category">🥛 Dairy</div>
+    <div class="category">🌾 Grocery</div>
+    <div class="category">🛢️ Oil</div>
+  </div>
+
+  <div class="section-title">
+    <h3>Our Products</h3>
+    <span style="font-size:12px;color:#16834a">Fresh collection</span>
+  </div>
+
+  <section class="products" id="productArea">
+    <div class="emoji">🛍️</div>
+    <h3>Products Coming Soon</h3>
+    <p>Our grocery products will appear here after the admin adds them.</p>
+  </section>
+
+  <footer>© 2026 DailyBasket. All rights reserved.</footer>
+</main>
+
+<nav>
+  <button class="active" onclick="goHome(this)">
+    <span>🏠</span>Home
+  </button>
+  <button onclick="goProducts(this)">
+    <span>🛍️</span>Shop
+  </button>
+  <button onclick="showCart()">
+    <span>🛒</span>My Cart
+  </button>
+  <button onclick="showAccount()">
+    <span>👤</span>Account
+  </button>
+  <button onclick="showOrders()">
+    <span>📦</span>My Orders
+  </button>
+</nav>
+
+<script>
+let cartCount=0;
+
+function showCart(){
+  alert("Your cart is empty. Products will be available soon!");
+}
+function showAccount(){
+  alert("Customer account and login will be connected in the next step.");
+}
+function showOrders(){
+  alert("Your orders will appear here after login.");
+}
+function goHome(btn){
+  setActive(btn);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function goProducts(btn){
+  setActive(btn);
+  document.getElementById("productArea").scrollIntoView({behavior:"smooth"});
+}
+function setActive(btn){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+</script>
+
+</body>
+</html>
