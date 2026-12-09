@@ -1,0 +1,20 @@
+{
+  "id": "/DailyBasket/#customer-app",
+  "name": "DailyBasket Customer",
+  "short_name": "DailyBasket",
+  "description": "Shop fresh groceries with DailyBasket.",
+  "start_url": "/DailyBasket/",
+  "scope": "/DailyBasket/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8f5",
+  "theme_color": "#16834a",
+  "icons": [
+    {
+      "src": "/DailyBasket/icons/customer.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
