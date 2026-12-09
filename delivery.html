@@ -30,7 +30,7 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 .secondary{background:#e9f4eb;color:#176d3c}
 .notice{font-size:13px;line-height:1.5;color:#778277;margin-top:12px}
 .result{background:#eff7ef;padding:14px;border-radius:10px;margin-top:13px;display:none;word-break:break-word}
-@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.topnav{position:sticky;top:0;z-index:20;display:none;gap:9px;align-items:center;overflow-x:auto;white-space:nowrap;padding:10px 12px;background:#fff;border-bottom:1px solid #e2eaf4;box-shadow:0 3px 12px rgba(0,0,0,.05);scrollbar-width:thin}.topnav button{flex:0 0 auto;border:1px solid #dce7f4;background:#f0f6ff;color:#174f91;border-radius:24px;padding:11px 14px;font-weight:bold;font-size:13px}.topnav button.active{background:#1684e8;color:white;border-color:#1684e8}@media(min-width:700px){.topnav{justify-content:center;overflow-x:visible;flex-wrap:wrap}}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -39,6 +39,14 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <p>Delivery Partner Dashboard</p>
 <button id="deliveryLogout" style="display:none;margin-top:12px;background:#fff;color:#176d3c">Logout</button>
 </header>
+<nav id="deliveryNav" class="topnav" aria-label="Delivery navigation">
+<button class="active" onclick="document.getElementById('deliveryDashboard').scrollIntoView({behavior:'smooth'})">⌂ Dashboard</button>
+<button onclick="document.getElementById('assignedSection').scrollIntoView({behavior:'smooth'})">📋 My Assigned Orders</button>
+<button onclick="document.getElementById('findSection').scrollIntoView({behavior:'smooth'})">🔎 Find Order</button>
+<button onclick="document.getElementById('scanSection').scrollIntoView({behavior:'smooth'})">📷 Scan QR</button>
+<button onclick="document.getElementById('infoSection').scrollIntoView({behavior:'smooth'})">📍 Delivery Info</button>
+<button onclick="document.getElementById('supportSection').scrollIntoView({behavior:'smooth'})">☎ Help & Support</button>
+<button onclick="document.getElementById('deliveryLogout').click()">↪ Logout</button></nav>
 <section id="deliveryLogin" style="max-width:440px;margin:35px auto;background:#fff;padding:22px;border-radius:16px;border:1px solid #e5ebe4">
 <h2 style="color:#176d3c;margin-bottom:8px">Delivery Partner Login</h2><p class="notice">Admin se mila email aur password enter karein.</p>
 <label for="deliveryLoginEmail">Email</label><input id="deliveryLoginEmail" type="email" autocomplete="username" placeholder="Delivery email">
@@ -51,7 +59,7 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <p>Manage your assigned grocery deliveries.</p>
 </div>
 
-<div class="section">
+<div class="section" id="assignedSection">
 <h3>📋 My Assigned Orders</h3>
 <div id="assignedOrders" class="notice">Assigned orders yahan dikhengi.</div>
 </div>
@@ -63,7 +71,7 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <div class="card"><span>⏳</span><p>Pending</p><strong>0</strong></div>
 </div>
 
-<div class="section">
+<div class="section" id="findSection">
 <h3>🔎 Find Order</h3>
 <label>Enter Order ID</label>
 <input id="orderId" placeholder="Example: DB1001">
@@ -72,7 +80,7 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <p class="notice">Order information will be retrieved from Firebase after connection.</p>
 </div>
 
-<div class="section">
+<div class="section" id="scanSection">
 <h3>📷 Scan Bill QR Code</h3>
 <label>Open camera to scan QR</label>
 <div id="reader"></div>
@@ -81,7 +89,7 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <p class="notice">Camera access requires permission and an HTTPS website. Manual Order ID entry will also be available.</p>
 </div>
 
-<div class="section">
+<div class="section" id="infoSection">
 <h3>📋 Delivery Information</h3>
 <div id="deliveryInfo" class="result"></div>
 <p class="notice">Customer name, phone, address and order details will appear here after Firebase connection.</p>
@@ -93,7 +101,7 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <button class="primary" onclick="alert('Firebase connection is required to update order status.')">Mark as Delivered</button>
 </div>
 
-<div class="section">
+<div class="section" id="supportSection">
 <h3>📞 Customer Support</h3>
 <p class="notice">Contact the admin if you face any delivery problem or customer complaint.</p>
 </div>
@@ -138,8 +146,8 @@ const auth=getAuth(deliveryFirebaseApp);
 import {getFirestore,doc,getDoc,collection,query,where,getDocs,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const deliveryDb=getFirestore(deliveryFirebaseApp);
 const login=document.getElementById("deliveryLogin"),dash=document.getElementById("deliveryDashboard"),msg=document.getElementById("deliveryLoginMessage"),logout=document.getElementById("deliveryLogout");let currentDeliveryUser=null;
-async function verifyDelivery(user){const snap=await getDoc(doc(deliveryDb,"Users",user.uid));if(!snap.exists()||snap.data().role!=="delivery"||snap.data().blocked===true){await signOut(auth);login.style.display="block";dash.style.display="none";msg.textContent="Yeh active Delivery Partner account nahi hai. Admin se sampark karein.";return false}login.style.display="none";dash.style.display="block";logout.style.display="inline-block";currentDeliveryUser=user;document.querySelector(".welcome h2").textContent="Hello, "+(snap.data().name||"Delivery Partner")+"! 👋";await loadAssignedOrders();return true}
-onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.style.display="none";logout.style.display="none";return}try{await verifyDelivery(user)}catch(e){msg.textContent="Account verify nahi hua: "+(e.message||e.code)}});
+async function verifyDelivery(user){const snap=await getDoc(doc(deliveryDb,"Users",user.uid));if(!snap.exists()||snap.data().role!=="delivery"||snap.data().blocked===true){await signOut(auth);login.style.display="block";dash.style.display="none";msg.textContent="Yeh active Delivery Partner account nahi hai. Admin se sampark karein.";return false}login.style.display="none";dash.style.display="block";document.getElementById("deliveryNav").style.display="flex";logout.style.display="inline-block";currentDeliveryUser=user;document.querySelector(".welcome h2").textContent="Hello, "+(snap.data().name||"Delivery Partner")+"! 👋";await loadAssignedOrders();return true}
+onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.style.display="none";document.getElementById("deliveryNav").style.display="none";logout.style.display="none";return}try{await verifyDelivery(user)}catch(e){msg.textContent="Account verify nahi hua: "+(e.message||e.code)}});
 document.getElementById("deliveryLoginBtn").addEventListener("click",async()=>{const email=document.getElementById("deliveryLoginEmail").value.trim(),password=document.getElementById("deliveryLoginPassword").value;if(!email||!password){msg.textContent="Email aur password bhariye.";return}msg.textContent="Login ho raha hai…";try{const c=await signInWithEmailAndPassword(auth,email,password);await verifyDelivery(c.user)}catch(e){msg.textContent=e.code==="auth/invalid-credential"?"Email ya password galat hai.":(e.message||e.code)}});
 async function loadAssignedOrders(){const box=document.getElementById("assignedOrders");if(!currentDeliveryUser)return;try{const q=query(collection(deliveryDb,"Orders"),where("deliveryBoyId","==",currentDeliveryUser.uid));const snap=await getDocs(q);const rows=snap.docs.map(x=>({id:x.id,...x.data()}));box.innerHTML=rows.length?rows.map(o=>'<div style="padding:12px 0;border-bottom:1px solid #e5ebe4"><b>Order '+esc(o.id)+'</b><p>'+esc(o.customerName||"Customer")+' · '+esc(o.phone||"")+'</p><p>'+esc(o.address||"")+', '+esc(o.pincode||"")+'</p><p>Items: '+(o.items||[]).map(i=>esc(i.name)+' × '+esc(i.quantityLabel||i.quantity||"")).join(", ")+'</p><p><b>Total: ₹'+Number(o.total||0).toFixed(2)+'</b> · '+esc(o.status||"New")+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button data-delivery-status="'+esc(o.id)+'" data-next-status="Out for Delivery">Mark Out for Delivery</button><button class="secondary" data-delivery-status="'+esc(o.id)+'" data-next-status="Delivered">Mark Delivered</button></div></div>').join(""):"Abhi aapko koi order assign nahi hua hai.";box.querySelectorAll("[data-delivery-status]").forEach(b=>b.addEventListener("click",async()=>{try{await updateDoc(doc(deliveryDb,"Orders",b.dataset.deliveryStatus),{status:b.dataset.nextStatus,deliveryUpdatedAt:serverTimestamp()});await loadAssignedOrders()}catch(e){alert("Status update nahi hua: "+(e.message||e.code))}}));}catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code)}}function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 logout.addEventListener("click",()=>{currentDeliveryUser=null;signOut(auth)});
