@@ -30,16 +30,19 @@ input,select{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;
 .notice{font-size:13px;color:#718071;line-height:1.5;margin-top:12px}
 .status{display:inline-block;background:#fff3d9;color:#966515;padding:5px 9px;border-radius:20px;font-size:11px}
 @media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.menu{grid-template-columns:repeat(4,1fr)}}
+
+#loginPanel{max-width:440px;margin:35px auto;padding:22px;background:white;border-radius:14px;border:1px solid #e7ece7}#loginPanel h2{margin-bottom:8px}#loginPanel p{font-size:13px;color:#718071;line-height:1.5}#loginPanel input{margin-top:12px}#loginMessage{margin-top:12px;color:#a33;font-size:13px}#adminApp{display:none}#logoutBtn{float:right;border:1px solid #d8f3df;background:transparent;color:white;border-radius:8px;padding:8px 12px}
 </style>
 </head>
 <body>
 
 <header>
-<h2>🛒 DailyBasket</h2>
+<button id="logoutBtn" style="display:none">Logout</button><h2>🛒 DailyBasket</h2>
 <p>Admin Management Dashboard</p>
 </header>
 
-<main class="container">
+<section id="loginPanel"><h2>Admin Login</h2><p>Only the registered administrator can access this panel.</p><form id="adminLoginForm"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required value="tdipu4770@gmail.com"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="btn" type="submit">Login Securely</button></form><p id="loginMessage" role="status"></p></section>
+<div id="adminApp"><main class="container">
 <div class="heading">
 <h2>Welcome, Admin 👋</h2>
 <p>Manage your grocery business from one place.</p>
@@ -135,7 +138,7 @@ input,select{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;
 <p class="notice">Delivery pincodes, business settings and account permissions will be configured here.</p>
 </div>
 
-</main>
+</main></div>
 
 <script>
 function openSection(id){
@@ -157,6 +160,30 @@ alert("Preview added. Firebase saving is not connected yet.");
 document.getElementById("productName").value="";
 document.getElementById("price").value="";
 }
+</script>
+<script type="module">
+import { auth } from "./firebase.js";
+import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const ADMIN_UID = "alx1VLQ6eFc2CNxF74ujZZEeioD2";
+const loginPanel=document.getElementById("loginPanel");
+const adminApp=document.getElementById("adminApp");
+const loginMessage=document.getElementById("loginMessage");
+const logoutBtn=document.getElementById("logoutBtn");
+function showAdmin(){loginPanel.style.display="none";adminApp.style.display="block";logoutBtn.style.display="inline-block";}
+function showLogin(message=""){loginPanel.style.display="block";adminApp.style.display="none";logoutBtn.style.display="none";loginMessage.textContent=message;}
+onAuthStateChanged(auth,async user=>{
+ if(!user){showLogin();return;}
+ if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return;}
+ showAdmin();
+});
+document.getElementById("adminLoginForm").addEventListener("submit",async e=>{
+ e.preventDefault();loginMessage.textContent="Signing in…";
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ try{const credential=await signInWithEmailAndPassword(auth,email,password);if(credential.user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");}}
+ catch(error){loginMessage.textContent=error.code==="auth/invalid-credential"?"Email or password is incorrect.":error.message;}
+});
+logoutBtn.addEventListener("click",()=>signOut(auth));
 </script>
 </body>
 </html>
