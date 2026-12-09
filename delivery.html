@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#176d3c">
 <title>DailyBasket Delivery Panel</title>
+<link rel="manifest" href="/DailyBasket/manifest-delivery.json">
+<link rel="icon" href="/DailyBasket/icons/delivery.svg" type="image/svg+xml">
+<meta name="description" content="DailyBasket delivery partner app for assigned grocery orders.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DB Delivery">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f6f3;color:#243128}
@@ -160,5 +164,14 @@ onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.
 document.getElementById("deliveryLoginBtn").addEventListener("click",async()=>{const email=document.getElementById("deliveryLoginEmail").value.trim(),password=document.getElementById("deliveryLoginPassword").value;if(!email||!password){msg.textContent="Email aur password bhariye.";return}msg.textContent="Login ho raha hai…";try{const c=await signInWithEmailAndPassword(auth,email,password);await verifyDelivery(c.user)}catch(e){msg.textContent=e.code==="auth/invalid-credential"?"Email ya password galat hai.":(e.message||e.code)}});
 async function loadAssignedOrders(){const box=document.getElementById("assignedOrders");if(!currentDeliveryUser)return;try{const q=query(collection(deliveryDb,"Orders"),where("deliveryBoyId","==",currentDeliveryUser.uid));const snap=await getDocs(q);const rows=snap.docs.map(x=>({id:x.id,...x.data()}));box.innerHTML=rows.length?rows.map(o=>'<div style="padding:12px 0;border-bottom:1px solid #e5ebe4"><b>Order '+esc(o.id)+'</b><p>'+esc(o.customerName||"Customer")+' · '+esc(o.phone||"")+'</p><p>'+esc(o.address||"")+', '+esc(o.pincode||"")+'</p><p>Items: '+(o.items||[]).map(i=>esc(i.name)+' × '+esc(i.quantityLabel||i.quantity||"")).join(", ")+'</p><p><b>Total: ₹'+Number(o.total||0).toFixed(2)+'</b> · '+esc(o.status||"New")+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a href="tel:'+esc(String(o.phone||"").replace(/[^0-9+]/g,""))+'" style="display:inline-block;text-decoration:none;border-radius:9px;padding:13px;background:#176d3c;color:white;font-weight:bold;font-size:14px">📞 Call Customer</a><button data-delivery-status="'+esc(o.id)+'" data-next-status="Out for Delivery">Mark Out for Delivery</button><button class="secondary" data-delivery-status="'+esc(o.id)+'" data-next-status="Delivered">Mark Delivered</button></div></div>').join(""):"Abhi aapko koi order assign nahi hua hai.";box.querySelectorAll("[data-delivery-status]").forEach(b=>b.addEventListener("click",async()=>{try{await updateDoc(doc(deliveryDb,"Orders",b.dataset.deliveryStatus),{status:b.dataset.nextStatus,deliveryUpdatedAt:serverTimestamp()});await loadAssignedOrders()}catch(e){alert("Status update nahi hua: "+(e.message||e.code))}}));}catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code)}}function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 logout.addEventListener("click",()=>{currentDeliveryUser=null;signOut(auth)});
-</script></body>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/DailyBasket/sw.js", {scope:"/DailyBasket/"})
+      .catch(error => console.log("DailyBasket offline support registration failed:", error));
+  });
+}
+</script>
+</body>
 </html>
