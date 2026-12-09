@@ -1,0 +1,20 @@
+{
+  "id": "/DailyBasket/#delivery-app",
+  "name": "DailyBasket Delivery",
+  "short_name": "DB Delivery",
+  "description": "DailyBasket delivery partner app.",
+  "start_url": "/DailyBasket/delivery.html",
+  "scope": "/DailyBasket/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f3",
+  "theme_color": "#176d3c",
+  "icons": [
+    {
+      "src": "/DailyBasket/icons/delivery.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
