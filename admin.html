@@ -15,10 +15,16 @@
 <div class="section" id="settings"><h3>⚙️ Settings</h3><p class="notice">Delivery pincodes and business settings next setup mein configure karenge.</p></div>
 </main></div>
 <script>function openSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}</script>
+<script>
+window.addEventListener("error",function(e){var m=document.getElementById("loginMessage");if(m)m.textContent="Admin script error: "+(e.message||"JavaScript load failed");});
+window.addEventListener("unhandledrejection",function(e){var m=document.getElementById("loginMessage");if(m)m.textContent="Admin login error: "+(e.reason&&e.reason.message||e.reason||"Request failed");});
+setTimeout(function(){var f=document.getElementById("adminLoginForm"),m=document.getElementById("loginMessage");if(f&&!f.dataset.ready&&m&&!m.textContent)m.textContent="Login system load nahi hua. Page refresh karke dobara try karein."},2500);
+</script>
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {collection,addDoc,getDocs,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+document.getElementById("adminLoginForm").dataset.ready="true";
 const ADMIN_UID="alx1VLQ6eFc2CNxF74ujZZEeioD2",loginPanel=document.getElementById("loginPanel"),adminApp=document.getElementById("adminApp"),loginMessage=document.getElementById("loginMessage"),logoutBtn=document.getElementById("logoutBtn");
 let cachedOrders=[];
 function showAdmin(){loginPanel.style.display="none";adminApp.style.display="block";logoutBtn.style.display="inline-block";loadDashboard()}
