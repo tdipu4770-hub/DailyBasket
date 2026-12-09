@@ -1,274 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#16834a">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#16834a">
 <title>DailyBasket - Fresh Groceries</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f6f8f5;color:#202820}
-header{background:#16834a;color:white;padding:18px 16px}
-.top{display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:25px;font-weight:800}
-.logo span{color:#d7ff9b}
-.location{font-size:12px;margin-top:8px}
-.search{margin-top:18px}
-.search input{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;outline:none}
-main{padding:18px 15px 90px;max-width:900px;margin:auto}
-.welcome{margin:8px 0 18px}
-.welcome h2{font-size:23px}
-.welcome p{color:#718071;font-size:14px;margin-top:6px}
-.banner{background:linear-gradient(120deg,#dff7dc,#effbe7);padding:23px;border-radius:17px;margin-bottom:23px}
-.banner h2{color:#176d3c;font-size:22px}
-.banner p{color:#426b4a;margin-top:8px;font-size:14px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
-.section-title h3{font-size:19px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
-.category{background:white;border:1px solid #e5eae3;border-radius:12px;padding:13px 17px;white-space:nowrap;font-size:14px}
-.products{background:white;border:1px dashed #d4ded2;border-radius:16px;padding:35px 15px;text-align:center}
-.products .emoji{font-size:42px}
-.products h3{margin:12px 0 7px}
-.products p{color:#7b8679;font-size:14px;line-height:1.5}
-.cart{background:#16834a;color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:bold}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8ece7;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:none;color:#69736a;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button.active{color:#16834a;font-weight:bold}
-nav span{font-size:20px}
-footer{text-align:center;color:#8a9388;font-size:12px;margin:25px 0}
-#accountPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:20;overflow:auto;padding:20px 12px}
-.accountCard{max-width:460px;margin:25px auto;background:white;border-radius:16px;padding:22px;box-shadow:0 10px 35px #0002}
-.accountCard h2{font-size:21px;margin-bottom:8px;color:#176d3c}
-.accountCard p{font-size:13px;color:#687568;line-height:1.5;margin-bottom:12px}
-.accountCard label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
-.accountCard input{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;font-size:15px}
-.accountBtn{width:100%;padding:13px;border:0;border-radius:9px;background:#16834a;color:white;font-weight:bold;margin-top:14px;font-size:15px}
-.secondaryBtn{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;background:white;color:#344334;font-weight:bold;margin-top:10px}
-#accountMessage{margin-top:12px;color:#a33;white-space:pre-wrap}
-#profileArea{display:none}
-#recaptcha-container{margin-top:12px;min-height:10px}
-.smallNote{font-size:12px!important;color:#7b8679!important;margin-top:10px}
-</style>
-</head>
-<body>
-<header>
-  <div class="top">
-    <div class="logo">Daily<span>Basket</span> 🛒</div>
-    <button class="cart" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button>
-  </div>
-  <div class="location">📍 Delivering to your selected address</div>
-  <div class="search"><input id="search" type="search" placeholder="🔍 Search vegetables, fruits, groceries..."></div>
-</header>
-<main>
-  <section class="welcome"><h2>Hello, Welcome! 👋</h2><p>Your daily needs, delivered fresh to your doorstep.</p></section>
-  <section class="banner"><h2>Freshness at Your Doorstep 🌿</h2><p>Shop your everyday groceries with DailyBasket.</p></section>
-  <div class="section-title"><h3>Shop by Category</h3></div>
-  <div class="categories">
-    <div class="category">🥬 Vegetables</div><div class="category">🍎 Fruits</div><div class="category">🥛 Dairy</div><div class="category">🌾 Grocery</div><div class="category">🛢️ Oil</div>
-  </div>
-  <div class="section-title"><h3>Our Products</h3><span style="font-size:12px;color:#16834a">Fresh collection</span></div>
-  <section class="products" id="productArea"><div class="emoji">🛍️</div><h3>Products Coming Soon</h3><p>Our grocery products will appear here after the admin adds them.</p></section>
-  <footer>© 2026 DailyBasket. All rights reserved.</footer>
-</main>
-<nav>
-  <button class="active" onclick="goHome(this)"><span>🏠</span>Home</button>
-  <button onclick="goProducts(this)"><span>🛍️</span>Shop</button>
-  <button onclick="showCart()"><span>🛒</span>My Cart</button>
-  <button onclick="showAccount()"><span>👤</span>Account</button>
-  <button onclick="showOrders()"><span>📦</span>My Orders</button>
-</nav>
-
-<section id="accountPanel">
-  <div class="accountCard">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-      <h2>DailyBasket Account</h2><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closeAccount()">Close</button>
-    </div>
-    <div id="phoneArea">
-      <p>Apna mobile number daaliye. OTP verify hone ke baad account ban jayega. Agli baar isi browser mein dobara OTP ki zaroorat nahi hogi.</p>
-      <label for="phoneInput">Mobile Number</label>
-      <input id="phoneInput" type="tel" inputmode="numeric" placeholder="+91 9876543210" autocomplete="tel">
-      <div id="recaptcha-container"></div>
-      <button class="accountBtn" id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
-      <div id="otpArea" style="display:none">
-        <label for="otpInput">OTP</label>
-        <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP">
-        <button class="accountBtn" onclick="verifyOtp()">Verify OTP</button>
-      </div>
-    </div>
-    <div id="profileArea">
-      <p id="signedInText">Your verified account details.</p>
-      <label for="profileName">Full Name</label><input id="profileName" type="text" autocomplete="name" placeholder="Your full name">
-      <label for="profilePhone">Verified Mobile Number</label><input id="profilePhone" type="tel" readonly>
-      <label for="profileAddress">Full Address</label><input id="profileAddress" type="text" autocomplete="street-address" placeholder="House, street, area">
-      <label for="profilePincode">Pincode</label><input id="profilePincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit pincode">
-      <button class="accountBtn" onclick="saveProfile()">Save Details</button>
-      <button class="secondaryBtn" onclick="logoutCustomer()">Logout</button>
-      <p class="smallNote">Mobile number badalne ke liye naye number ka OTP verification alag se karna hoga. Profile mein abhi naam aur address edit kar sakte hain.</p>
-    </div>
-    <p id="accountMessage" role="status"></p>
-  </div>
-</section>
-
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f6f8f5;color:#202820}header{background:#16834a;color:white;padding:18px 16px}.top{display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:800}.logo span{color:#d7ff9b}.location{font-size:12px;margin-top:8px}.search{margin-top:18px}.search input{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px}main{padding:18px 15px 100px;max-width:900px;margin:auto}.welcome{margin:8px 0 18px}.welcome h2{font-size:23px}.welcome p{color:#718071;font-size:14px;margin-top:6px}.banner{background:linear-gradient(120deg,#dff7dc,#effbe7);padding:23px;border-radius:17px;margin-bottom:23px}.banner h2{color:#176d3c;font-size:22px}.banner p{color:#426b4a;margin-top:8px;font-size:14px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}.section-title h3{font-size:19px}.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}.category{background:white;border:1px solid #e5eae3;border-radius:12px;padding:13px 17px;white-space:nowrap;font-size:14px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:white;border:1px solid #e5eae3;border-radius:14px;padding:12px;min-width:0}.product img{width:100%;height:115px;object-fit:cover;border-radius:10px;background:#f0f4ef}.product .emoji{height:115px;display:grid;place-items:center;font-size:42px;background:#f0f4ef;border-radius:10px}.product h4{margin:9px 0 5px;font-size:15px}.muted{font-size:12px;color:#718071}.price{font-weight:bold;color:#176d3c;margin:8px 0}.product button,.action{border:0;background:#16834a;color:white;border-radius:9px;padding:10px 12px;font-weight:bold}.product button{width:100%}.empty{background:white;border:1px dashed #d4ded2;border-radius:16px;padding:30px 15px;text-align:center;grid-column:1/-1}.empty .emoji{font-size:38px}.empty p{color:#7b8679;font-size:14px;margin-top:8px;line-height:1.5}.cart{background:#16834a;color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:bold}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8ece7;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:#69736a;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}nav button.active{color:#16834a;font-weight:bold}nav span{font-size:20px}footer{text-align:center;color:#8a9388;font-size:12px;margin:25px 0}#accountPanel,#cartPanel,#ordersPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:20;overflow:auto;padding:20px 12px}.accountCard{max-width:500px;margin:25px auto;background:white;border-radius:16px;padding:22px;box-shadow:0 10px 35px #0002}.accountCard h2{font-size:21px;margin-bottom:8px;color:#176d3c}.accountCard p{font-size:13px;color:#687568;line-height:1.5;margin-bottom:12px}.accountCard label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}.accountCard input{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;font-size:15px}.accountBtn{width:100%;padding:13px;border:0;border-radius:9px;background:#16834a;color:white;font-weight:bold;margin-top:14px;font-size:15px}.secondaryBtn{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;background:white;color:#344334;font-weight:bold;margin-top:10px}#accountMessage,#shopMessage{margin-top:12px;color:#a33;white-space:pre-wrap;font-size:13px}#profileArea{display:none}#recaptcha-container{margin-top:12px;min-height:10px}.smallNote{font-size:12px!important;color:#7b8679!important;margin-top:10px}.cartLine,.orderLine{padding:12px 0;border-bottom:1px solid #edf0eb;font-size:14px}.qtyRow{display:flex;align-items:center;gap:9px;margin-top:8px}.qtyRow button{border:1px solid #dce4dc;background:white;border-radius:7px;padding:5px 10px}.closeRow{display:flex;justify-content:space-between;align-items:center;gap:12px}.total{font-size:18px;font-weight:bold;color:#176d3c;margin-top:16px}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="top"><div class="logo">Daily<span>Basket</span> 🛒</div><button class="cart" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button></div><div class="location">📍 Delivering fresh groceries to your doorstep</div><div class="search"><input id="search" type="search" placeholder="🔍 Search vegetables, fruits, groceries..." oninput="renderProducts()"></div></header>
+<main><section class="welcome"><h2>Hello, Welcome! 👋</h2><p>Your daily needs, delivered fresh to your doorstep.</p></section><section class="banner"><h2>Freshness at Your Doorstep 🌿</h2><p>Shop your everyday groceries with DailyBasket.</p></section><div class="section-title"><h3>Shop by Category</h3></div><div class="categories"><div class="category">🥬 Vegetables</div><div class="category">🍎 Fruits</div><div class="category">🥛 Dairy</div><div class="category">🌾 Grocery</div><div class="category">🛢️ Oil</div></div><div class="section-title"><h3>Our Products</h3><span style="font-size:12px;color:#16834a">Fresh collection</span></div><section class="products" id="productArea"><div class="empty"><div class="emoji">🛍️</div><h3>Loading Products…</h3><p>Admin ke add kiye products yahan dikhengi.</p></div></section><p id="shopMessage" role="status"></p><footer>© 2026 DailyBasket. All rights reserved.</footer></main>
+<nav><button class="active" onclick="goHome(this)"><span>🏠</span>Home</button><button onclick="goProducts(this)"><span>🛍️</span>Shop</button><button onclick="showCart()"><span>🛒</span>My Cart</button><button onclick="showAccount()"><span>👤</span>Account</button><button onclick="showOrders()"><span>📦</span>My Orders</button></nav>
+<section id="accountPanel"><div class="accountCard"><div class="closeRow"><h2>DailyBasket Account</h2><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('accountPanel')">Close</button></div><div id="phoneArea"><p>Apna mobile number daaliye. OTP verify hone ke baad account ban jayega. Agli baar isi browser mein dobara OTP ki zaroorat nahi hogi.</p><label for="phoneInput">Mobile Number</label><input id="phoneInput" type="tel" inputmode="tel" placeholder="+91 9876543210" autocomplete="tel"><div id="recaptcha-container"></div><button class="accountBtn" id="sendOtpBtn" onclick="sendOtp()">Send OTP</button><div id="otpArea" style="display:none"><label for="otpInput">OTP</label><input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP"><button class="accountBtn" onclick="verifyOtp()">Verify OTP</button></div></div><div id="profileArea"><p id="signedInText">Your verified account details.</p><label for="profileName">Full Name</label><input id="profileName" type="text" autocomplete="name" placeholder="Your full name"><label for="profilePhone">Verified Mobile Number</label><input id="profilePhone" type="tel" readonly><label for="profileAddress">Full Address</label><input id="profileAddress" type="text" autocomplete="street-address" placeholder="House, street, area"><label for="profilePincode">Pincode</label><input id="profilePincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit pincode"><button class="accountBtn" onclick="saveProfile()">Save Details</button><button class="secondaryBtn" onclick="logoutCustomer()">Logout</button><p class="smallNote">Phone number badalne ke liye naye number ka OTP verification alag se karna hoga.</p></div><p id="accountMessage" role="status"></p></div></section>
+<section id="cartPanel"><div class="accountCard"><div class="closeRow"><h2>🛒 My Cart</h2><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('cartPanel')">Close</button></div><div id="cartItems"></div><div class="total" id="cartTotal">Total: ₹0</div><button class="accountBtn" onclick="placeOrder()">Place Order</button><p id="cartMessage" role="status"></p></div></section>
+<section id="ordersPanel"><div class="accountCard"><div class="closeRow"><h2>📦 My Orders</h2><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('ordersPanel')">Close</button></div><div id="ordersList">Login karke apne orders dekhiye.</div></div></section>
 <script>
-function showCart(){alert("Your cart is empty. Products will be available soon!");}
-function showOrders(){alert("Your orders will appear here after login.");}
-function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"});}
-function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"});}
-function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");}
-function showAccount(){document.getElementById("accountPanel").style.display="block";}
-function closeAccount(){document.getElementById("accountPanel").style.display="none";}
+let products=[];let cart={};let activeNav=null;
+function showAccount(){document.getElementById("accountPanel").style.display="block"}function closePanel(id){document.getElementById(id).style.display="none"}function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"})}function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+function renderProducts(){const area=document.getElementById("productArea");const term=(document.getElementById("search").value||"").toLowerCase();const list=products.filter(p=>(p.name||"").toLowerCase().includes(term)||(p.category||"").toLowerCase().includes(term));if(!list.length){area.innerHTML='<div class="empty"><div class="emoji">🛍️</div><h3>No products found</h3><p>Admin abhi products add kar sakte hain.</p></div>';return}area.innerHTML=list.map(p=>'<article class="product">'+(p.imageUrl?'<img src="'+escapeAttr(p.imageUrl)+'" alt="">':'<div class="emoji">🛒</div>')+'<h4>'+escapeHtml(p.name)+'</h4><div class="muted">'+escapeHtml(p.category||"Grocery")+'</div><div class="price">₹'+Number(p.price).toFixed(2)+' / '+escapeHtml(p.unit||"Piece")+'</div><button onclick="addToCart(\''+p.id+'\')">Add to Cart</button></article>').join("")}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function escapeAttr(s){return escapeHtml(s)}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart[id]=(cart[id]||0)+1;updateCartCount();document.getElementById("shopMessage").textContent=p.name+" cart mein add ho gaya."}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return Object.entries(cart).reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p?Number(p.price)*q:0)},0)}
+function showCart(){document.getElementById("cartPanel").style.display="block";renderCart()}
+function renderCart(){const box=document.getElementById("cartItems");const rows=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);if(!p)return "";return '<div class="cartLine"><b>'+escapeHtml(p.name)+'</b><div>₹'+Number(p.price).toFixed(2)+' / '+escapeHtml(p.unit)+'</div><div class="qtyRow"><button onclick="changeQty(\''+id+'\',-1)">−</button><b>'+q+' '+escapeHtml(p.unit)+'</b><button onclick="changeQty(\''+id+'\',1)">+</button><button onclick="removeItem(\''+id+'\')">Remove</button></div></div>'}).join("");box.innerHTML=rows||'<p class="muted">Aapka cart abhi khaali hai.</p>';document.getElementById("cartTotal").textContent="Total: ₹"+cartTotal().toFixed(2);document.getElementById("cartMessage").textContent=""}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCartCount();renderCart()}function removeItem(id){delete cart[id];updateCartCount();renderCart()}
+async function placeOrder(){const msg=document.getElementById("cartMessage");if(!auth.currentUser){msg.textContent="Order karne ke liye pehle Account mein mobile OTP verify kijiye.";showAccount();return}const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,lineTotal:Number(p.price)*q}:null}).filter(Boolean);if(!items.length){msg.textContent="Cart khaali hai.";return}const profileSnap=await getDoc(doc(db,"Users",auth.currentUser.uid));if(!profileSnap.exists()){msg.textContent="Pehle profile details save kijiye.";return}const profile=profileSnap.data();if(!profile.name||!profile.address||!/^\d{6}$/.test(profile.pincode||"")){msg.textContent="Order se pehle Account mein naam, address aur pincode save kijiye.";showAccount();return}try{msg.textContent="Order place ho raha hai…";const total=items.reduce((s,x)=>s+x.lineTotal,0);const order={customerId:auth.currentUser.uid,customerName:profile.name,phone:auth.currentUser.phoneNumber,address:profile.address,pincode:profile.pincode,items,total,status:"New",createdAt:serverTimestamp()};const ref=await addDoc(collection(db,"Orders"),order);cart={};updateCartCount();renderCart();msg.textContent="Order successfully place ho gaya! Order ID: "+ref.id}catch(e){msg.textContent="Order place nahi hua: "+(e.message||e.code)}}
+async function showOrders(){document.getElementById("ordersPanel").style.display="block";const box=document.getElementById("ordersList");if(!auth.currentUser){box.textContent="Apne orders dekhne ke liye pehle Account mein login kijiye.";return}box.textContent="Orders load ho rahe hain…";try{const q=query(collection(db,"Orders"),where("customerId","==",auth.currentUser.uid));const snap=await getDocs(q);if(snap.empty){box.textContent="Abhi koi order nahi hai.";return}const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));box.innerHTML=rows.map(o=>'<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: '+escapeHtml(o.status||"New")+'</div><div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+(o.items||[]).map(i=>escapeHtml(i.name)+" × "+i.quantity+" "+escapeHtml(i.unit)).join(", ")+'</div></div>').join("")}catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code)}}
 </script>
-
 <script type="module">
-import { auth, db } from "./firebase.js";
-import { RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-let confirmationResult = null;
-let recaptchaVerifier = null;
-let currentProfileRef = null;
-
-const message = document.getElementById("accountMessage");
-const phoneArea = document.getElementById("phoneArea");
-const profileArea = document.getElementById("profileArea");
-
-function showMessage(text, isError=true) {
-  message.style.color = isError ? "#a33" : "#176d3c";
-  message.textContent = text;
-}
-
-function setupRecaptcha() {
-  if (recaptchaVerifier) return;
-  recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
-}
-
-async function sendOtp() {
-  message.textContent = "";
-  const raw = document.getElementById("phoneInput").value.trim().replace(/[\s()-]/g, "");
-  const phone = raw.startsWith("+") ? raw : "+91" + raw;
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    showMessage("Sahi mobile number country code ke saath daaliye. India ke liye +91.");
-    return;
-  }
-  try {
-    setupRecaptcha();
-    document.getElementById("sendOtpBtn").disabled = true;
-    showMessage("OTP bheja ja raha hai...", false);
-    confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
-    document.getElementById("otpArea").style.display = "block";
-    showMessage("OTP bhej diya gaya hai. SMS check kijiye.", false);
-  } catch (error) {
-    showMessage("OTP nahi bheja ja saka: " + (error.message || error.code));
-    if (recaptchaVerifier) { try { recaptchaVerifier.clear(); } catch(e) {} recaptchaVerifier = null; }
-  } finally {
-    document.getElementById("sendOtpBtn").disabled = false;
-  }
-}
-
-async function verifyOtp() {
-  const code = document.getElementById("otpInput").value.trim();
-  if (!confirmationResult || !/^\d{6}$/.test(code)) {
-    showMessage("SMS mein aaya hua 6-digit OTP daaliye.");
-    return;
-  }
-  try {
-    showMessage("OTP verify ho raha hai...", false);
-    await confirmationResult.confirm(code);
-    showMessage("Mobile number verify ho gaya.", false);
-  } catch (error) {
-    showMessage("OTP verify nahi hua: " + (error.message || error.code));
-  }
-}
-
-async function loadProfile(user) {
-  phoneArea.style.display = "none";
-  profileArea.style.display = "block";
-  currentProfileRef = doc(db, "Users", user.uid);
-  document.getElementById("profilePhone").value = user.phoneNumber || "";
-  const snap = await getDoc(currentProfileRef);
-  if (!snap.exists()) {
-    const data = {
-      phone: user.phoneNumber,
-      role: "customer",
-      blocked: false,
-      name: "",
-      address: "",
-      pincode: ""
-    };
-    await setDoc(currentProfileRef, data);
-    document.getElementById("signedInText").textContent = "Mobile verified! Ab apni delivery details bhariye.";
-    showMessage("Mobile verify ho gaya. Apni details save kijiye.", false);
-  } else {
-    const data = snap.data();
-    if (data.blocked === true) {
-      await signOut(auth);
-      showMessage("Aapka account blocked hai. Admin se sampark kijiye.");
-      return;
-    }
-    if (data.role !== "customer") {
-      await signOut(auth);
-      showMessage("Yeh customer account nahi hai.");
-      return;
-    }
-    document.getElementById("profileName").value = data.name || "";
-    document.getElementById("profileAddress").value = data.address || "";
-    document.getElementById("profilePincode").value = data.pincode || "";
-    document.getElementById("signedInText").textContent = "Welcome back! Aapki details yahan edit ho sakti hain.";
-    showMessage("Aap login hain. Details update kar sakte hain.", false);
-  }
-}
-
-async function saveProfile() {
-  if (!auth.currentUser || !currentProfileRef) {
-    showMessage("Pehle mobile OTP verify kijiye.");
-    return;
-  }
-  const name = document.getElementById("profileName").value.trim();
-  const address = document.getElementById("profileAddress").value.trim();
-  const pincode = document.getElementById("profilePincode").value.trim();
-  if (!name || !address || !/^\d{6}$/.test(pincode)) {
-    showMessage("Naam, poora address aur sahi 6-digit pincode bhariye.");
-    return;
-  }
-  try {
-    await updateDoc(currentProfileRef, { name, address, pincode });
-    showMessage("Aapki details save ho gayi hain.", false);
-  } catch (error) {
-    showMessage("Details save nahi hui: " + (error.message || error.code));
-  }
-}
-
-async function logoutCustomer() {
-  await signOut(auth);
-  phoneArea.style.display = "block";
-  profileArea.style.display = "none";
-  document.getElementById("otpArea").style.display = "none";
-  document.getElementById("otpInput").value = "";
-  confirmationResult = null;
-  showMessage("Aap logout ho gaye hain.", false);
-}
-
-window.sendOtp = sendOtp;
-window.verifyOtp = verifyOtp;
-window.saveProfile = saveProfile;
-window.logoutCustomer = logoutCustomer;
-
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    phoneArea.style.display = "block";
-    profileArea.style.display = "none";
-    currentProfileRef = null;
-    return;
-  }
-  if (user.uid === "alx1VLQ6eFc2CNxF74ujZZEeioD2") {
-    phoneArea.style.display = "block";
-    profileArea.style.display = "none";
-    showMessage("Admin account customer panel mein istemal nahi ho sakta.");
-    return;
-  }
-  try { await loadProfile(user); }
-  catch (error) { showMessage("Account details load nahi hui: " + (error.message || error.code)); }
-});
-</script>
-</body>
-</html>
+import {auth,db} from "./firebase.js";
+import {RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {collection,doc,getDoc,setDoc,updateDoc,addDoc,getDocs,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+window.auth=auth;window.db=db;window.collection=collection;window.doc=doc;window.getDoc=getDoc;window.addDoc=addDoc;window.getDocs=getDocs;window.query=query;window.where=where;window.serverTimestamp=serverTimestamp;
+let confirmationResult=null,recaptchaVerifier=null,currentProfileRef=null;const message=document.getElementById("accountMessage"),phoneArea=document.getElementById("phoneArea"),profileArea=document.getElementById("profileArea");
+function showMessage(t,err=true){message.style.color=err?"#a33":"#176d3c";message.textContent=t}
+function setupRecaptcha(){if(!recaptchaVerifier)recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"})}
+async function sendOtp(){message.textContent="";const raw=document.getElementById("phoneInput").value.trim().replace(/[\s()-]/g,"");const phone=raw.startsWith("+")?raw:"+91"+raw;if(!/^\+[1-9]\d{7,14}$/.test(phone)){showMessage("Sahi mobile number country code ke saath daaliye.");return}try{setupRecaptcha();document.getElementById("sendOtpBtn").disabled=true;showMessage("OTP bheja ja raha hai...",false);confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);document.getElementById("otpArea").style.display="block";showMessage("OTP bhej diya gaya hai. Test number ke liye Firebase mein set kiya hua code daaliye.",false)}catch(e){showMessage("OTP nahi bheja ja saka: "+(e.message||e.code));if(recaptchaVerifier){try{recaptchaVerifier.clear()}catch(x){}recaptchaVerifier=null}}finally{document.getElementById("sendOtpBtn").disabled=false}}
+async function verifyOtp(){const code=document.getElementById("otpInput").value.trim();if(!confirmationResult||!/^\d{6}$/.test(code)){showMessage("Firebase mein set kiya hua 6-digit test code daaliye.");return}try{await confirmationResult.confirm(code);showMessage("Mobile number verify ho gaya.",false)}catch(e){showMessage("OTP verify nahi hua: "+(e.message||e.code))}}
+async function loadProfile(user){phoneArea.style.display="none";profileArea.style.display="block";currentProfileRef=doc(db,"Users",user.uid);document.getElementById("profilePhone").value=user.phoneNumber||"";const snap=await getDoc(currentProfileRef);if(!snap.exists()){const data={phone:user.phoneNumber,role:"customer",blocked:false,name:"",address:"",pincode:""};await setDoc(currentProfileRef,data);document.getElementById("signedInText").textContent="Mobile verified! Ab apni delivery details bhariye."}else{const data=snap.data();if(data.blocked===true||data.role!=="customer"){await signOut(auth);showMessage(data.blocked?"Aapka account blocked hai. Admin se sampark kijiye.":"Yeh customer account nahi hai.");return}document.getElementById("profileName").value=data.name||"";document.getElementById("profileAddress").value=data.address||"";document.getElementById("profilePincode").value=data.pincode||"";document.getElementById("signedInText").textContent="Welcome back! Aapki details yahan edit ho sakti hain."}showMessage("Aap login hain.",false)}
+async function saveProfile(){if(!auth.currentUser||!currentProfileRef){showMessage("Pehle mobile OTP verify kijiye.");return}const name=document.getElementById("profileName").value.trim(),address=document.getElementById("profileAddress").value.trim(),pincode=document.getElementById("profilePincode").value.trim();if(!name||!address||!/^[0-9]{6}$/.test(pincode)){showMessage("Naam, poora address aur sahi 6-digit pincode bhariye.");return}try{await updateDoc(currentProfileRef,{name,address,pincode});showMessage("Aapki details save ho gayi hain.",false)}catch(e){showMessage("Details save nahi hui: "+(e.message||e.code))}}
+async function logoutCustomer(){await signOut(auth);phoneArea.style.display="block";profileArea.style.display="none";document.getElementById("otpArea").style.display="none";document.getElementById("otpInput").value="";confirmationResult=null;showMessage("Aap logout ho gaye hain.",false)}
+window.sendOtp=sendOtp;window.verifyOtp=verifyOtp;window.saveProfile=saveProfile;window.logoutCustomer=logoutCustomer;
+onAuthStateChanged(auth,async user=>{if(!user){phoneArea.style.display="block";profileArea.style.display="none";currentProfileRef=null;return}if(user.uid==="alx1VLQ6eFc2CNxF74ujZZEeioD2"){phoneArea.style.display="block";profileArea.style.display="none";showMessage("Admin account customer panel mein istemal nahi ho sakta.");return}try{await loadProfile(user)}catch(e){showMessage("Account details load nahi hui: "+(e.message||e.code))}});
+try{const snap=await getDocs(collection(db,"Products"));window.products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);window.renderProducts();}catch(e){document.getElementById("productArea").innerHTML='<div class="empty"><h3>Products load nahi hue</h3><p>Firebase Firestore rules check karne honge: '+String(e.message||e.code)+'</p></div>'}
+</script></body></html>
