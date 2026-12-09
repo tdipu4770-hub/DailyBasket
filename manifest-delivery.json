@@ -12,6 +12,14 @@
   "lang": "en",
   "dir": "ltr",
   "categories": ["shopping", "transportation"],
+  "screenshots": [
+    {
+      "src": "/DailyBasket/Screenshot_20261210-003302_DailyBasket.png",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "DailyBasket Delivery app screen"
+    }
+  ],
   "icons": [
     {
       "src": "/DailyBasket/launchericon-192x192.png",
