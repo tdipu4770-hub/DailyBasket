@@ -11,6 +11,18 @@
   "theme_color": "#16834a",
   "icons": [
     {
+      "src": "/DailyBasket/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/DailyBasket/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/DailyBasket/icons/customer.svg",
       "sizes": "any",
       "type": "image/svg+xml",
