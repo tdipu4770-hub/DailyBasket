@@ -1,189 +1,32 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DailyBasket Admin Panel</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6f3;color:#243128}
-header{background:#176d3c;color:white;padding:20px}
-header h2{font-size:23px}
-header p{font-size:13px;margin-top:6px;color:#d8f3df}
-.container{padding:18px;max-width:1000px;margin:auto}
-.heading{margin:8px 0 18px}
-.heading h2{font-size:22px}
-.heading p{font-size:13px;color:#718071;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;padding:19px;border-radius:13px;border:1px solid #e7ece7}
-.card .emoji{font-size:25px}
-.card h3{font-size:14px;color:#718071;margin:12px 0 8px}
-.card strong{font-size:25px;color:#176d3c}
-.section{background:white;padding:18px;border-radius:14px;margin-top:20px;border:1px solid #e7ece7}
-.section h3{margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
-input,select{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;font-size:14px;background:white}
-.btn{border:0;border-radius:9px;background:#176d3c;color:white;padding:12px 16px;font-weight:bold;margin-top:15px;width:100%;font-size:14px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-.menu button{background:#eff7ef;color:#176d3c;border:1px solid #dcebdd;border-radius:10px;padding:16px;font-weight:bold}
-.notice{font-size:13px;color:#718071;line-height:1.5;margin-top:12px}
-.status{display:inline-block;background:#fff3d9;color:#966515;padding:5px 9px;border-radius:20px;font-size:11px}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.menu{grid-template-columns:repeat(4,1fr)}}
-
-#loginPanel{max-width:440px;margin:35px auto;padding:22px;background:white;border-radius:14px;border:1px solid #e7ece7}#loginPanel h2{margin-bottom:8px}#loginPanel p{font-size:13px;color:#718071;line-height:1.5}#loginPanel input{margin-top:12px}#loginMessage{margin-top:12px;color:#a33;font-size:13px}#adminApp{display:none}#logoutBtn{float:right;border:1px solid #d8f3df;background:transparent;color:white;border-radius:8px;padding:8px 12px}
-</style>
-</head>
-<body>
-
-<header>
-<button id="logoutBtn" style="display:none">Logout</button><h2>🛒 DailyBasket</h2>
-<p>Admin Management Dashboard</p>
-</header>
-
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DailyBasket Admin Panel</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f3f6f3;color:#243128}header{background:#176d3c;color:white;padding:20px}header h2{font-size:23px}header p{font-size:13px;margin-top:6px;color:#d8f3df}.container{padding:18px;max-width:1050px;margin:auto}.heading{margin:8px 0 18px}.heading h2{font-size:22px}.heading p,.notice{font-size:13px;color:#718071;margin-top:6px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card,.section{background:white;padding:18px;border-radius:13px;border:1px solid #e7ece7}.card h3{font-size:13px;color:#718071;margin:10px 0}.card strong{font-size:24px;color:#176d3c}.section{margin-top:20px}.section h3{margin-bottom:14px}label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}input,select{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;font-size:14px;background:white}.btn{border:0;border-radius:9px;background:#176d3c;color:white;padding:12px 16px;font-weight:bold;margin-top:14px;width:100%;font-size:14px}.btnSmall{border:0;border-radius:7px;background:#176d3c;color:white;padding:7px 10px;font-size:12px}.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.menu button{background:#eff7ef;color:#176d3c;border:1px solid #dcebdd;border-radius:10px;padding:16px;font-weight:bold}.item{padding:13px 0;border-bottom:1px solid #edf0eb;font-size:13px;line-height:1.6}.item strong{font-size:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row select{max-width:150px}.status{display:inline-block;background:#fff3d9;color:#966515;padding:5px 9px;border-radius:20px;font-size:11px}#loginPanel{max-width:440px;margin:35px auto;padding:22px;background:white;border-radius:14px;border:1px solid #e7ece7}#loginPanel h2{margin-bottom:8px}#loginPanel p{font-size:13px;color:#718071;line-height:1.5}#loginPanel input{margin-top:12px}#loginMessage{margin-top:12px;color:#a33;font-size:13px}#adminApp{display:none}#logoutBtn{float:right;border:1px solid #d8f3df;background:transparent;color:white;border-radius:8px;padding:8px 12px}@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.menu{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><header><button id="logoutBtn" style="display:none">Logout</button><h2>🛒 DailyBasket</h2><p>Admin Management Dashboard</p></header>
 <section id="loginPanel"><h2>Admin Login</h2><p>Only the registered administrator can access this panel.</p><form id="adminLoginForm"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required value="tdipu4770@gmail.com"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="btn" type="submit">Login Securely</button></form><p id="loginMessage" role="status"></p></section>
-<div id="adminApp"><main class="container">
-<div class="heading">
-<h2>Welcome, Admin 👋</h2>
-<p>Manage your grocery business from one place.</p>
-</div>
-
-<div class="stats">
-<div class="card"><div class="emoji">📦</div><h3>Total Orders</h3><strong>0</strong></div>
-<div class="card"><div class="emoji">🥬</div><h3>Total Products</h3><strong>0</strong></div>
-<div class="card"><div class="emoji">👥</div><h3>Customers</h3><strong>0</strong></div>
-<div class="card"><div class="emoji">💰</div><h3>Total Sales</h3><strong>₹0</strong></div>
-</div>
-
-<div class="section">
-<h3>Admin Menu</h3>
-<div class="menu">
-<button onclick="openSection('products')">🥬 Products</button>
-<button onclick="openSection('orders')">📦 Orders</button>
-<button onclick="openSection('customers')">👥 Customers</button>
-<button onclick="openSection('promotions')">🎁 Promotions</button>
-<button onclick="openSection('reports')">📊 Reports</button>
-<button onclick="openSection('delivery')">🚚 Delivery</button>
-<button onclick="openSection('offers')">🏷️ Offers</button>
-<button onclick="openSection('settings')">⚙️ Settings</button>
-</div>
-</div>
-
-<div class="section" id="products">
-<h3>🥬 Add New Product</h3>
-<label>Product Name</label>
-<input id="productName" placeholder="Enter product name">
-<label>Category</label>
-<select id="category">
-<option>Vegetables</option>
-<option>Fruits</option>
-<option>Dairy</option>
-<option>Grocery</option>
-<option>Oil</option>
-<option>Other</option>
-</select>
-<label>Price (₹)</label>
-<input id="price" type="number" min="0" placeholder="Enter price">
-<label>Unit</label>
-<select id="unit">
-<option>Gram</option>
-<option>Kilogram</option>
-<option>Milliliter</option>
-<option>Liter</option>
-<option>Piece</option>
-<option>Packet</option>
-<option>Dozen</option>
-</select>
-<label>Product Image</label>
-<input id="image" type="file" accept="image/*">
-<button class="btn" onclick="addProduct()">Add Product (Preview)</button>
-<p class="notice">Product saving to Firebase will be enabled in the next setup step.</p>
-<div id="productList"></div>
-</div>
-
-<div class="section" id="orders">
-<h3>📦 Orders Management</h3>
-<p class="notice">Customer orders will appear here after Firebase connection.</p>
-</div>
-
-<div class="section" id="customers">
-<h3>👥 Customer Management</h3>
-<p class="notice">Customer accounts and details will appear here after Firebase connection.</p>
-</div>
-
-<div class="section" id="promotions">
-<h3>🎁 Brand Promotions</h3>
-<label>Upload Banner Image</label>
-<input type="file" accept="image/*">
-<button class="btn" onclick="alert('Firebase storage will be connected next.')">Upload Promotion</button>
-</div>
-
-<div class="section" id="reports">
-<h3>📊 Sales Reports</h3>
-<p class="notice">Daily sales and profit reports will be available after database connection.</p>
-</div>
-
-<div class="section" id="delivery">
-<h3>🚚 Delivery Management</h3>
-<p class="notice">Delivery assignments will be available after Firebase connection.</p>
-</div>
-
-<div class="section" id="offers">
-<h3>🏷️ Offers Management</h3>
-<p class="notice">Manage grocery offers after Firebase connection.</p>
-</div>
-
-<div class="section" id="settings">
-<h3>⚙️ Settings</h3>
-<p class="notice">Delivery pincodes, business settings and account permissions will be configured here.</p>
-</div>
-
+<div id="adminApp"><main class="container"><div class="heading"><h2>Welcome, Admin 👋</h2><p>Manage your grocery business from one place.</p></div>
+<div class="stats"><div class="card"><div>📦</div><h3>Total Orders</h3><strong id="statOrders">0</strong></div><div class="card"><div>🥬</div><h3>Total Products</h3><strong id="statProducts">0</strong></div><div class="card"><div>👥</div><h3>Customers</h3><strong id="statCustomers">0</strong></div><div class="card"><div>💰</div><h3>Total Sales</h3><strong id="statSales">₹0</strong></div></div>
+<div class="section"><h3>Admin Menu</h3><div class="menu"><button onclick="openSection('products')">🥬 Products</button><button onclick="openSection('orders')">📦 Orders</button><button onclick="openSection('customers')">👥 Customers</button><button onclick="openSection('promotions')">🎁 Promotions</button><button onclick="openSection('reports')">📊 Reports</button><button onclick="openSection('delivery')">🚚 Delivery</button><button onclick="openSection('offers')">🏷️ Offers</button><button onclick="openSection('settings')">⚙️ Settings</button></div></div>
+<div class="section" id="products"><h3>🥬 Add New Product</h3><label for="productName">Product Name</label><input id="productName" placeholder="Enter product name"><label for="category">Category</label><select id="category"><option>Vegetables</option><option>Fruits</option><option>Dairy</option><option>Grocery</option><option>Oil</option><option>Other</option></select><label for="price">Price (₹) per selected unit</label><input id="price" type="number" min="0.01" step="0.01" placeholder="Enter price"><label for="unit">Unit</label><select id="unit"><option>Gram</option><option>Kilogram</option><option>Milliliter</option><option>Liter</option><option>Piece</option><option>Packet</option><option>Dozen</option></select><label for="imageUrl">Product Image URL (optional)</label><input id="imageUrl" type="url" placeholder="https://..."><button class="btn" id="addProductBtn">Save Product to Firebase</button><p class="notice">Product data Firestore mein save hogi aur Customer Panel par dikhegi. Photo URL optional hai; direct photo upload ke liye Firebase Storage setup alag se chahiye.</p><p id="productMessage" class="notice"></p><div id="productList"></div></div>
+<div class="section" id="orders"><h3>📦 Orders Management</h3><div id="orderList" class="notice">Orders load honge…</div></div>
+<div class="section" id="customers"><h3>👥 Customer Management</h3><div id="customerList" class="notice">Customers load honge…</div></div>
+<div class="section" id="promotions"><h3>🎁 Brand Promotions</h3><p class="notice">Promotion banner upload abhi connected nahi hai. Firebase Storage is project mein enable nahi hai.</p></div>
+<div class="section" id="reports"><h3>📊 Sales Reports</h3><p id="reportText" class="notice">Orders load hone ke baad total sales calculate hogi.</p></div>
+<div class="section" id="delivery"><h3>🚚 Delivery Management</h3><p class="notice">Delivery panel connection next step mein karenge.</p></div>
+<div class="section" id="offers"><h3>🏷️ Offers Management</h3><p class="notice">Offers management abhi connected nahi hai.</p></div>
+<div class="section" id="settings"><h3>⚙️ Settings</h3><p class="notice">Delivery pincodes and business settings next setup mein configure karenge.</p></div>
 </main></div>
-
-<script>
-function openSection(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-function addProduct(){
-let name=document.getElementById("productName").value.trim();
-let price=document.getElementById("price").value;
-let image=document.getElementById("image").files[0];
-if(!name||!price||Number(price)<=0){
-alert("Please enter product name and valid price.");
-return;
-}
-let item=document.createElement("p");
-item.style.cssText="padding:12px;margin-top:12px;background:#eff7ef;border-radius:8px";
-item.textContent=name+" — ₹"+price+" (Preview only)";
-document.getElementById("productList").appendChild(item);
-alert("Preview added. Firebase saving is not connected yet.");
-document.getElementById("productName").value="";
-document.getElementById("price").value="";
-}
-</script>
+<script>function openSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}</script>
 <script type="module">
-import { auth } from "./firebase.js";
-import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const ADMIN_UID = "alx1VLQ6eFc2CNxF74ujZZEeioD2";
-const loginPanel=document.getElementById("loginPanel");
-const adminApp=document.getElementById("adminApp");
-const loginMessage=document.getElementById("loginMessage");
-const logoutBtn=document.getElementById("logoutBtn");
-function showAdmin(){loginPanel.style.display="none";adminApp.style.display="block";logoutBtn.style.display="inline-block";}
-function showLogin(message=""){loginPanel.style.display="block";adminApp.style.display="none";logoutBtn.style.display="none";loginMessage.textContent=message;}
-onAuthStateChanged(auth,async user=>{
- if(!user){showLogin();return;}
- if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return;}
- showAdmin();
-});
-document.getElementById("adminLoginForm").addEventListener("submit",async e=>{
- e.preventDefault();loginMessage.textContent="Signing in…";
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- try{const credential=await signInWithEmailAndPassword(auth,email,password);if(credential.user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");}}
- catch(error){loginMessage.textContent=error.code==="auth/invalid-credential"?"Email or password is incorrect.":error.message;}
-});
+import {auth,db} from "./firebase.js";
+import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {collection,addDoc,getDocs,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const ADMIN_UID="alx1VLQ6eFc2CNxF74ujZZEeioD2",loginPanel=document.getElementById("loginPanel"),adminApp=document.getElementById("adminApp"),loginMessage=document.getElementById("loginMessage"),logoutBtn=document.getElementById("logoutBtn");
+let cachedOrders=[];
+function showAdmin(){loginPanel.style.display="none";adminApp.style.display="block";logoutBtn.style.display="inline-block";loadDashboard()}
+function showLogin(m=""){loginPanel.style.display="block";adminApp.style.display="none";logoutBtn.style.display="none";loginMessage.textContent=m}
+onAuthStateChanged(auth,async user=>{if(!user){showLogin();return}if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return}showAdmin()});
+document.getElementById("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();loginMessage.textContent="Signing in…";try{const c=await signInWithEmailAndPassword(auth,document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);if(c.user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.")}}catch(e){loginMessage.textContent=e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message}});
 logoutBtn.addEventListener("click",()=>signOut(auth));
-</script>
-</body>
-</html>
+document.getElementById("addProductBtn").addEventListener("click",async()=>{const msg=document.getElementById("productMessage"),name=document.getElementById("productName").value.trim(),category=document.getElementById("category").value,price=Number(document.getElementById("price").value),unit=document.getElementById("unit").value,imageUrl=document.getElementById("imageUrl").value.trim();if(!name||!Number.isFinite(price)||price<=0){msg.textContent="Product name aur sahi price bhariye.";return}if(imageUrl&&!/^https:\/\//i.test(imageUrl)){msg.textContent="Image URL https:// se shuru hona chahiye.";return}try{msg.textContent="Saving…";await addDoc(collection(db,"Products"),{name,category,price,unit,imageUrl,active:true,createdAt:serverTimestamp()});document.getElementById("productName").value="";document.getElementById("price").value="";document.getElementById("imageUrl").value="";msg.textContent="Product Firebase mein save ho gaya!";await loadDashboard()}catch(e){msg.textContent="Product save nahi hua: "+(e.message||e.code)}});
+async function loadDashboard(){try{const [ps,os,us]=await Promise.all([getDocs(collection(db,"Products")),getDocs(collection(db,"Orders")),getDocs(collection(db,"Users"))]);cachedOrders=os.docs.map(d=>({id:d.id,...d.data()}));document.getElementById("statProducts").textContent=ps.size;document.getElementById("statOrders").textContent=os.size;document.getElementById("statCustomers").textContent=us.docs.filter(d=>d.data().role==="customer").length;const sales=cachedOrders.filter(o=>o.status==="Delivered").reduce((s,o)=>s+Number(o.total||0),0);document.getElementById("statSales").textContent="₹"+sales.toFixed(2);document.getElementById("reportText").textContent="Delivered orders se total sales: ₹"+sales.toFixed(2)+". Total orders: "+os.size+".";document.getElementById("productList").innerHTML=ps.docs.map(d=>{const p=d.data();return '<div class="item"><strong>'+esc(p.name)+'</strong> — ₹'+Number(p.price).toFixed(2)+' / '+esc(p.unit)+'<div>'+esc(p.category)+' · '+(p.active===false?"Hidden":"Active")+'</div></div>'}).join("")||"Abhi koi product nahi hai.";document.getElementById("orderList").innerHTML=cachedOrders.map(o=>'<div class="item"><strong>Order '+esc(o.id)+'</strong><div>'+esc(o.customerName)+' · '+esc(o.phone)+'</div><div>'+esc(o.address)+', '+esc(o.pincode)+'</div><div>Items: '+(o.items||[]).map(i=>esc(i.name)+" × "+i.quantity+" "+esc(i.unit)).join(", ")+'</div><div>Total: ₹'+Number(o.total||0).toFixed(2)+' · <span class="status">'+esc(o.status||"New")+'</span></div><div class="row"><select id="status_'+esc(o.id)+'"><option>New</option><option>Accepted</option><option>Packed</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select><button class="btnSmall" data-order="'+esc(o.id)+'">Update Status</button></div></div>').join("")||"Abhi koi order nahi hai.";document.getElementById("customerList").innerHTML=us.docs.filter(d=>d.data().role==="customer").map(d=>{const c=d.data();return '<div class="item"><strong>'+esc(c.name||"Customer")+'</strong><div>'+esc(c.phone)+' · '+esc(c.address)+' · '+esc(c.pincode)+'</div><div>Account: '+(c.blocked?"Blocked":"Active")+'</div></div>'}).join("")||"Abhi koi customer nahi hai.";document.querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.order,status=document.getElementById("status_"+id).value;try{await updateDoc(doc(db,"Orders",id),{status});await loadDashboard()}catch(e){alert("Status update nahi hua: "+e.message)}}));}catch(e){const err="Firebase data load nahi hua: "+(e.message||e.code)+". Firestore Rules update karne honge.";document.getElementById("orderList").textContent=err;document.getElementById("productMessage").textContent=err;}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script></body></html>
