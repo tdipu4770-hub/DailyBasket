@@ -37,9 +37,15 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <header>
 <h2>🚚 DailyBasket</h2>
 <p>Delivery Partner Dashboard</p>
+<button id="deliveryLogout" style="display:none;margin-top:12px;background:#fff;color:#176d3c">Logout</button>
 </header>
+<section id="deliveryLogin" style="max-width:440px;margin:35px auto;background:#fff;padding:22px;border-radius:16px;border:1px solid #e5ebe4">
+<h2 style="color:#176d3c;margin-bottom:8px">Delivery Partner Login</h2><p class="notice">Admin se mila email aur password enter karein.</p>
+<label for="deliveryLoginEmail">Email</label><input id="deliveryLoginEmail" type="email" autocomplete="username" placeholder="Delivery email">
+<label for="deliveryLoginPassword">Password</label><input id="deliveryLoginPassword" type="password" autocomplete="current-password" placeholder="Password">
+<button id="deliveryLoginBtn" class="primary">Login</button><p id="deliveryLoginMessage" class="notice" role="status"></p></section>
 
-<main>
+<main id="deliveryDashboard" style="display:none">
 <div class="welcome">
 <h2>Hello, Delivery Partner! 👋</h2>
 <p>Manage your assigned grocery deliveries.</p>
@@ -117,5 +123,15 @@ if(scanner){scanner.stop();scanner=null;}
 alert("Scanner stopped.");
 }
 </script>
-</body>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const login=document.getElementById("deliveryLogin"),dash=document.getElementById("deliveryDashboard"),msg=document.getElementById("deliveryLoginMessage"),logout=document.getElementById("deliveryLogout");
+async function verifyDelivery(user){const snap=await getDoc(doc(db,"Users",user.uid));if(!snap.exists()||snap.data().role!=="delivery"||snap.data().blocked===true){await signOut(auth);login.style.display="block";dash.style.display="none";msg.textContent="Yeh active Delivery Partner account nahi hai. Admin se sampark karein.";return false}login.style.display="none";dash.style.display="block";logout.style.display="inline-block";document.querySelector(".welcome h2").textContent="Hello, "+(snap.data().name||"Delivery Partner")+"! 👋";return true}
+onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.style.display="none";logout.style.display="none";return}try{await verifyDelivery(user)}catch(e){msg.textContent="Account verify nahi hua: "+(e.message||e.code)}});
+document.getElementById("deliveryLoginBtn").addEventListener("click",async()=>{const email=document.getElementById("deliveryLoginEmail").value.trim(),password=document.getElementById("deliveryLoginPassword").value;if(!email||!password){msg.textContent="Email aur password bhariye.";return}msg.textContent="Login ho raha hai…";try{const c=await signInWithEmailAndPassword(auth,email,password);await verifyDelivery(c.user)}catch(e){msg.textContent=e.code==="auth/invalid-credential"?"Email ya password galat hai.":(e.message||e.code)}});
+logout.addEventListener("click",()=>signOut(auth));
+</script></body>
 </html>
