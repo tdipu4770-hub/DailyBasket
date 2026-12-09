@@ -28,5 +28,13 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/DailyBasket/Screenshot_20261210-012957_DailyBasket.png",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "DailyBasket Customer app screen"
+    }
   ]
 }
