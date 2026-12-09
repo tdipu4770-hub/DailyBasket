@@ -6,7 +6,7 @@
   "start_url": "/DailyBasket/",
   "scope": "/DailyBasket/",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#f6f8f5",
   "theme_color": "#16834a",
   "icons": [
@@ -35,6 +35,23 @@
       "type": "image/png",
       "form_factor": "narrow",
       "label": "DailyBasket Customer app screen"
+    },
+    {
+      "src": "/DailyBasket/Screenshot_20261210-012957_DailyBasket.png",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "DailyBasket Customer app screen"
+    },
+    {
+      "src": "/DailyBasket/Screenshot_20261210-020451_Chrome.png",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "DailyBasket Customer app desktop view"
     }
+  ],
+  "categories": [
+    "shopping",
+    "food",
+    "lifestyle"
   ]
 }
