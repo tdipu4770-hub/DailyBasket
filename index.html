@@ -13,7 +13,20 @@
 
 /* Premium DailyBasket refresh */
 body{background:linear-gradient(180deg,#f1f8f1 0,#f8faf7 260px);font-family:Inter,system-ui,-apple-system,Arial,sans-serif}header{background:linear-gradient(125deg,#075b35,#16834a 58%,#32a568);padding:21px 18px 24px;border-radius:0 0 25px 25px;box-shadow:0 8px 25px #0c603522}.logo{font-size:27px;letter-spacing:-.8px}.location{display:inline-flex;background:#ffffff20;padding:8px 11px;border-radius:30px;margin-top:12px}.search input{border-radius:15px;box-shadow:0 5px 18px #064b2a20;padding:15px 16px}.welcome{padding:8px 2px}.welcome h2{font-size:25px;letter-spacing:-.6px}.welcome p{font-size:14px}.banner{background:linear-gradient(115deg,#d9f6d9,#f1ffe7);border:1px solid #d6edd4;border-radius:22px;padding:25px 22px;box-shadow:0 8px 22px #397b3010}.banner h2{font-size:23px;letter-spacing:-.4px}.section-title{margin:25px 0 14px}.section-title h3{font-size:20px;letter-spacing:-.3px}.category{border-radius:30px;padding:12px 17px;box-shadow:0 3px 12px #203b2010;border-color:#edf1eb}.product{border:1px solid #e9eee8;border-radius:19px;padding:11px;box-shadow:0 5px 18px #233a2410;transition:transform .2s}.product:active{transform:scale(.98)}.product img,.product .emoji{height:132px;border-radius:14px}.product h4{font-size:15px;line-height:1.35}.price{font-size:16px}.product button,.action,.accountBtn{background:linear-gradient(110deg,#08733d,#20a05a);border-radius:12px;box-shadow:0 5px 13px #16834a25;padding:12px}.qtyPick{border-radius:11px;background:#f9fcf8;border-color:#e1e9df}nav{box-shadow:0 -7px 22px #182d1b0d;border-radius:18px 18px 0 0;padding-top:13px}nav button{font-weight:600}nav button.active{color:#08743e}nav span{font-size:21px}.accountCard{border-radius:23px;padding:23px;box-shadow:0 18px 55px #092d1828}.accountCard h2{font-size:23px;letter-spacing:-.4px}.accountCard input,.accountCard select{border:1px solid #dce8dc;border-radius:12px;background:#fbfdfb;padding:14px}.accountBtn{margin-top:17px}.secondaryBtn{border-radius:12px}.cartLine,.orderLine{padding:15px 0}.empty{border-radius:20px;padding:36px 16px}
+/* DailyBasket install prompt */
+#installBanner{display:none;position:fixed;left:12px;right:12px;bottom:82px;z-index:1000;max-width:520px;margin:auto;background:#fff;border:1px solid #dce8dc;border-radius:16px;padding:14px;box-shadow:0 10px 35px #102b1840;align-items:center;gap:12px}
+#installBanner.show{display:flex}
+#installBanner .installText{flex:1;min-width:0}
+#installBanner strong{display:block;color:#176d3c;font-size:15px}
+#installBanner small{display:block;color:#687568;font-size:12px;margin-top:3px}
+#installNow{border:0;border-radius:10px;background:#16834a;color:#fff;padding:11px 14px;font-weight:700;white-space:nowrap}
+#installDismiss{border:0;background:transparent;color:#687568;font-size:20px;padding:3px 5px}
 </style></head><body>
+<div id="installBanner" role="dialog" aria-label="Install DailyBasket">
+  <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
+  <button id="installNow" type="button">Install</button>
+  <button id="installDismiss" type="button" aria-label="Close">×</button>
+</div>
 <header><div class="top"><div class="logo">Daily<span>Basket</span> 🛒</div><button class="cart" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button></div><div id="shopMessage" style="margin-top:10px;color:#fff;font-size:13px;font-weight:600" role="status">🕖 Shop aaj subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.</div><div class="location">📍 Delivering fresh groceries to your doorstep</div><div class="search"><input id="search" type="search" placeholder="🔍 Search vegetables, fruits, groceries..." oninput="renderProducts()"></div></header>
 <main><section class="welcome"><h2>Hello, Welcome! 👋</h2><p>Your daily needs, delivered fresh to your doorstep.</p></section><section class="banner"><h2>Freshness at Your Doorstep 🌿</h2><p>Shop your everyday groceries with DailyBasket.</p></section><div class="section-title"><h3>Shop by Category</h3></div><div class="categories"><div class="category">🥬 Vegetables</div><div class="category">🍎 Fruits</div><div class="category">🥛 Dairy</div><div class="category">🌾 Grocery</div><div class="category">🛢️ Oil</div></div><div class="section-title"><h3>Our Products</h3><span style="font-size:12px;color:#16834a">Fresh collection</span></div><section class="products" id="productArea"><div class="empty"><div class="emoji">🛍️</div><h3>Loading Products…</h3><p>Admin ke add kiye products yahan dikhengi.</p></div></section><footer>© 2026 DailyBasket. All rights reserved.</footer></main>
 <nav><button class="active" onclick="goHome(this)"><span>🏠</span>Home</button><button onclick="goProducts(this)"><span>🛍️</span>Shop</button><button onclick="showCart()"><span>🛒</span>My Cart</button><button onclick="showAccount()"><span>👤</span>Account</button><button onclick="showOrders()"><span>📦</span>My Orders</button></nav>
@@ -101,6 +114,41 @@ try{await signInAnonymously(auth)}catch(e){showMessage("Guest account start nahi
 try{const snap=await getDocs(collection(db,"Products"));window.products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);window.renderProducts()}catch(e){document.getElementById("productArea").innerHTML='<div class="empty"><h3>Products load nahi hue</h3><p>Firebase Firestore rules check karne honge: '+String(e.message||e.code)+'</p></div>'}
 </script>
 <script>
+/* Show an install banner when Chrome says this PWA is installable.
+   The native install sheet opens after the customer taps Install. */
+let dailyBasketInstallPrompt = null;
+const dailyBasketInstallBanner = document.getElementById("installBanner");
+const dailyBasketInstallButton = document.getElementById("installNow");
+const dailyBasketInstallDismiss = document.getElementById("installDismiss");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  dailyBasketInstallPrompt = event;
+  if (dailyBasketInstallBanner && !sessionStorage.getItem("dailyBasketInstallDismissed")) {
+    dailyBasketInstallBanner.classList.add("show");
+  }
+});
+
+if (dailyBasketInstallButton) {
+  dailyBasketInstallButton.addEventListener("click", async () => {
+    if (!dailyBasketInstallPrompt) return;
+    dailyBasketInstallPrompt.prompt();
+    await dailyBasketInstallPrompt.userChoice;
+    dailyBasketInstallPrompt = null;
+    dailyBasketInstallBanner.classList.remove("show");
+  });
+}
+if (dailyBasketInstallDismiss) {
+  dailyBasketInstallDismiss.addEventListener("click", () => {
+    dailyBasketInstallBanner.classList.remove("show");
+    sessionStorage.setItem("dailyBasketInstallDismissed", "1");
+  });
+}
+window.addEventListener("appinstalled", () => {
+  if (dailyBasketInstallBanner) dailyBasketInstallBanner.classList.remove("show");
+  dailyBasketInstallPrompt = null;
+});
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/DailyBasket/sw.js", {scope:"/DailyBasket/"})
