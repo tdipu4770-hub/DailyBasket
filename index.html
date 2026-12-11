@@ -130,7 +130,24 @@ async function saveProfile(){if(customerProfileLocked){showMessage("Aapki detail
 
 window.saveProfile=saveProfile;
 async function loadAllowedPincodes(){try{const oldValue=document.getElementById("profilePincode").value;const s=await getDoc(doc(db,"Settings","deliveryPincodes"));allowedPincodes=s.exists()&&Array.isArray(s.data().codes)?s.data().codes.map(x=>String(x).trim()).filter(x=>/^\d{6}$/.test(x)):[];const select=document.getElementById("profilePincode");select.innerHTML='<option value="">Pincode select karein</option>'+allowedPincodes.map(p=>'<option value="'+escapeAttr(p)+'">'+escapeHtml(p)+'</option>').join("");select.value=allowedPincodes.includes(oldValue)?oldValue:"";document.getElementById("pincodeHelp").textContent=allowedPincodes.length?"Admin ke add kiye delivery pincodes yahan available hain.":"Abhi delivery pincode available nahi hai. Admin panel mein pincode add karein."}catch(e){allowedPincodes=[];document.getElementById("profilePincode").innerHTML='<option value="">Pincode load nahi hua</option>';document.getElementById("pincodeHelp").textContent="Pincode load nahi hua: "+(e.message||e.code)+". Firestore Settings read rule check karein."}}
-onAuthStateChanged(auth,async user=>{if(!user)return;if(user.uid==="alx1VLQ6eFc2CNxF74ujZZEeioD2"){showMessage("Admin account customer panel mein istemal nahi ho sakta.");return}try{await loadAllowedPincodes();await loadProfile(user)}catch(e){showMessage("Account details load nahi hui: "+(e.message||e.code))}});
+let customerAuthSwitching=false;
+onAuthStateChanged(auth,async user=>{
+ if(!user)return;
+ if(user.uid==="alx1VLQ6eFc2CNxF74ujZZEeioD2"){
+  if(customerAuthSwitching)return;
+  customerAuthSwitching=true;
+  try{
+   await loadAllowedPincodes();
+   await signOut(auth);
+   await signInAnonymously(auth);
+  }catch(e){
+   document.getElementById("pincodeHelp").textContent="Customer login/pincode load nahi hua: "+(e.message||e.code);
+  }finally{customerAuthSwitching=false}
+  return;
+ }
+ try{await loadAllowedPincodes();await loadProfile(user)}
+ catch(e){showMessage("Account details load nahi hui: "+(e.message||e.code))}
+});
 try{await setPersistence(auth,browserLocalPersistence);const existingCustomer=await authStateReady;if(!existingCustomer)await signInAnonymously(auth)}catch(e){showMessage("Customer login save nahi hua: "+(e.message||e.code)+". Firebase mein Anonymous sign-in enable hona chahiye.");}
 try{const bs=await getDocs(collection(db,"Brands"));const brands=bs.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.active!==false);const target=document.getElementById("customerBrandArea");if(brands.length)target.innerHTML='<div class="section-title"><h3>🎁 Brand Promotions</h3></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+brands.map(b=>'<article style="background:white;border:1px solid #e5eae3;border-radius:14px;padding:12px">'+(b.imageData?'<img src="'+escapeAttr(b.imageData)+'" alt="'+escapeAttr(b.name)+'" style="width:100%;height:95px;object-fit:contain;border-radius:9px">':'')+'<b>'+escapeHtml(b.name)+'</b><div class="muted">'+escapeHtml(b.tagline)+'</div><div style="font-size:13px;margin-top:6px">'+escapeHtml(b.details)+'</div><div style="color:#16834a;font-weight:bold;margin-top:6px">'+escapeHtml(b.offer)+'</div></article>').join("")+'</div>'}catch(e){console.log("Brand promotions not available:",e.message||e.code)}
 try{const snap=await getDocs(collection(db,"Products"));window.products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);window.renderProducts()}catch(e){document.getElementById("productArea").innerHTML='<div class="empty"><h3>Products load nahi hue</h3><p>Firebase Firestore rules check karne honge: '+String(e.message||e.code)+'</p></div>'}
