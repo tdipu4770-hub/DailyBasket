@@ -137,7 +137,6 @@ onAuthStateChanged(auth,async user=>{
   if(customerAuthSwitching)return;
   customerAuthSwitching=true;
   try{
-   await loadAllowedPincodes();
    await signOut(auth);
    await signInAnonymously(auth);
   }catch(e){
