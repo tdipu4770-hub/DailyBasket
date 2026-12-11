@@ -38,11 +38,12 @@ setTimeout(function(){var f=document.getElementById("adminLoginForm"),m=document
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {collection,addDoc,getDocs,doc,updateDoc,setDoc,getDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {collection,addDoc,getDocs,doc,updateDoc,setDoc,getDoc,deleteDoc,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 document.getElementById("adminLoginForm").dataset.ready="true";
 const ADMIN_UID="alx1VLQ6eFc2CNxF74ujZZEeioD2",loginPanel=document.getElementById("loginPanel"),adminApp=document.getElementById("adminApp"),loginMessage=document.getElementById("loginMessage"),logoutBtn=document.getElementById("logoutBtn");
-let cachedOrders=[];let deliveryPincodes=[];let deliveryPartners=[];
-function showAdmin(){loginPanel.style.display="none";adminApp.style.display="block";logoutBtn.style.display="inline-block";loadDashboard();loadDeliveryPincodes();loadComplaints()}
+let cachedOrders=[];let deliveryPincodes=[];let deliveryPartners=[];let adminLiveUnsubs=[];
+function startAdminRealtime(){if(adminLiveUnsubs.length)return;adminLiveUnsubs=[onSnapshot(collection(db,"Orders"),()=>loadDashboard()),onSnapshot(collection(db,"Users"),()=>loadDashboard()),onSnapshot(collection(db,"Products"),()=>loadDashboard()),onSnapshot(collection(db,"Complaints"),()=>loadComplaints())]}
+function showAdmin(){loginPanel.style.display="none";adminApp.style.display="block";logoutBtn.style.display="inline-block";loadDashboard();loadDeliveryPincodes();loadComplaints();startAdminRealtime()}
 function showLogin(m=""){loginPanel.style.display="block";adminApp.style.display="none";logoutBtn.style.display="none";loginMessage.textContent=m}
 onAuthStateChanged(auth,async user=>{if(!user){showLogin();return}if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return}showAdmin()});
 document.getElementById("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();loginMessage.textContent="Signing in…";try{const c=await signInWithEmailAndPassword(auth,document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);if(c.user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.")}}catch(e){loginMessage.textContent=e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message}});
