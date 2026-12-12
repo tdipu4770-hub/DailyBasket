@@ -63,7 +63,7 @@ async function placeOrder(){
   if(!customerUser){msg.textContent="Customer account connect nahi hua. Internet check karke page refresh karein.";return}
   const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q)}:null}).filter(Boolean);
   if(!items.length){msg.textContent="Cart khaali hai. Pehle product add kijiye.";return}
-  await loadAllowedPincodes();
+  await window.loadAllowedPincodes();
   const profileRef=doc(db,"Users",customerUser.uid);
   let profileSnap=await getDoc(profileRef);
   if(!profileSnap.exists()){
@@ -74,7 +74,7 @@ async function placeOrder(){
   if(profile.blocked===true){msg.textContent="Aapka account blocked hai. Admin se sampark kijiye.";return}
   if(!profile.name||!profile.phone||!profile.address||!allowedPincodes.includes(String(profile.pincode||""))){
    pendingCheckout=true;
-   await loadProfile(customerUser);
+   await window.loadProfile(customerUser);
    document.getElementById("profilePincode").value=allowedPincodes.includes(String(profile.pincode||""))?String(profile.pincode):"";
    msg.textContent="Pehle apna account details bhariye. Save hote hi order place ho jayega.";
    closePanel("cartPanel");
@@ -132,8 +132,11 @@ function editProfile(){if(!customerProfileLocked)return;customerProfileEditing=t
 async function saveProfile(){if(customerProfileLocked&&!customerProfileEditing){showMessage("Badalne ke liye pehle Edit Details dabayein.",false);return}let customerUser=null;try{customerUser=await window.ensureCustomerAuth()}catch(e){showMessage("Account connect nahi hua: "+(e.message||e.code));return}if(!customerUser){showMessage("Guest account connect nahi ho saka. Page refresh karke dobara try karein.");return}if(!currentProfileRef){currentProfileRef=doc(db,"Users",customerUser.uid)}const name=document.getElementById("profileName").value.trim(),phone=document.getElementById("profilePhone").value.trim(),address=document.getElementById("profileAddress").value.trim(),pincode=document.getElementById("profilePincode").value.trim();if(!name||!phone||!address||!allowedPincodes.includes(String(pincode))){showMessage("Naam, mobile number, poora address aur Admin ke available pincodes mein se ek select kijiye.");return}try{await setDoc(currentProfileRef,{phone,role:"customer",blocked:false,name,address,pincode},{merge:true});const wasEditing=customerProfileEditing;customerProfileLocked=true;customerProfileEditing=false;["profileName","profilePhone","profileAddress","profilePincode"].forEach(id=>document.getElementById(id).disabled=true);document.querySelector("#profileArea .accountBtn").style.display="none";document.getElementById("profileArea").querySelector(".accountBtn").textContent="Save Details";document.getElementById("editProfileButton").style.display="block";document.getElementById("signedInText").textContent="Aapki details save hain. Badalne ke liye Edit Details dabayein.";showMessage(wasEditing?"Aapki details update ho gayi hain.":"Aapki details save ho gayi hain.",false);if(pendingCheckout){pendingCheckout=false;closePanel("accountPanel");await placeOrder()}}catch(e){showMessage("Details save nahi hui: "+(e.message||e.code))}}
 
 window.saveProfile=saveProfile;
+window.loadProfile=loadProfile;
+window.editProfile=editProfile;
 async function loadAllowedPincodes(){try{const oldValue=document.getElementById("profilePincode").value;const s=await getDoc(doc(db,"Settings","deliveryPincodes"));allowedPincodes=s.exists()&&Array.isArray(s.data().codes)?s.data().codes.map(x=>String(x).trim()).filter(x=>/^\d{6}$/.test(x)):[];const select=document.getElementById("profilePincode");select.innerHTML='<option value="">Pincode select karein</option>'+allowedPincodes.map(p=>'<option value="'+escapeAttr(p)+'">'+escapeHtml(p)+'</option>').join("");select.value=allowedPincodes.includes(oldValue)?oldValue:"";document.getElementById("pincodeHelp").textContent=allowedPincodes.length?"Admin ke add kiye delivery pincodes yahan available hain.":"Abhi delivery pincode available nahi hai. Admin panel mein pincode add karein."}catch(e){allowedPincodes=[];document.getElementById("profilePincode").innerHTML='<option value="">Pincode load nahi hua</option>';document.getElementById("pincodeHelp").textContent="Pincode load nahi hua: "+(e.message||e.code)+". Firestore Settings read rule check karein."}}
-let customerAuthSwitching=false;
+window.loadAllowedPincodes=loadAllowedPincodes;
+ let customerAuthSwitching=false;
 onAuthStateChanged(auth,async user=>{
  if(!user)return;
  if(user.uid==="alx1VLQ6eFc2CNxF74ujZZEeioD2"){
@@ -147,7 +150,7 @@ onAuthStateChanged(auth,async user=>{
   }finally{customerAuthSwitching=false}
   return;
  }
- try{await loadAllowedPincodes();await loadProfile(user)}
+ try{await window.loadAllowedPincodes();await loadProfile(user)}
  catch(e){showMessage("Account details load nahi hui: "+(e.message||e.code))}
 });
 try{await setPersistence(auth,browserLocalPersistence);const existingCustomer=await authStateReady;if(!existingCustomer)await signInAnonymously(auth)}catch(e){showMessage("Customer login save nahi hua: "+(e.message||e.code)+". Firebase mein Anonymous sign-in enable hona chahiye.");}
