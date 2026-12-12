@@ -57,9 +57,6 @@ async function placeOrder(){
  const msg=document.getElementById("cartMessage");
  const now=new Date(),hour=now.getHours();
  const shopMessage=document.getElementById("shopMessage");
- if(hour<7){shopMessage.textContent="🕖 Shop subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.";msg.textContent="Abhi order timing band hai. Subah 7 AM se 8 PM tak order karein.";return}
- if(hour>=20){shopMessage.textContent="🌙 Shop abhi band hai. Next delivery Tomorrow 7 AM.";msg.textContent="Abhi order timing band hai. Next delivery kal subah 7 AM hogi.";return}
- shopMessage.textContent="🟢 Shop open hai! Aap raat 8 PM tak order kar sakte hain.";
  try{
   msg.textContent="Account aur delivery pincode check ho raha hai…";
   const customerUser=await window.ensureCustomerAuth();
@@ -84,6 +81,9 @@ async function placeOrder(){
    showAccount();
    return;
   }
+  if(hour<7){shopMessage.textContent="🕖 Shop subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.";msg.textContent="Abhi order timing band hai. Subah 7 AM se 8 PM tak order karein.";return}
+  if(hour>=20){shopMessage.textContent="🌙 Shop abhi band hai. Next delivery Tomorrow 7 AM.";msg.textContent="Abhi order timing band hai. Next delivery kal subah 7 AM hogi.";return}
+  shopMessage.textContent="🟢 Shop open hai! Aap raat 8 PM tak order kar sakte hain.";
   msg.textContent="Order place ho raha hai…";
   const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
   const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:profile.address,pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",createdAt:serverTimestamp()};
