@@ -183,7 +183,7 @@ async function saveProfile(){if(customerProfileLocked&&!customerProfileEditing){
 window.saveProfile=saveProfile;
 window.loadProfile=loadProfile;
 window.editProfile=editProfile;
-async function loadAllowedPincodes(){try{const oldValue=document.getElementById("profilePincode").value;const s=await getDoc(doc(db,"Settings","deliveryPincodes"));allowedPincodes=s.exists()&&Array.isArray(s.data().codes)?s.data().codes.map(x=>String(x).trim()).filter(x=>/^\d{6}$/.test(x)):[];const select=document.getElementById("profilePincode");select.innerHTML='<option value="">Pincode select karein</option>'+allowedPincodes.map(p=>'<option value="'+escapeAttr(p)+'">'+escapeHtml(p)+'</option>').join("");select.value=allowedPincodes.includes(oldValue)?oldValue:""}catch(e){allowedPincodes=[];document.getElementById("profilePincode").innerHTML='<option value="">Pincode load nahi hua</option>';console.warn("Pincode list load failed:",e.message||e.code)}}
+async function loadAllowedPincodes(){const select=document.getElementById("profilePincode");if(!select)return;try{const oldValue=select.value;const s=await getDoc(doc(db,"Settings","deliveryPincodes"));allowedPincodes=s.exists()&&Array.isArray(s.data().codes)?s.data().codes.map(x=>String(x).trim()).filter(x=>/^\d{6}$/.test(x)):[];select.innerHTML='<option value="">Pincode select karein</option>'+allowedPincodes.map(p=>'<option value="'+escapeAttr(p)+'">'+escapeHtml(p)+'</option>').join("");select.value=allowedPincodes.includes(oldValue)?oldValue:""}catch(e){allowedPincodes=[];select.innerHTML='<option value="">Pincode load nahi hua</option>';console.warn("Pincode list load failed:",e.message||e.code)}}
 window.loadAllowedPincodes=loadAllowedPincodes;
 onAuthStateChanged(auth,async user=>{
  if(!user)return;
