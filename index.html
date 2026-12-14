@@ -61,7 +61,33 @@ nav{background:#fffffffa;backdrop-filter:blur(16px);border:1px solid #e6eee6;bor
 <section id="complaintPanel"><div class="accountCard"><div class="closeRow"><h2>💬 Complaint / Support</h2><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('complaintPanel')">Close</button></div><p>Apni complaint likhein. Admin aapko yahin reply karega.</p><label for="customerComplaintText">Your Complaint</label><textarea id="customerComplaintText" rows="4" style="width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;font:15px Arial" placeholder="Write your complaint..."></textarea><button class="accountBtn" id="customerComplaintSend">Submit Complaint</button><p id="customerComplaintMessage" role="status"></p><h3 style="margin-top:20px">My Complaints & Replies</h3><div id="customerComplaintList" class="notice">Complaints load ho rahi hain...</div></div></section>
 <script>
 var products=[];var cart={};const CART_STORAGE_KEY="dailyBasketCart_v1";try{const savedCart=localStorage.getItem(CART_STORAGE_KEY);if(savedCart){const parsedCart=JSON.parse(savedCart);if(parsedCart&&typeof parsedCart==="object"&&!Array.isArray(parsedCart))cart=parsedCart}}catch(e){console.warn("Saved cart could not be loaded:",e)}function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(e){console.warn("Cart could not be saved:",e)}}let activeNav=null;let allowedPincodes=[];let pendingCheckout=false;let selectedCategory="";
-function showAccount(){document.getElementById("accountPanel").style.display="block"}function closePanel(id){document.getElementById(id).style.display="none"}function closeSuccess(){document.getElementById("successPanel").classList.remove("show");showOrders()}function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"})}function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+let activePanelId=null;
+function openPanel(id){
+ const panel=document.getElementById(id);
+ if(!panel)return;
+ if(panel.style.display!=="block"){
+  activePanelId=id;
+  history.pushState({dailyBasketPanel:id},"");
+ }
+ panel.style.display="block";
+}
+function showAccount(){openPanel("accountPanel")}
+function closePanel(id){
+ const panel=document.getElementById(id);
+ if(panel)panel.style.display="none";
+ if(activePanelId===id){
+  if(history.state&&history.state.dailyBasketPanel===id)history.back();
+  else activePanelId=null;
+ }
+}
+window.addEventListener("popstate",()=>{
+ if(activePanelId){
+  const panel=document.getElementById(activePanelId);
+  if(panel)panel.style.display="none";
+  activePanelId=null;
+ }
+});
+function closeSuccess(){document.getElementById("successPanel").classList.remove("show");showOrders()}function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"})}function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
 function unitType(p){if(p.vegGramKg===true)return "kg";const u=String(p.unit||"Piece").toLowerCase();if(u==="kilogram"||u==="kg")return "kg";if(u==="gram"||u==="g")return "g";if(u==="liter"||u==="litre"||u==="l")return "l";if(u==="milliliter"||u==="millilitre"||u==="ml")return "ml";return "count"}
 function unitPriceLabel(p){const t=unitType(p);return t==="kg"?"kg":t==="g"?"g":t==="l"?"L":t==="ml"?"ml":p.unit||"Piece"}
 function quantityOptions(p){const t=unitType(p);if(t==="kg"||t==="g")return '<option value="100">100 g</option><option value="250" selected>250 g</option><option value="500">500 g</option><option value="1000">1 kg</option>';if(t==="l"||t==="ml")return '<option value="100">100 ml</option><option value="250" selected>250 ml</option><option value="500">500 ml</option><option value="1000">1 L</option>';return '<option value="1" selected>1 '+escapeHtml(p.unit||"Piece")+'</option><option value="2">2 '+escapeHtml(p.unit||"Piece")+'</option><option value="3">3 '+escapeHtml(p.unit||"Piece")+'</option><option value="5">5 '+escapeHtml(p.unit||"Piece")+'</option>'}
@@ -73,7 +99,7 @@ function cartTotal(){return Object.entries(cart).reduce((sum,[id,q])=>{const p=p
 function displayQuantity(p,amount){const t=unitType(p);if(t==="kg"||t==="g")return amount>=1000?(amount/1000)+" kg":amount+" g";if(t==="l"||t==="ml")return amount>=1000?(amount/1000)+" L":amount+" ml";return amount+" "+(p.unit||"Piece")}
 function deliveryCharge(subtotal){return subtotal<30&&subtotal>0?10:0}
 function continueShopping(){closePanel("cartPanel");goProducts(document.querySelectorAll("nav button")[0])}
-function showCart(){document.getElementById("cartPanel").style.display="block";renderCart()}
+function showCart(){openPanel("cartPanel");renderCart()}
 function renderCart(){const box=document.getElementById("cartItems");const rows=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);if(!p)return "";const t=unitType(p),step=(t==="kg"||t==="g"||t==="l"||t==="ml")?50:1;return '<div class="cartLine"><b>'+escapeHtml(p.name)+'</b><div>₹'+Number(p.price).toFixed(2)+' / '+escapeHtml(unitPriceLabel(p))+'</div><div class="qtyRow"><button onclick="changeQty(\''+id+'\',-'+step+')">−</button><b>'+displayQuantity(p,q)+'</b><button onclick="changeQty(\''+id+'\','+step+')">+</button><button onclick="removeItem(\''+id+'\')">Remove</button></div><div>Item total: ₹'+itemPrice(p,q).toFixed(2)+'</div></div>'}).join("");box.innerHTML=rows||'<p class="muted">Aapka cart abhi khaali hai.</p>';const sub=cartTotal(),fee=deliveryCharge(sub),grand=sub+fee;document.getElementById("cartSummary").innerHTML='<div class="summaryLine"><span>Product Total</span><b>₹'+sub.toFixed(2)+'</b></div><div class="summaryLine"><span>Delivery Charge</span><b>'+(fee?'₹'+fee.toFixed(2):'FREE')+'</b></div><div class="summaryLine" style="font-size:18px;color:#176d3c"><span>Grand Total</span><b>₹'+grand.toFixed(2)+'</b></div><p class="deliveryNote">'+(fee?'₹30 ya usse zyada shopping par delivery FREE ho jayegi.':'Aapki delivery FREE hai!')+'</p>';document.getElementById("cartMessage").textContent=""}
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();updateCartCount();renderCart()}function removeItem(id){delete cart[id];saveCart();updateCartCount();renderCart()}
 async function placeOrder(){
@@ -117,7 +143,7 @@ async function placeOrder(){
  }catch(e){msg.textContent="Order place nahi hua: "+(e.message||e.code||"Unknown error");}
 }
 async function showOrders(){
- document.getElementById("ordersPanel").style.display="block";
+ openPanel("ordersPanel");
  const box=document.getElementById("ordersList");
  box.textContent="Orders load ho rahe hain…";
  try{
@@ -139,7 +165,7 @@ window.showOrders=showOrders;
 let customerComplaintUnsubscribe=null;
 function renderCustomerComplaints(rows){const box=document.getElementById("customerComplaintList");box.innerHTML=rows.length?rows.map(x=>'<div class="orderLine"><b>Complaint</b><div>'+escapeHtml(x.message)+'</div><div>Status: <b>'+escapeHtml(x.status||"Open")+'</b></div><div style="margin-top:7px;padding:10px;background:#eff8ef;border-radius:9px"><b>Admin Reply:</b><div>'+escapeHtml(x.adminReply||"Admin ka reply abhi pending hai.")+'</div></div></div>').join(""):"Abhi koi complaint nahi hai."}
 async function loadCustomerComplaints(){const box=document.getElementById("customerComplaintList");box.textContent="Complaints aur admin replies load ho rahe hain…";try{const user=await window.ensureCustomerAuth();if(customerComplaintUnsubscribe){customerComplaintUnsubscribe();customerComplaintUnsubscribe=null}const q=query(collection(db,"Complaints"),where("ownerId","==",user.uid));customerComplaintUnsubscribe=onSnapshot(q,snap=>{const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderCustomerComplaints(rows)},err=>{box.textContent="Reply load nahi hua: "+(err.message||err.code)})}catch(e){box.textContent="Complaint load nahi hui: "+(e.message||e.code)}}
-window.showComplaints=async function(){document.getElementById("complaintPanel").style.display="block";await loadCustomerComplaints()};
+window.showComplaints=async function(){openPanel("complaintPanel");await loadCustomerComplaints()};
 document.getElementById("customerComplaintSend").addEventListener("click",async()=>{const input=document.getElementById("customerComplaintText"),msg=document.getElementById("customerComplaintMessage"),message=input.value.trim();if(!message){msg.textContent="Pehle complaint likhiye.";return}try{const user=await window.ensureCustomerAuth();const profile=await getDoc(doc(db,"Users",user.uid));await addDoc(collection(db,"Complaints"),{ownerId:user.uid,ownerRole:"customer",ownerName:profile.exists()?profile.data().name||"Customer":"Customer",message,status:"Open",adminReply:"",createdAt:serverTimestamp()});input.value="";msg.textContent="Complaint admin ko bhej di gayi.";await loadCustomerComplaints()}catch(e){msg.textContent="Complaint send nahi hui: "+(e.message||e.code)}});
 
 </script>
