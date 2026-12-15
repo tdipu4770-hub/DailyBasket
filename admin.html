@@ -52,13 +52,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b6e8bf;border-color:#
 <div class="section" id="settings"><h3>⚙️ Delivery Pincode Settings</h3><p class="notice">Yahan add kiye gaye pincodes hi Customer Panel ke Account mein select honge. Sirf apne delivery area ke valid 6-digit pincodes add karein.</p><label for="newPincode">Add Delivery Pincode</label><div class="row"><input id="newPincode" inputmode="numeric" maxlength="6" placeholder="Example: 711106"><button class="btnSmall" id="addPincodeBtn">＋ Add</button></div><div id="pincodeList" class="item">Pincode list load ho rahi hai…</div><p id="pincodeMessage" class="notice"></p></div>
 </main></div>
 <script>
-function openSection(id){
+function openSection(id,fromPhoneBack=false){
  const home=id==="adminHome";
+ if(!fromPhoneBack && document.getElementById("adminApp").style.display!=="none"){
+  history.pushState({dailyBasketAdmin:true,section:id},"","#admin-"+id);
+ }
  document.querySelectorAll("#adminApp main .section").forEach(el=>el.style.display=(!home&&el.id===id)?"block":"none");
  document.querySelectorAll("#adminApp .heading,#adminApp .stats").forEach(el=>el.style.display=home?"":"none");
  document.querySelectorAll(".topnav button").forEach(btn=>btn.classList.toggle("active",btn.getAttribute("onclick").includes("'"+id+"'")));
  window.scrollTo({top:0,behavior:"smooth"});
 }
+window.addEventListener("popstate",function(){
+ const app=document.getElementById("adminApp");
+ if(!app || app.style.display==="none") return;
+ const visible=document.querySelector("#adminApp main .section[style*='display: block']");
+ if(visible){openSection("adminHome",true);}
+ else{history.pushState({dailyBasketAdmin:true,section:"adminHome"},"","#admin-adminHome");}
+});
 </script>
 <script>
 window.addEventListener("error",function(e){var m=document.getElementById("loginMessage");if(m)m.textContent="Admin script error: "+(e.message||"JavaScript load failed");});
@@ -73,7 +83,7 @@ document.getElementById("adminLoginForm").dataset.ready="true";
 const ADMIN_UID="alx1VLQ6eFc2CNxF74ujZZEeioD2",loginPanel=document.getElementById("loginPanel"),adminApp=document.getElementById("adminApp"),loginMessage=document.getElementById("loginMessage"),logoutBtn=document.getElementById("logoutBtn");
 let cachedOrders=[];let deliveryPincodes=[];let deliveryPartners=[];let adminLiveUnsubs=[];
 function startAdminRealtime(){if(adminLiveUnsubs.length)return;adminLiveUnsubs=[onSnapshot(collection(db,"Orders"),()=>loadDashboard()),onSnapshot(collection(db,"Users"),()=>loadDashboard()),onSnapshot(collection(db,"Products"),()=>loadDashboard()),onSnapshot(collection(db,"Complaints"),()=>loadComplaints()),onSnapshot(collection(db,"Brands"),()=>loadBrands())]}
-function showAdmin(){loginPanel.style.display="none";adminApp.style.display="grid";logoutBtn.style.display="inline-block";loadDashboard();loadDeliveryPincodes();loadComplaints();loadBrands();startAdminRealtime()}
+function showAdmin(){loginPanel.style.display="none";adminApp.style.display="grid";logoutBtn.style.display="inline-block";if(!history.state||!history.state.dailyBasketAdmin)history.pushState({dailyBasketAdmin:true,section:"adminHome"},"","#admin-adminHome");loadDashboard();loadDeliveryPincodes();loadComplaints();loadBrands();startAdminRealtime()}
 function showLogin(m=""){loginPanel.style.display="block";adminApp.style.display="none";logoutBtn.style.display="none";loginMessage.textContent=m}
 onAuthStateChanged(auth,async user=>{if(!user){showLogin();return}if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return}showAdmin()});
 document.getElementById("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();loginMessage.textContent="Signing in…";try{const c=await signInWithEmailAndPassword(auth,document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);if(c.user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.")}}catch(e){loginMessage.textContent=e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message}});
