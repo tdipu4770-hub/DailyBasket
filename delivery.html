@@ -12,45 +12,56 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DB Delivery">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6f3;color:#243128}
-header{background:#176d3c;color:white;padding:22px 17px}
-header h2{font-size:24px}
-header p{font-size:13px;margin-top:7px;color:#d8f3df}
-main{max-width:800px;margin:auto;padding:18px 15px 40px}
-.welcome{margin:8px 0 20px}
-.welcome h2{font-size:21px}
-.welcome p{color:#748074;font-size:13px;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card,.section{background:white;border:1px solid #e5ebe4;border-radius:14px;padding:17px}
-.card span{font-size:25px}
-.card p{font-size:13px;color:#748074;margin:9px 0}
-.card strong{font-size:24px;color:#176d3c}
-.section{margin-top:18px;display:none}
-.section h3{margin-bottom:15px;font-size:18px}
+:root{--green:#087b35;--deep:#005b2b;--light:#e9f8e9;--line:#dcebdd}
+body{font-family:Arial,sans-serif;background:#f4f8f4;color:#17251b;padding-bottom:88px}
+header{background:linear-gradient(115deg,#005a2a,#078b3d 65%,#00a34a);color:#fff;padding:18px 18px 20px;box-shadow:0 5px 18px #003d2026}
+.brandline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
+.brandname{font-size:clamp(24px,5vw,34px);font-weight:900;letter-spacing:-1px}.brandname span{color:#ffe34f}
+.brandtag{font-size:14px;font-weight:700;font-style:italic;margin-top:4px;color:#e3ffe9}
+.driver{display:flex;align-items:center;gap:10px}.avatar{width:52px;height:52px;border:3px solid #d7ffe1;border-radius:50%;display:grid;place-items:center;background:#eaffed;color:#087b35;font-size:25px;font-weight:900}.drivername{font-size:14px;font-weight:800}.rolepill{display:inline-block;margin-top:5px;padding:5px 9px;border-radius:20px;background:#09b843;font-size:11px;font-weight:800}
+#deliveryLogout{background:#fff!important;color:#087b35!important;margin:12px auto 0;display:block!important;padding:9px 14px}
+main{max-width:1100px;margin:auto;padding:16px 14px 30px}
+.welcome{padding:4px 2px 15px}.welcome h2{font-size:22px;color:#174b2b}.welcome p{color:#718073;font-size:13px;margin-top:5px}
+.onlinebar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#e1f8df,#f1fff0);border:1px solid #b8e9b7;border-radius:18px;padding:12px 15px;margin-bottom:15px;color:#087b35;font-weight:800}
+.onlineleft{display:flex;align-items:center;gap:10px}.onlinedot{width:13px;height:13px;border-radius:50%;background:#08b83e;box-shadow:0 0 0 5px #c9f5cf}
+.online-switch{width:54px;height:30px;border-radius:30px;background:#08a83e;position:relative;border:0;padding:0}.online-switch:after{content:"";position:absolute;right:3px;top:3px;width:24px;height:24px;background:white;border-radius:50%;box-shadow:0 1px 4px #0003}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 12px #164b1c0b;min-width:0}
+.card .staticon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#e1f7e5;font-size:23px;flex:0 0 auto}.card:nth-child(2) .staticon{background:#e1f0ff}.card:nth-child(3) .staticon{background:#fff0df}.card:nth-child(4) .staticon{background:#f4e8ff}
+.card p{font-size:11px;color:#6b796e;margin-bottom:4px}.card strong{font-size:23px;color:#102318}
+.section{background:white;border:1px solid #e0e9e0;border-radius:18px;padding:16px;margin-top:16px;box-shadow:0 4px 15px #164b1c0b}
+.section h3{margin-bottom:14px;font-size:18px;color:#174b2b}
+#assignedSection{overflow:hidden;padding:0}
+#assignedSection h3{margin:0;background:linear-gradient(90deg,#00752f,#079541);color:white;padding:15px 17px}
+#assignedOrders{padding:6px 15px 14px;color:#28372d;font-size:13px}
+#assignedOrders>div{padding:14px 0!important;border-bottom:1px solid #e6eee6!important;line-height:1.6}
+#assignedOrders>div:last-child{border-bottom:0!important}
 label{display:block;font-size:13px;font-weight:bold;margin:12px 0 7px}
-input{width:100%;padding:13px;border:1px solid #dce4dc;border-radius:9px;font-size:15px}
-button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;font-weight:bold;font-size:14px}
-.primary{width:100%;margin-top:14px}
-.secondary{background:#e9f4eb;color:#176d3c}
+input{width:100%;padding:13px;border:1px solid #dce4dc;border-radius:10px;font-size:15px}
+button{border:0;border-radius:10px;padding:13px;background:#087b35;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{width:100%;margin-top:14px}.secondary{background:#e9f4eb;color:#176d3c}
 .notice{font-size:13px;line-height:1.5;color:#778277;margin-top:12px}
 .result{background:#eff7ef;padding:14px;border-radius:10px;margin-top:13px;display:none;word-break:break-word}
-.topnav{position:sticky;top:0;z-index:20;display:none;gap:9px;align-items:center;overflow-x:auto;white-space:nowrap;padding:10px 12px;background:#fff;border-bottom:1px solid #e2eaf4;box-shadow:0 3px 12px rgba(0,0,0,.05);scrollbar-width:thin}.topnav button{flex:0 0 auto;border:1px solid #dce7f4;background:#f0f6ff;color:#174f91;border-radius:24px;padding:11px 14px;font-weight:bold;font-size:13px}.topnav button.active{background:#1684e8;color:white;border-color:#1684e8}@media(min-width:700px){.topnav{justify-content:center;overflow-x:visible;flex-wrap:wrap}}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.topnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:4px;justify-content:space-around;align-items:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(100deg,#005a2a,#087b35);box-shadow:0 -5px 18px #003d2026;overflow-x:auto}
+.topnav button{flex:1 0 auto;min-width:58px;border:0;background:transparent;color:#e7ffeb;border-radius:13px;padding:8px 7px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.topnav button.active{background:#12bd37;color:white;box-shadow:0 3px 10px #003b1b55}
+.topnav button .navico{font-size:20px;line-height:1}
+@media(min-width:700px){main{padding:22px 20px 35px}.stats{grid-template-columns:repeat(4,1fr)}.card{padding:18px}.topnav{left:50%;right:auto;transform:translateX(-50%);width:min(650px,90vw);border-radius:18px 18px 0 0}}
+@media(max-width:390px){.drivername{font-size:12px}.avatar{width:44px;height:44px}.brandtag{font-size:12px}.card{padding:11px;gap:8px}.card .staticon{width:40px;height:40px}}
 </style>
 </head>
 <body>
 <header>
-<h2>🚚 DailyBasket</h2>
-<p>Delivery Partner Dashboard</p>
+<div class="brandline"><div><div class="brandname">Daily<span>Basket</span> 🚚</div><div class="brandtag">Delivery Partner Panel</div></div><div class="driver"><div class="avatar" id="driverAvatar">D</div><div><div class="drivername" id="driverHeaderName">Delivery Partner</div><span class="rolepill">✓ Delivery Boy</span></div></div></div>
 <button id="deliveryLogout" style="display:none;margin-top:12px;background:#fff;color:#176d3c">Logout</button>
 </header>
 <nav id="deliveryNav" class="topnav" aria-label="Delivery navigation">
-<button class="active" onclick="openDeliverySection('dashboard')">⌂ Dashboard</button>
-<button onclick="openDeliverySection('assignedSection')">📋 My Assigned Orders</button>
-<button onclick="openDeliverySection('findSection')">🔎 Find Order</button>
-<button onclick="openDeliverySection('scanSection')">📷 Scan QR</button>
-<button onclick="openDeliverySection('infoSection')">📍 Delivery Info</button><button onclick="openDeliverySection('statusSection')">📦 Update Status</button>
-<button onclick="openDeliverySection('supportSection')">☎ Help & Support</button>
-<button onclick="document.getElementById('deliveryLogout').click()">↪ Logout</button></nav>
+<button class="active" onclick="openDeliverySection('dashboard')"><span class="navico">⌂</span>Home</button>
+<button onclick="openDeliverySection('assignedSection')"><span class="navico">▤</span>My Orders</button>
+<button onclick="openDeliverySection('infoSection')"><span class="navico">₹</span>Earnings</button>
+<button onclick="openDeliverySection('supportSection')"><span class="navico">⚙</span>Settings</button>
+<button onclick="document.getElementById('deliveryLogout').click()"><span class="navico">⇥</span>Logout</button>
+</nav>
 <section id="deliveryLogin" style="max-width:440px;margin:35px auto;background:#fff;padding:22px;border-radius:16px;border:1px solid #e5ebe4">
 <h2 style="color:#176d3c;margin-bottom:8px">Delivery Partner Login</h2><p class="notice">Admin se mila email aur password enter karein.</p>
 <label for="deliveryLoginEmail">Email</label><input id="deliveryLoginEmail" type="email" autocomplete="username" placeholder="Delivery email">
@@ -62,17 +73,16 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <h2>Hello, Delivery Partner! 👋</h2>
 <p>Manage your assigned grocery deliveries.</p>
 </div>
-
-<div class="section" id="assignedSection">
-<h3>📋 My Assigned Orders</h3>
-<div id="assignedOrders" class="notice">Assigned orders yahan dikhengi.</div>
-</div>
-
+<div class="onlinebar"><div class="onlineleft"><span class="onlinedot"></span><span>You are Online</span></div><button class="online-switch" type="button" aria-label="Online status"></button></div>
 <div class="stats">
-<div class="card"><span>📦</span><p>Assigned Orders</p><strong>0</strong></div>
-<div class="card"><span>🚚</span><p>In Transit</p><strong>0</strong></div>
-<div class="card"><span>✅</span><p>Delivered</p><strong>0</strong></div>
-<div class="card"><span>⏳</span><p>Pending</p><strong>0</strong></div>
+<div class="card"><span class="staticon">📦</span><div><p>Total Orders</p><strong id="statAssigned">0</strong></div></div>
+<div class="card"><span class="staticon">✓</span><div><p>Delivered</p><strong id="statDelivered">0</strong></div></div>
+<div class="card"><span class="staticon">◷</span><div><p>On the Way</p><strong id="statTransit">0</strong></div></div>
+<div class="card"><span class="staticon">★</span><div><p>Pending</p><strong id="statPending">0</strong></div></div>
+</div>
+<div class="section" id="assignedSection" style="display:block">
+<h3>🛵 Current Order / My Assigned Orders</h3>
+<div id="assignedOrders" class="notice">Assigned orders yahan dikhengi.</div>
 </div>
 
 <div class="section" id="findSection">
@@ -111,8 +121,8 @@ button{border:0;border-radius:9px;padding:13px;background:#176d3c;color:white;fo
 <script>
 function openDeliverySection(id){
  const home=id==="dashboard";
- document.querySelectorAll("#deliveryDashboard .section").forEach(el=>el.style.display=(!home&&el.id===id)?"block":"none");
- document.querySelectorAll("#deliveryDashboard .welcome,#deliveryDashboard .stats").forEach(el=>el.style.display=home?"":"none");
+ document.querySelectorAll("#deliveryDashboard .section").forEach(el=>el.style.display=(el.id===id || (home&&el.id==="assignedSection"))?"block":"none");
+ document.querySelectorAll("#deliveryDashboard .welcome,#deliveryDashboard .stats,#deliveryDashboard .onlinebar").forEach(el=>el.style.display=home?"":"none");
  document.querySelectorAll("#deliveryNav button").forEach(btn=>btn.classList.toggle("active",btn.getAttribute("onclick").includes("'"+id+"'") || (home&&btn.getAttribute("onclick").includes("'dashboard'"))));
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -156,10 +166,10 @@ const auth=getAuth(deliveryFirebaseApp);
 import {getFirestore,doc,getDoc,collection,query,where,getDocs,updateDoc,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const deliveryDb=getFirestore(deliveryFirebaseApp);
 const login=document.getElementById("deliveryLogin"),dash=document.getElementById("deliveryDashboard"),msg=document.getElementById("deliveryLoginMessage"),logout=document.getElementById("deliveryLogout");let currentDeliveryUser=null;
-async function verifyDelivery(user){const snap=await getDoc(doc(deliveryDb,"Users",user.uid));if(!snap.exists()||snap.data().role!=="delivery"||snap.data().blocked===true){await signOut(auth);login.style.display="block";dash.style.display="none";msg.textContent="Yeh active Delivery Partner account nahi hai. Admin se sampark karein.";return false}login.style.display="none";dash.style.display="block";document.getElementById("deliveryNav").style.display="flex";openDeliverySection("dashboard");logout.style.display="inline-block";currentDeliveryUser=user;document.querySelector(".welcome h2").textContent="Hello, "+(snap.data().name||"Delivery Partner")+"! 👋";await loadAssignedOrders();await loadDeliveryComplaints();return true}
+async function verifyDelivery(user){const snap=await getDoc(doc(deliveryDb,"Users",user.uid));if(!snap.exists()||snap.data().role!=="delivery"||snap.data().blocked===true){await signOut(auth);login.style.display="block";dash.style.display="none";msg.textContent="Yeh active Delivery Partner account nahi hai. Admin se sampark karein.";return false}login.style.display="none";dash.style.display="block";document.getElementById("deliveryNav").style.display="flex";openDeliverySection("dashboard");logout.style.display="inline-block";currentDeliveryUser=user;const deliveryName=snap.data().name||"Delivery Partner";document.querySelector(".welcome h2").textContent="Hello, "+deliveryName+"! 👋";document.getElementById("driverHeaderName").textContent=deliveryName;document.getElementById("driverAvatar").textContent=deliveryName.trim().charAt(0).toUpperCase();await loadAssignedOrders();await loadDeliveryComplaints();return true}
 onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.style.display="none";document.getElementById("deliveryNav").style.display="none";logout.style.display="none";return}try{await verifyDelivery(user)}catch(e){msg.textContent="Account verify nahi hua: "+(e.message||e.code)}});
 document.getElementById("deliveryLoginBtn").addEventListener("click",async()=>{const email=document.getElementById("deliveryLoginEmail").value.trim(),password=document.getElementById("deliveryLoginPassword").value;if(!email||!password){msg.textContent="Email aur password bhariye.";return}msg.textContent="Login ho raha hai…";try{const c=await signInWithEmailAndPassword(auth,email,password);await verifyDelivery(c.user)}catch(e){msg.textContent=e.code==="auth/invalid-credential"?"Email ya password galat hai.":(e.message||e.code)}});
-async function loadAssignedOrders(){const box=document.getElementById("assignedOrders");if(!currentDeliveryUser)return;try{const q=query(collection(deliveryDb,"Orders"),where("deliveryBoyId","==",currentDeliveryUser.uid));const snap=await getDocs(q);const rows=snap.docs.map(x=>({id:x.id,...x.data()}));box.innerHTML=rows.length?rows.map(o=>'<div style="padding:12px 0;border-bottom:1px solid #e5ebe4"><b>Order '+esc(o.id)+'</b><p>'+esc(o.customerName||"Customer")+' · '+esc(o.phone||"")+'</p><p>'+esc(o.address||"")+', '+esc(o.pincode||"")+'</p><p>Items: '+(o.items||[]).map(i=>esc(i.name)+' × '+esc(i.quantityLabel||i.quantity||"")).join(", ")+'</p><p><b>Total: ₹'+Number(o.total||0).toFixed(2)+'</b> · '+esc(o.status||"New")+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a href="tel:'+esc(String(o.phone||"").replace(/[^0-9+]/g,""))+'" style="display:inline-block;text-decoration:none;border-radius:9px;padding:13px;background:#176d3c;color:white;font-weight:bold;font-size:14px">📞 Call Customer</a><button data-delivery-status="'+esc(o.id)+'" data-next-status="Out for Delivery">Mark Out for Delivery</button><button class="secondary" data-delivery-status="'+esc(o.id)+'" data-next-status="Delivered">Mark Delivered</button></div></div>').join(""):"Abhi aapko koi order assign nahi hua hai.";box.querySelectorAll("[data-delivery-status]").forEach(b=>b.addEventListener("click",async()=>{try{await updateDoc(doc(deliveryDb,"Orders",b.dataset.deliveryStatus),{status:b.dataset.nextStatus,deliveryUpdatedAt:serverTimestamp()});await loadAssignedOrders()}catch(e){alert("Status update nahi hua: "+(e.message||e.code))}}));}catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code)}}function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+async function loadAssignedOrders(){const box=document.getElementById("assignedOrders");if(!currentDeliveryUser)return;try{const q=query(collection(deliveryDb,"Orders"),where("deliveryBoyId","==",currentDeliveryUser.uid));const snap=await getDocs(q);const rows=snap.docs.map(x=>({id:x.id,...x.data()}));const delivered=rows.filter(o=>String(o.status||"").toLowerCase()==="delivered").length;const transit=rows.filter(o=>String(o.status||"").toLowerCase().includes("delivery")||String(o.status||"").toLowerCase().includes("transit")).length;document.getElementById("statAssigned").textContent=rows.length;document.getElementById("statDelivered").textContent=delivered;document.getElementById("statTransit").textContent=transit;document.getElementById("statPending").textContent=Math.max(0,rows.length-delivered-transit);box.innerHTML=rows.length?rows.map(o=>'<div style="padding:12px 0;border-bottom:1px solid #e5ebe4"><b>Order '+esc(o.id)+'</b><p>'+esc(o.customerName||"Customer")+' · '+esc(o.phone||"")+'</p><p>'+esc(o.address||"")+', '+esc(o.pincode||"")+'</p><p>Items: '+(o.items||[]).map(i=>esc(i.name)+' × '+esc(i.quantityLabel||i.quantity||"")).join(", ")+'</p><p><b>Total: ₹'+Number(o.total||0).toFixed(2)+'</b> · '+esc(o.status||"New")+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a href="tel:'+esc(String(o.phone||"").replace(/[^0-9+]/g,""))+'" style="display:inline-block;text-decoration:none;border-radius:9px;padding:13px;background:#176d3c;color:white;font-weight:bold;font-size:14px">📞 Call Customer</a><button data-delivery-status="'+esc(o.id)+'" data-next-status="Out for Delivery">Mark Out for Delivery</button><button class="secondary" data-delivery-status="'+esc(o.id)+'" data-next-status="Delivered">Mark Delivered</button></div></div>').join(""):"Abhi aapko koi order assign nahi hua hai.";box.querySelectorAll("[data-delivery-status]").forEach(b=>b.addEventListener("click",async()=>{try{await updateDoc(doc(deliveryDb,"Orders",b.dataset.deliveryStatus),{status:b.dataset.nextStatus,deliveryUpdatedAt:serverTimestamp()});await loadAssignedOrders()}catch(e){alert("Status update nahi hua: "+(e.message||e.code))}}));}catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code)}}function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 async function loadDeliveryComplaints(){const box=document.getElementById("deliveryComplaintList");if(!currentDeliveryUser)return;try{const q=query(collection(deliveryDb,"Complaints"),where("ownerId","==",currentDeliveryUser.uid));const snap=await getDocs(q);const rows=snap.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));box.innerHTML=rows.length?rows.map(x=>'<div style="padding:12px 0;border-bottom:1px solid #e5ebe4"><b>Your Complaint</b><p>'+esc(x.message)+'</p><p>Status: <b>'+esc(x.status||"Open")+'</b></p><p>Admin Reply: '+esc(x.adminReply||"Waiting for admin reply")+'</p></div>').join(""):"Abhi koi complaint nahi hai."}catch(e){box.textContent="Complaint load nahi hui: "+(e.message||e.code)}}
 document.getElementById("deliveryComplaintSend").addEventListener("click",async()=>{const input=document.getElementById("deliveryComplaintText"),out=document.getElementById("deliveryComplaintMessage"),message=input.value.trim();if(!message){out.textContent="Pehle complaint likhiye.";return}if(!currentDeliveryUser){out.textContent="Pehle login karein.";return}try{const userDoc=await getDoc(doc(deliveryDb,"Users",currentDeliveryUser.uid));await addDoc(collection(deliveryDb,"Complaints"),{ownerId:currentDeliveryUser.uid,ownerRole:"delivery",ownerName:userDoc.data()?.name||"Delivery Partner",message,status:"Open",adminReply:"",createdAt:serverTimestamp()});input.value="";out.textContent="Complaint admin ko bhej di gayi.";await loadDeliveryComplaints()}catch(e){out.textContent="Complaint send nahi hui: "+(e.message||e.code)}});
