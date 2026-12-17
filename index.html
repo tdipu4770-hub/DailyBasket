@@ -161,8 +161,21 @@ async function showOrders(){
   box.innerHTML=rows.map(o=>{
    const when=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"";
    const items=(o.items||[]).map(i=>escapeHtml(i.name)+" × "+escapeHtml(i.quantityLabel||String(i.quantity||1)+" "+(i.unit||""))).join(", ");
-   return '<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: <b>'+escapeHtml(o.status||"New")+'</b></div>'+(o.deliveryScheduled?'<div style="margin:8px 0;padding:10px;background:#eaf8eb;border-radius:9px;color:#176d3c;font-weight:700">📦 Delivery tomorrow 7 AM</div>':'')+'<div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+items+'</div>'+(when?'<div class="muted">'+escapeHtml(when)+'</div>':'')+'</div>';
+   const canCancel=["New","Accepted","Packed"].includes(o.status||"New");
+   return '<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: <b>'+escapeHtml(o.status||"New")+'</b></div>'+(o.status==="Cancelled"?'<div style="margin:8px 0;padding:10px;background:#fff0f0;border-radius:9px;color:#b42318;font-weight:700">❌ This order has been cancelled.</div>':'')+(o.deliveryScheduled?'<div style="margin:8px 0;padding:10px;background:#eaf8eb;border-radius:9px;color:#176d3c;font-weight:700">📦 Delivery tomorrow 7 AM</div>':'')+'<div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+items+'</div>'+(when?'<div class="muted">'+escapeHtml(when)+'</div>':'')+(canCancel?'<button type="button" class="secondaryBtn" data-cancel-order="'+escapeHtml(o.id)+'" style="margin-top:10px;background:#b42318;color:#fff">Cancel Order</button>':'')+'</div>';
   }).join("");
+  box.querySelectorAll("[data-cancel-order]").forEach(button=>button.addEventListener("click",async()=>{
+   const orderId=button.dataset.cancelOrder;
+   if(!confirm("Kya aap is order ko cancel karna chahte hain?"))return;
+   button.disabled=true;button.textContent="Cancelling…";
+   try{
+    await updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelledAt:serverTimestamp()});
+    await showOrders();
+   }catch(error){
+    button.disabled=false;button.textContent="Cancel Order";
+    alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.");
+   }
+  }));
  }catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code||"Unknown error")}
 }
 window.showOrders=showOrders;
