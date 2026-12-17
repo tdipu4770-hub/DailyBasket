@@ -85,7 +85,21 @@ let cachedOrders=[];let deliveryPincodes=[];let deliveryPartners=[];let adminLiv
 function startAdminRealtime(){if(adminLiveUnsubs.length)return;adminLiveUnsubs=[onSnapshot(collection(db,"Orders"),()=>loadDashboard()),onSnapshot(collection(db,"Users"),()=>{loadDashboard();loadDeliveryAccounts()}),onSnapshot(collection(db,"Products"),()=>loadDashboard()),onSnapshot(collection(db,"Complaints"),()=>loadComplaints()),onSnapshot(collection(db,"Brands"),()=>loadBrands())]}
 function showAdmin(){loginPanel.style.display="none";adminApp.style.display="grid";logoutBtn.style.display="inline-block";if(!history.state||!history.state.dailyBasketAdmin)history.pushState({dailyBasketAdmin:true,section:"adminHome"},"","#admin-adminHome");loadDashboard();loadDeliveryAccounts();loadDeliveryPincodes();loadComplaints();loadBrands();startAdminRealtime()}
 function showLogin(m=""){loginPanel.style.display="block";adminApp.style.display="none";logoutBtn.style.display="none";loginMessage.textContent=m}
-onAuthStateChanged(auth,async user=>{if(!user){showLogin();return}if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return}showAdmin()});
+// Wait for Firebase to restore the saved browser session before showing the login form.
+loginPanel.style.display="none";
+adminApp.style.display="none";
+(async()=>{
+  try{
+    await auth.authStateReady();
+    onAuthStateChanged(auth,async user=>{
+      if(!user){showLogin();return}
+      if(user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.");return}
+      showAdmin()
+    });
+  }catch(error){
+    showLogin("Login session check failed. Please refresh the page.");
+  }
+})();
 document.getElementById("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();loginMessage.textContent="Signing in…";try{const c=await signInWithEmailAndPassword(auth,document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);if(c.user.uid!==ADMIN_UID){await signOut(auth);showLogin("Access denied: this account is not the registered admin.")}}catch(e){loginMessage.textContent=e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message}});
 logoutBtn.addEventListener("click",()=>signOut(auth));
 document.getElementById("createDeliveryBtn").addEventListener("click",async()=>{
