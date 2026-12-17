@@ -101,6 +101,15 @@ function closePanel(id){
  }
 }
 window.addEventListener("popstate",()=>{
+ const successPanel=document.getElementById("successPanel");
+ if(successPanel&&successPanel.classList.contains("show")){
+  successPanel.classList.remove("show");
+  successPanel.setAttribute("aria-hidden","true");
+  activePanelId=null;
+  setActive(document.querySelectorAll("nav button")[0]);
+  window.scrollTo({top:0,behavior:"smooth"});
+  return;
+ }
  if(activePanelId){
   const panel=document.getElementById(activePanelId);
   if(panel)panel.style.display="none";
@@ -109,7 +118,14 @@ window.addEventListener("popstate",()=>{
  setActive(document.querySelectorAll("nav button")[0]);
  window.scrollTo({top:0,behavior:"smooth"});
 });
-function closeSuccess(){document.getElementById("successPanel").classList.remove("show");showOrders()}function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"})}function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+function closeSuccess(){
+ const panel=document.getElementById("successPanel");
+ if(panel){panel.classList.remove("show");panel.setAttribute("aria-hidden","true");}
+ activePanelId=null;
+ setActive(document.querySelectorAll("nav button")[0]);
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(history.state&&history.state.dailyBasketSuccess){history.back();}
+}function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"})}function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
 function unitType(p){if(p.vegGramKg===true)return "kg";const u=String(p.unit||"Piece").toLowerCase();if(u==="kilogram"||u==="kg")return "kg";if(u==="gram"||u==="g")return "g";if(u==="liter"||u==="litre"||u==="l")return "l";if(u==="milliliter"||u==="millilitre"||u==="ml")return "ml";return "count"}
 function unitPriceLabel(p){const t=unitType(p);return t==="kg"?"kg":t==="g"?"g":t==="l"?"L":t==="ml"?"ml":p.unit||"Piece"}
 function quantityOptions(p){const t=unitType(p);if(t==="kg"||t==="g")return '<option value="100">100 g</option><option value="250" selected>250 g</option><option value="500">500 g</option><option value="1000">1 kg</option>';if(t==="l"||t==="ml")return '<option value="100">100 ml</option><option value="250" selected>250 ml</option><option value="500">500 ml</option><option value="1000">1 L</option>';return '<option value="1" selected>1 '+escapeHtml(p.unit||"Piece")+'</option><option value="2">2 '+escapeHtml(p.unit||"Piece")+'</option><option value="3">3 '+escapeHtml(p.unit||"Piece")+'</option><option value="5">5 '+escapeHtml(p.unit||"Piece")+'</option>'}
@@ -180,6 +196,7 @@ async function placeOrder(){
      }
     }
     successPanel.setAttribute("aria-hidden","false");
+    if(!(history.state&&history.state.dailyBasketSuccess))history.pushState({dailyBasketSuccess:true},"");
    }else{alert("🎉 Order Confirmed! Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":""));}
   }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"));}
  }
