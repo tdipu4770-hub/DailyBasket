@@ -219,7 +219,30 @@ async function placeOrder(){
     successPanel.setAttribute("aria-hidden","false");
     if(!(history.state&&history.state.dailyBasketSuccess))history.pushState({dailyBasketSuccess:true},"");
     if(successOrdersTimer)clearTimeout(successOrdersTimer);
-    successOrdersTimer=setTimeout(()=>{successOrdersTimer=null;openOrdersAfterSuccess();},3000);
+    successOrdersTimer=window.setTimeout(async()=>{
+     successOrdersTimer=null;
+     try{
+      successPanel.classList.remove("show");
+      successPanel.setAttribute("aria-hidden","true");
+      successPanel.style.display="none";
+      successPanel.style.visibility="hidden";
+      successPanel.style.opacity="0";
+      activePanelId=null;
+      history.replaceState({dailyBasketHome:true},"",location.pathname+location.search+location.hash);
+      const ordersPanel=document.getElementById("ordersPanel");
+      if(ordersPanel)ordersPanel.style.display="block";
+      activePanelId="ordersPanel";
+      const navButtons=document.querySelectorAll("nav button");
+      if(navButtons[3])setActive(navButtons[3]);
+      await showOrders();
+     }catch(autoOpenError){
+      console.error("My Orders auto-open failed:",autoOpenError);
+      const ordersPanel=document.getElementById("ordersPanel");
+      if(ordersPanel)ordersPanel.style.display="block";
+      const ordersList=document.getElementById("ordersList");
+      if(ordersList)ordersList.textContent="Order place ho gaya. My Orders kholne ke liye neeche My Orders dabayein.";
+     }
+    },1800);
    }else{alert("🎉 Order Confirmed! Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":""));}
   }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"));}
  }
