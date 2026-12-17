@@ -135,14 +135,15 @@ async function placeOrder(){
    return;
   }
   if(hour<7){shopMessage.textContent="🕖 Shop subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.";msg.textContent="Abhi order timing band hai. Subah 7 AM se 8 PM tak order karein.";return}
-  if(hour>=20){shopMessage.textContent="🌙 Shop abhi band hai. Next delivery Tomorrow 7 AM.";msg.textContent="Abhi order timing band hai. Next delivery kal subah 7 AM hogi.";return}
-  shopMessage.textContent="🟢 Shop open hai! Aap raat 8 PM tak order kar sakte hain.";
+  const afterOrderHours=hour>=20;
+  if(afterOrderHours){shopMessage.textContent="🌙 Shop abhi band hai. Orders kal subah 7 AM delivery ke liye liye ja rahe hain.";}
+  else{shopMessage.textContent="🟢 Shop open hai! Aap order place kar sakte hain.";}
   msg.textContent="Order place ho raha hai…";
   const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
-  const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",createdAt:serverTimestamp()};
+  const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",deliveryNote:afterOrderHours?"Delivery tomorrow 7 AM":"",deliveryScheduled:afterOrderHours,createdAt:serverTimestamp()};
   const ref=await addDoc(collection(db,"Orders"),order);
   cart={};saveCart();updateCartCount();renderCart();msg.textContent="";closePanel("cartPanel");
-  document.getElementById("successOrderId").textContent="Order ID: "+ref.id;
+  document.getElementById("successOrderId").textContent="Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":"");
   document.getElementById("successPanel").classList.add("show");
  }catch(e){msg.textContent="Order place nahi hua: "+(e.message||e.code||"Unknown error");}
 }
@@ -160,7 +161,7 @@ async function showOrders(){
   box.innerHTML=rows.map(o=>{
    const when=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"";
    const items=(o.items||[]).map(i=>escapeHtml(i.name)+" × "+escapeHtml(i.quantityLabel||String(i.quantity||1)+" "+(i.unit||""))).join(", ");
-   return '<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: <b>'+escapeHtml(o.status||"New")+'</b></div><div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+items+'</div>'+(when?'<div class="muted">'+escapeHtml(when)+'</div>':'')+'</div>';
+   return '<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: <b>'+escapeHtml(o.status||"New")+'</b></div>'+(o.deliveryScheduled?'<div style="margin:8px 0;padding:10px;background:#eaf8eb;border-radius:9px;color:#176d3c;font-weight:700">📦 Delivery tomorrow 7 AM</div>':'')+'<div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+items+'</div>'+(when?'<div class="muted">'+escapeHtml(when)+'</div>':'')+'</div>';
   }).join("");
  }catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code||"Unknown error")}
 }
