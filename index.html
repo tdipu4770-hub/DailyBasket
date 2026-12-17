@@ -163,19 +163,20 @@ async function placeOrder(){
   cart={};saveCart();updateCartCount();renderCart();msg.textContent="";closePanel("cartPanel");
   document.getElementById("successOrderId").textContent="Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":"");
   const successPanel=document.getElementById("successPanel");
-  successPanel.style.display="flex";
-  successPanel.style.visibility="visible";
-  successPanel.classList.remove("show");
   const successCard=successPanel.querySelector(".successCard");
+  successPanel.classList.add("show");
+  successPanel.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 38%,#1c9a55 0,#07552f 72%)!important;padding:22px!important;";
   if(successCard){
-   successCard.style.animation="none";
-   successCard.querySelectorAll("*").forEach(el=>{el.style.animation="none"});
-   void successCard.offsetWidth;
-   successCard.style.animation="";
-   successCard.querySelectorAll("*").forEach(el=>{el.style.animation=""});
+   successCard.style.cssText+=";display:block!important;visibility:visible!important;opacity:1!important;";
+   if(typeof successCard.animate==="function"){
+    successCard.animate([{opacity:0,transform:"translateY(35px) scale(.82)"},{opacity:1,transform:"translateY(-5px) scale(1.02)",offset:.75},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:650,easing:"cubic-bezier(.2,.9,.25,1.2)"});
+    const basket=successCard.querySelector(".successBasket");
+    const tick=successCard.querySelector(".successCheck");
+    if(basket)basket.animate([{transform:"translateY(-30px) rotate(-12deg) scale(.65)",opacity:0},{transform:"translateY(7px) rotate(5deg) scale(1.12)",opacity:1,offset:.7},{transform:"translateY(0) rotate(0) scale(1)",opacity:1}],{duration:750,easing:"ease-out"});
+    if(tick)tick.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.75},{transform:"scale(1)",opacity:1}],{duration:600,easing:"ease-out"});
+   }
   }
-  void successPanel.offsetWidth;
-  requestAnimationFrame(()=>successPanel.classList.add("show"));
+  successPanel.setAttribute("aria-hidden","false");
  }catch(e){msg.textContent="Order place nahi hua: "+(e.message||e.code||"Unknown error");}
 }
 async function showOrders(){
