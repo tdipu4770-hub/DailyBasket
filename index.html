@@ -125,60 +125,65 @@ function showCart(){openPanel("cartPanel");renderCart()}
 function renderCart(){const box=document.getElementById("cartItems");const rows=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);if(!p)return "";const t=unitType(p),step=(t==="kg"||t==="g"||t==="l"||t==="ml")?50:1;return '<div class="cartLine"><b>'+escapeHtml(p.name)+'</b><div>₹'+Number(p.price).toFixed(2)+' / '+escapeHtml(unitPriceLabel(p))+'</div><div class="qtyRow"><button onclick="changeQty(\''+id+'\',-'+step+')">−</button><b>'+displayQuantity(p,q)+'</b><button onclick="changeQty(\''+id+'\','+step+')">+</button><button onclick="removeItem(\''+id+'\')">Remove</button></div><div>Item total: ₹'+itemPrice(p,q).toFixed(2)+'</div></div>'}).join("");box.innerHTML=rows||'<p class="muted">Aapka cart abhi khaali hai.</p>';const sub=cartTotal(),fee=deliveryCharge(sub),grand=sub+fee;document.getElementById("cartSummary").innerHTML='<div class="summaryLine"><span>Product Total</span><b>₹'+sub.toFixed(2)+'</b></div><div class="summaryLine"><span>Delivery Charge</span><b>'+(fee?'₹'+fee.toFixed(2):'FREE')+'</b></div><div class="summaryLine" style="font-size:18px;color:#176d3c"><span>Grand Total</span><b>₹'+grand.toFixed(2)+'</b></div><p class="deliveryNote">'+(fee?'₹30 ya usse zyada shopping par delivery FREE ho jayegi.':'Aapki delivery FREE hai!')+'</p>';document.getElementById("cartMessage").textContent=""}
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();updateCartCount();renderCart()}function removeItem(id){delete cart[id];saveCart();updateCartCount();renderCart()}
 async function placeOrder(){
- const msg=document.getElementById("cartMessage");
- const now=new Date(),hour=now.getHours();
- const shopMessage=document.getElementById("shopMessage");
- try{
-  msg.textContent="Account aur delivery pincode check ho raha hai…";
-  const customerUser=await window.ensureCustomerAuth();
-  if(!customerUser){msg.textContent="Customer account connect nahi hua. Internet check karke page refresh karein.";return}
-  const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q)}:null}).filter(Boolean);
-  if(!items.length){msg.textContent="Cart khaali hai. Pehle product add kijiye.";return}
-  await window.loadAllowedPincodes();
-  const profileRef=doc(db,"Users",customerUser.uid);
-  let profileSnap=await getDoc(profileRef);
-  if(!profileSnap.exists()){
-   await setDoc(profileRef,{phone:"",role:"customer",blocked:false,name:"",address:"",nearbyLocation:"",floorNumber:"",pincode:""});
-   profileSnap=await getDoc(profileRef);
-  }
-  const profile=profileSnap.data()||{};
-  if(profile.blocked===true){msg.textContent="Aapka account blocked hai. Admin se sampark kijiye.";return}
-  if(!profile.name||!profile.phone||!profile.address||!allowedPincodes.includes(String(profile.pincode||""))){
-   pendingCheckout=true;
-   await window.loadProfile(customerUser);
-   document.getElementById("profilePincode").value=allowedPincodes.includes(String(profile.pincode||""))?String(profile.pincode):"";
-   msg.textContent="Pehle apna account details bhariye. Save hote hi order place ho jayega.";
-   closePanel("cartPanel");
-   showAccount();
-   return;
-  }
-  if(hour<7){shopMessage.textContent="🕖 Shop subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.";msg.textContent="Abhi order timing band hai. Subah 7 AM se 8 PM tak order karein.";return}
-  const afterOrderHours=hour>=20;
-  if(afterOrderHours){shopMessage.textContent="🌙 Shop abhi band hai. Orders kal subah 7 AM delivery ke liye liye ja rahe hain.";}
-  else{shopMessage.textContent="🟢 Shop open hai! Aap order place kar sakte hain.";}
-  msg.textContent="Order place ho raha hai…";
-  const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
-  const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",deliveryNote:afterOrderHours?"Delivery tomorrow 7 AM":"",deliveryScheduled:afterOrderHours,createdAt:serverTimestamp()};
-  const ref=await addDoc(collection(db,"Orders"),order);
-  cart={};saveCart();updateCartCount();renderCart();msg.textContent="";closePanel("cartPanel");
-  document.getElementById("successOrderId").textContent="Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":"");
-  const successPanel=document.getElementById("successPanel");
-  const successCard=successPanel.querySelector(".successCard");
-  successPanel.classList.add("show");
-  successPanel.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 38%,#1c9a55 0,#07552f 72%)!important;padding:22px!important;";
-  if(successCard){
-   successCard.style.cssText+=";display:block!important;visibility:visible!important;opacity:1!important;";
-   if(typeof successCard.animate==="function"){
-    successCard.animate([{opacity:0,transform:"translateY(35px) scale(.82)"},{opacity:1,transform:"translateY(-5px) scale(1.02)",offset:.75},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:650,easing:"cubic-bezier(.2,.9,.25,1.2)"});
-    const basket=successCard.querySelector(".successBasket");
-    const tick=successCard.querySelector(".successCheck");
-    if(basket)basket.animate([{transform:"translateY(-30px) rotate(-12deg) scale(.65)",opacity:0},{transform:"translateY(7px) rotate(5deg) scale(1.12)",opacity:1,offset:.7},{transform:"translateY(0) rotate(0) scale(1)",opacity:1}],{duration:750,easing:"ease-out"});
-    if(tick)tick.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.75},{transform:"scale(1)",opacity:1}],{duration:600,easing:"ease-out"});
+  const msg=document.getElementById("cartMessage");
+  const setCartMessage=value=>{if(msg)msg.textContent=value;};
+  const shopMessage=document.getElementById("shopMessage");
+  const setShopMessage=value=>{if(shopMessage)shopMessage.textContent=value;};
+  const hour=new Date().getHours();
+  try{
+   setCartMessage("Account aur delivery pincode check ho raha hai…");
+   const customerUser=await window.ensureCustomerAuth();
+   if(!customerUser){setCartMessage("Customer account connect nahi hua. Internet check karke page refresh karein.");return}
+   const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q)}:null}).filter(Boolean);
+   if(!items.length){setCartMessage("Cart khaali hai. Pehle product add kijiye.");return}
+   await window.loadAllowedPincodes();
+   const profileRef=doc(db,"Users",customerUser.uid);
+   let profileSnap=await getDoc(profileRef);
+   if(!profileSnap.exists()){
+    await setDoc(profileRef,{phone:"",role:"customer",blocked:false,name:"",address:"",nearbyLocation:"",floorNumber:"",pincode:""});
+    profileSnap=await getDoc(profileRef);
    }
-  }
-  successPanel.setAttribute("aria-hidden","false");
- }catch(e){msg.textContent="Order place nahi hua: "+(e.message||e.code||"Unknown error");}
-}
+   const profile=profileSnap.data()||{};
+   if(profile.blocked===true){setCartMessage("Aapka account blocked hai. Admin se sampark kijiye.");return}
+   if(!profile.name||!profile.phone||!profile.address||!allowedPincodes.includes(String(profile.pincode||""))){
+    pendingCheckout=true;await window.loadProfile(customerUser);
+    const pin=document.getElementById("profilePincode");
+    if(pin)pin.value=allowedPincodes.includes(String(profile.pincode||""))?String(profile.pincode):"";
+    setCartMessage("Pehle apna account details bhariye. Save hote hi order place ho jayega.");
+    closePanel("cartPanel");showAccount();return;
+   }
+   if(hour<7){setShopMessage("🕖 Shop subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.");setCartMessage("Abhi order timing band hai. Subah 7 AM se 8 PM tak order karein.");return}
+   const afterOrderHours=hour>=20;
+   setShopMessage(afterOrderHours?"🌙 Shop abhi band hai. Orders kal subah 7 AM delivery ke liye liye ja rahe hain.":"🟢 Shop open hai! Aap order place kar sakte hain.");
+   setCartMessage("Order place ho raha hai…");
+   const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
+   const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",deliveryNote:afterOrderHours?"Delivery tomorrow 7 AM":"",deliveryScheduled:afterOrderHours,createdAt:serverTimestamp()};
+   const ref=await addDoc(collection(db,"Orders"),order);
+   cart={};saveCart();updateCartCount();
+   try{renderCart();}catch(uiError){console.warn("Cart refresh UI error:",uiError);}
+   setCartMessage("");
+   try{closePanel("cartPanel");}catch(uiError){console.warn("Cart close UI error:",uiError);}
+   const successPanel=document.getElementById("successPanel");
+   if(successPanel){
+    const orderId=document.getElementById("successOrderId");
+    if(orderId)orderId.textContent="Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":"");
+    const successCard=successPanel.querySelector(".successCard");
+    successPanel.classList.add("show");
+    successPanel.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 38%,#1c9a55 0,#07552f 72%)!important;padding:22px!important;";
+    if(successCard){
+     successCard.style.cssText+=";display:block!important;visibility:visible!important;opacity:1!important;";
+     if(typeof successCard.animate==="function"){
+      successCard.animate([{opacity:0,transform:"translateY(35px) scale(.82)"},{opacity:1,transform:"translateY(-5px) scale(1.02)",offset:.75},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:650,easing:"cubic-bezier(.2,.9,.25,1.2)"});
+      const basket=successCard.querySelector(".successBasket"),tick=successCard.querySelector(".successCheck");
+      if(basket)basket.animate([{transform:"translateY(-30px) rotate(-12deg) scale(.65)",opacity:0},{transform:"translateY(7px) rotate(5deg) scale(1.12)",opacity:1,offset:.7},{transform:"translateY(0) rotate(0) scale(1)",opacity:1}],{duration:750,easing:"ease-out"});
+      if(tick)tick.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.75},{transform:"scale(1)",opacity:1}],{duration:600,easing:"ease-out"});
+     }
+    }
+    successPanel.setAttribute("aria-hidden","false");
+   }else{alert("🎉 Order Confirmed! Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":""));}
+  }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"));}
+ }
+ 
 async function showOrders(){
  openPanel("ordersPanel");
  const box=document.getElementById("ordersList");
