@@ -1,4 +1,4 @@
-const CACHE_NAME = "dailybasket-shell-v19";
+const CACHE_NAME = "dailybasket-shell-v20";
 self.addEventListener("install", event => {
   self.skipWaiting();
 });
