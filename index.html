@@ -122,9 +122,9 @@ function closeSuccess(){
  const panel=document.getElementById("successPanel");
  if(panel){panel.classList.remove("show");panel.setAttribute("aria-hidden","true");}
  activePanelId=null;
- setActive(document.querySelectorAll("nav button")[0]);
- window.scrollTo({top:0,behavior:"smooth"});
- if(history.state&&history.state.dailyBasketSuccess){history.back();}
+ const shopButton=document.querySelectorAll("nav button")[0];
+ if(shopButton)goProducts(shopButton);
+ if(history.state&&history.state.dailyBasketSuccess)history.back();
 }function goHome(btn){setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}function goProducts(btn){setActive(btn);document.getElementById("productArea").scrollIntoView({behavior:"smooth"})}function setActive(btn){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
 function unitType(p){if(p.vegGramKg===true)return "kg";const u=String(p.unit||"Piece").toLowerCase();if(u==="kilogram"||u==="kg")return "kg";if(u==="gram"||u==="g")return "g";if(u==="liter"||u==="litre"||u==="l")return "l";if(u==="milliliter"||u==="millilitre"||u==="ml")return "ml";return "count"}
 function unitPriceLabel(p){const t=unitType(p);return t==="kg"?"kg":t==="g"?"g":t==="l"?"L":t==="ml"?"ml":p.unit||"Piece"}
@@ -178,7 +178,10 @@ async function placeOrder(){
    cart={};saveCart();updateCartCount();
    try{renderCart();}catch(uiError){console.warn("Cart refresh UI error:",uiError);}
    setCartMessage("");
-   try{closePanel("cartPanel");}catch(uiError){console.warn("Cart close UI error:",uiError);}
+   const cartPanel=document.getElementById("cartPanel");
+   if(cartPanel)cartPanel.style.display="none";
+   activePanelId=null;
+   history.replaceState({dailyBasketHome:true},"",location.pathname+location.search+location.hash);
    const successPanel=document.getElementById("successPanel");
    if(successPanel){
     const orderId=document.getElementById("successOrderId");
