@@ -56,6 +56,58 @@ nav{background:#fffffffa;backdrop-filter:blur(16px);border:1px solid #e6eee6;bor
 @keyframes successText{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes successConfetti{0%{opacity:0;transform:translateY(-35px) rotate(0)}18%{opacity:.9}100%{opacity:0;transform:translateY(65px) rotate(22deg)}}
 @media(prefers-reduced-motion:reduce){.successCard,.successBasket,.successCheck,.successCheck:after,.successCard h2,.successCard:before,.successCard:after{animation:none!important}.successCheck:after{transform:rotate(45deg) scale(1)}}
+
+/* DailyBasket: unified premium 3D button finish */
+button,.action,[role="button"],.category,.categoryCard{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+button:not(nav button):not(#installDismiss){
+  border:1px solid #087238;
+  border-radius:13px;
+  background:linear-gradient(180deg,#35b96b 0%,#128447 52%,#08713a 100%);
+  color:#fff;
+  font-weight:800;
+  box-shadow:0 5px 0 #075a30,0 8px 15px #08743b2b,inset 0 1px 0 #ffffff65;
+  text-shadow:0 1px 1px #075a3040;
+  transform:translateY(0);
+}
+button:not(nav button):not(#installDismiss):active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #075a30,0 3px 7px #08743b25,inset 0 2px 4px #064b2828;
+}
+nav button{
+  border:1px solid transparent;
+  border-radius:13px;
+  box-shadow:0 3px 0 #dce9dc,0 5px 10px #193b1c12,inset 0 1px 0 #fff;
+  background:linear-gradient(180deg,#fff 0%,#f3f8f2 100%);
+  transform:translateY(0);
+}
+nav button.active{
+  border-color:#b9e2c1;
+  background:linear-gradient(180deg,#f2fff1 0%,#dff4e2 100%);
+  box-shadow:0 3px 0 #b8d9bd,0 5px 12px #16834a20,inset 0 1px 0 #fff;
+}
+nav button:active{transform:translateY(2px);box-shadow:0 1px 0 #dce9dc,inset 0 2px 4px #16834a18}
+.secondaryBtn,#installDismiss{
+  background:linear-gradient(180deg,#fff 0%,#edf4ed 100%)!important;
+  color:#245334!important;
+  border:1px solid #d4e5d5!important;
+  box-shadow:0 4px 0 #d4e1d4,0 6px 12px #183b1c12,inset 0 1px 0 #fff!important;
+  text-shadow:none!important;
+}
+.qtyRow button{
+  min-width:34px;
+  border-radius:9px!important;
+  padding:7px 11px!important;
+  box-shadow:0 3px 0 #075a30,0 5px 9px #08743b20!important;
+}
+.category,.categoryCard{
+  box-shadow:0 4px 0 #dcebdc,0 7px 13px #183b1b12,inset 0 1px 0 #fff;
+}
+.category:active,.categoryCard:active{transform:translateY(3px);box-shadow:0 1px 0 #dcebdc,0 3px 7px #183b1b12}
+button:focus-visible,[role="button"]:focus-visible{outline:3px solid #a7e7b5;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,.action,[role="button"],.category,.categoryCard{transition:none}}
 </style></head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
