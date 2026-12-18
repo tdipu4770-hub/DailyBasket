@@ -247,49 +247,39 @@ async function placeOrder(){
   }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"));}
  }
  
+let customerOrdersUnsubscribe=null;
 async function showOrders(){
  openPanel("ordersPanel");
  const box=document.getElementById("ordersList");
  box.textContent="Orders load ho rahe hain…";
  try{
-  // Module script kabhi-kabhi customer ke tap karne ke baad initialize hota hai.
-  // Auth helper ready hone tak wait karein, taaki first open par error na aaye.
   let authWaitCount=0;
-  while(typeof window.ensureCustomerAuth!=="function" && authWaitCount<80){
-   await new Promise(resolve=>setTimeout(resolve,100));
-   authWaitCount++;
-  }
-  if(typeof window.ensureCustomerAuth!=="function"){
-   box.textContent="Customer account abhi connect ho raha hai. 2 second baad My Orders dobara kholiye.";
-   return;
-  }
+  while(typeof window.ensureCustomerAuth!=="function" && authWaitCount<80){await new Promise(resolve=>setTimeout(resolve,100));authWaitCount++}
+  if(typeof window.ensureCustomerAuth!=="function"){box.textContent="Customer account abhi connect ho raha hai. Thodi der baad dobara kholiye.";return}
   const customerUser=await window.ensureCustomerAuth();
   if(!customerUser){box.textContent="Account connect nahi hua. Thodi der baad dobara try karein.";return}
+  if(customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null}
   const q=query(collection(db,"Orders"),where("customerId","==",customerUser.uid));
-  const snap=await getDocs(q);
-  if(snap.empty){box.textContent="Abhi koi order nahi hai.";return}
-  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  box.innerHTML=rows.map(o=>{
-   const when=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"";
-   const items=(o.items||[]).map(i=>escapeHtml(i.name)+" × "+escapeHtml(i.quantityLabel||String(i.quantity||1)+" "+(i.unit||""))).join(", ");
-   const finalStatus=String(o.status||"New").toLowerCase();
-   const canCancel=!["cancelled","delivered","completed"].includes(finalStatus);
-   const driverPhone=String(o.deliveryBoyPhone||"").replace(/[^0-9+]/g,"");
-   const driverInfo=o.deliveryBoyId?'<div style="margin-top:12px;padding:13px;background:#effaf0;border:1px solid #d6eed8;border-radius:13px"><div style="font-weight:800;color:#176d3c;margin-bottom:7px">🚚 Your Delivery Partner</div><div><b>Name:</b> '+escapeHtml(o.deliveryBoyName||"Delivery Partner")+'</div>'+(driverPhone?'<div style="margin-top:5px"><b>Phone:</b> '+escapeHtml(o.deliveryBoyPhone)+'</div><a href="tel:'+escapeHtml(driverPhone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:12px;border-radius:10px;background:#16834a;color:#fff;font-weight:800">📞 Call Delivery Boy</a>':'<div class="muted" style="margin-top:5px">Phone number abhi available nahi hai. Admin se contact karein.</div>')+'</div>':'';
-   return '<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: <b>'+escapeHtml(o.status||"New")+'</b></div>'+(o.status==="Cancelled"?'<div style="margin:8px 0;padding:10px;background:#fff0f0;border-radius:9px;color:#b42318;font-weight:700">❌ This order has been cancelled.</div>':'')+(o.deliveryScheduled?'<div style="margin:8px 0;padding:10px;background:#eaf8eb;border-radius:9px;color:#176d3c;font-weight:700">📦 Delivery tomorrow 7 AM</div>':'')+'<div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+items+'</div>'+(when?'<div class="muted">'+escapeHtml(when)+'</div>':'')+driverInfo+(canCancel?'<button type="button" class="secondaryBtn" data-cancel-order="'+escapeHtml(o.id)+'" style="margin-top:10px;background:#b42318;color:#fff">Cancel Order</button>':'')+'</div>';
-  }).join("");
-  box.querySelectorAll("[data-cancel-order]").forEach(button=>button.addEventListener("click",async()=>{
-   const orderId=button.dataset.cancelOrder;
-   if(!confirm("Kya aap is order ko cancel karna chahte hain?"))return;
-   button.disabled=true;button.textContent="Cancelling…";
-   try{
-    await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelledAt:serverTimestamp()});
-    await showOrders();
-   }catch(error){
-    button.disabled=false;button.textContent="Cancel Order";
-    alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.");
-   }
-  }));
+  customerOrdersUnsubscribe=onSnapshot(q,snap=>{
+   if(snap.empty){box.textContent="Abhi koi order nahi hai.";return}
+   const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+   box.innerHTML=rows.map(o=>{
+    const when=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"";
+    const items=(o.items||[]).map(i=>escapeHtml(i.name)+" × "+escapeHtml(i.quantityLabel||String(i.quantity||1)+" "+(i.unit||""))).join(", ");
+    const finalStatus=String(o.status||"New").toLowerCase();
+    const canCancel=!["cancelled","delivered","completed"].includes(finalStatus);
+    const driverPhone=String(o.deliveryBoyPhone||"").replace(/[^0-9+]/g,"");
+    const driverInfo=o.deliveryBoyId?'<div style="margin-top:12px;padding:13px;background:#effaf0;border:1px solid #d6eed8;border-radius:13px"><div style="font-weight:800;color:#176d3c;margin-bottom:7px">🚚 Your Delivery Partner</div><div><b>Name:</b> '+escapeHtml(o.deliveryBoyName||"Delivery Partner")+'</div>'+(driverPhone?'<div style="margin-top:5px"><b>Phone:</b> '+escapeHtml(o.deliveryBoyPhone)+'</div><a href="tel:'+escapeHtml(driverPhone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:12px;border-radius:10px;background:#16834a;color:#fff;font-weight:800">📞 Call Delivery Boy</a>':'<div class="muted" style="margin-top:5px">Phone number abhi available nahi hai. Admin se contact karein.</div>')+'</div>':'';
+    return '<div class="orderLine"><b>Order: '+escapeHtml(o.id)+'</b><div>Status: <b>'+escapeHtml(o.status||"New")+'</b></div>'+(o.status==="Cancelled"?'<div style="margin:8px 0;padding:10px;background:#fff0f0;border-radius:9px;color:#b42318;font-weight:700">❌ This order has been cancelled.</div>':'')+(o.deliveryScheduled?'<div style="margin:8px 0;padding:10px;background:#eaf8eb;border-radius:9px;color:#176d3c;font-weight:700">📦 Delivery tomorrow 7 AM</div>':'')+'<div>Total: ₹'+Number(o.total||0).toFixed(2)+'</div><div class="muted">'+items+'</div>'+(when?'<div class="muted">'+escapeHtml(when)+'</div>':'')+driverInfo+(canCancel?'<button type="button" class="secondaryBtn" data-cancel-order="'+escapeHtml(o.id)+'" style="margin-top:10px;background:#b42318;color:#fff">Cancel Order</button>':'')+'</div>';
+   }).join("");
+   box.querySelectorAll("[data-cancel-order]").forEach(button=>button.addEventListener("click",async()=>{
+    const orderId=button.dataset.cancelOrder;
+    if(!confirm("Kya aap is order ko cancel karna chahte hain?"))return;
+    button.disabled=true;button.textContent="Cancelling…";
+    try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelledAt:serverTimestamp()})}
+    catch(error){button.disabled=false;button.textContent="Cancel Order";alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.")}
+   }));
+  },err=>{box.textContent="Orders load nahi hue: "+(err.message||err.code||"Unknown error")});
  }catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code||"Unknown error")}
 }
 window.showOrders=showOrders;
@@ -324,7 +314,7 @@ onAuthStateChanged(auth,async user=>{
 });
 try{const existingCustomer=await authStateReady;if(!existingCustomer)await signInAnonymously(auth);if(persistenceError)showMessage("Login save nahi ho paya: "+(persistenceError.message||persistenceError.code)+". Chrome site storage check karein.")}catch(e){showMessage("Customer login save nahi hua: "+(e.message||e.code)+". Firebase mein Anonymous sign-in enable hona chahiye.");}
 try{const bs=await getDocs(collection(db,"Brands"));const brands=bs.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.active!==false);const target=document.getElementById("customerBrandArea");if(brands.length)target.innerHTML='<div class="section-title"><h3>🎁 Brand Promotions</h3><span class="promoHint">Special offers</span></div><div class="brandGrid">'+brands.map(b=>'<article class="brandCard">'+(b.imageData?'<img src="'+escapeAttr(b.imageData)+'" alt="'+escapeAttr(b.name)+'" loading="lazy">':'<div class="brandPlaceholder">🏷️</div>')+'<div class="brandInfo"><b>'+escapeHtml(b.name)+'</b><div class="brandTagline">'+escapeHtml(b.tagline)+'</div>'+(b.details?'<p>'+escapeHtml(b.details)+'</p>':'')+(b.offer?'<div class="brandOffer">🎉 '+escapeHtml(b.offer)+'</div>':'')+'</div></article>').join("")+'</div>'}catch(e){console.log("Brand promotions not available:",e.message||e.code)}
-try{const snap=await getDocs(collection(db,"Products"));window.products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);window.renderProducts();updateCartCount();saveCart()}catch(e){document.getElementById("productArea").innerHTML='<div class="empty"><h3>Products load nahi hue</h3><p>Firebase Firestore rules check karne honge: '+String(e.message||e.code)+'</p></div>'}
+try{onSnapshot(collection(db,"Products"),snap=>{window.products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);window.renderProducts();updateCartCount();saveCart()},e=>{document.getElementById("productArea").innerHTML='<div class="empty"><h3>Products load nahi hue</h3><p>'+escapeHtml(e.message||e.code)+'</p></div>'})}catch(e){document.getElementById("productArea").innerHTML='<div class="empty"><h3>Products load nahi hue</h3><p>'+escapeHtml(e.message||e.code)+'</p></div>'}
 </script>
 <script>
 /* Show an install banner when Chrome says this PWA is installable.
