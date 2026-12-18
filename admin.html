@@ -35,6 +35,40 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b6e8bf;border-color:#
 .dashboardGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;margin-top:18px}.dashPanel{min-width:0;background:#fff;border:1px solid #e2ece3;border-radius:18px;padding:18px;box-shadow:0 7px 22px #164b1b0b}.panelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panelHead h3{font-size:17px;color:#17472a}.panelHead span{font-size:12px;color:#718071;background:#f1f7f1;padding:7px 10px;border-radius:20px}.panelHead button{border:1px solid #cfe8d2;background:#f1fbf2;color:#087b38;padding:8px 12px;border-radius:20px;font-weight:750}.salesChart{height:220px;display:flex;align-items:flex-end;justify-content:space-around;gap:10px;padding:15px 5px 0;border-bottom:1px solid #e8efe8;background:repeating-linear-gradient(to bottom,transparent 0,transparent 48px,#edf3ed 49px,#edf3ed 50px)}.salesBar{flex:1;max-width:58px;min-width:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}.salesBar i{display:block;width:100%;min-height:4px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#22c55e,#07843a)}.salesBar b{font-size:10px;color:#506456;font-weight:700}.salesBar small{font-size:11px;color:#66776a}.statusChart{display:flex;align-items:center;justify-content:center;gap:18px;min-height:220px}.donut{width:150px;height:150px;flex:0 0 150px;border-radius:50%;background:conic-gradient(#0b82ed 0 20%,#f59e0b 20% 40%,#a855f7 40% 60%,#16a34a 60% 80%,#ef4444 80% 100%);position:relative}.donut:after{content:"";position:absolute;inset:29px;border-radius:50%;background:#fff}.statusLegend{display:grid;gap:9px;font-size:12px;color:#344b39}.legendRow{display:flex;align-items:center;gap:7px;white-space:nowrap}.legendDot{width:9px;height:9px;border-radius:50%;display:inline-block}.legendRow strong{margin-left:auto;padding-left:8px}.liveOrders{display:grid}.liveOrder{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid #edf2ed;font-size:13px}.liveOrder:last-child{border-bottom:0}.liveOrder strong{display:block;color:#233b2b}.liveOrder small{color:#7a897d}.liveOrder em{font-style:normal;font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;background:#e8f4ff;color:#0875c9}.liveOrder b{font-size:13px;color:#173d25}.quickActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quickActions button{border:0;border-radius:11px;padding:12px 9px;text-align:left;background:#eff9f0;color:#126132;font-weight:750;font-size:12px}.quickActions button:nth-child(2){background:#edf5ff;color:#1265bd}.quickActions button:nth-child(3){background:#f6efff;color:#7837b5}.quickActions button:nth-child(4){background:#fff3e8;color:#b85a08}.quickActions button b{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fff;margin-right:7px;font-size:16px}.activityPanel{margin-top:16px}.activityList .item{display:flex;align-items:center;gap:10px}.activityIcon{font-size:18px;width:28px}.activityList .item div{flex:1}.stats .card small{display:block;color:#ffffffd9;font-size:11px;margin-top:5px}.stats .card:nth-child(3){background:linear-gradient(135deg,#7625d7,#b14df1)}.stats .card:nth-child(4){background:linear-gradient(135deg,#e87508,#ffad32)}
 @media(max-width:850px){.dashboardGrid{grid-template-columns:1fr}.statusChart{justify-content:flex-start}.lowerGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.dashboardGrid,.lowerGrid{grid-template-columns:1fr}.dashPanel{padding:15px;border-radius:15px}.salesChart{height:185px;gap:6px}.statusChart{gap:15px;min-height:185px}.donut{width:125px;height:125px;flex-basis:125px}.donut:after{inset:25px}.liveOrder{grid-template-columns:1fr auto;gap:7px}.liveOrder b{grid-column:1}.quickActions{grid-template-columns:1fr 1fr}}
+
+/* Final premium polish — matching the approved DailyBasket dashboard preview */
+header{background:#fff;color:#123d25;padding:14px 24px;border-bottom:1px solid #e2eee4;box-shadow:0 4px 18px #123d250d;position:relative;z-index:35}
+header h2{color:#087b38;font-size:25px;letter-spacing:-.8px}
+header p{color:#587160;font-size:12px;font-weight:650}
+#logoutBtn{color:#fff;background:linear-gradient(100deg,#087b38,#16a34a);border:0;border-radius:22px;padding:10px 18px;box-shadow:0 5px 14px #087b3828}
+.topnav{width:224px}
+.topnav:before{content:"🛒  DailyBasket\\A ADMIN PANEL";white-space:pre;line-height:1.65;font-size:17px;letter-spacing:.2px;border-bottom:1px solid #ffffff2a;margin-bottom:8px;padding:7px 10px 17px}
+.topnav button{display:flex;align-items:center;min-height:47px;letter-spacing:.1px}
+.topnav button.active{background:linear-gradient(100deg,#0c9b43,#24c65b);box-shadow:0 7px 17px #031f1240}
+.container{background:linear-gradient(180deg,#f5faf5,#f0f6f1);min-height:calc(100vh - 70px)}
+.heading{background:linear-gradient(110deg,#e5f8e8,#fff);border-color:#d5ead8}
+.card{box-shadow:0 9px 23px #0b52251e;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover,.dashPanel:hover{box-shadow:0 12px 28px #0b522522}
+.dashPanel{border-color:#e0ebe1;box-shadow:0 8px 24px #164b1b0d}
+.panelHead h3{font-weight:850;letter-spacing:-.2px}
+.salesChart{border-radius:12px 12px 0 0}
+.liveOrder{padding:13px 8px;border-radius:10px}
+.liveOrder:hover{background:#f5fbf5}
+.liveOrder em{max-width:145px;white-space:normal;text-align:center}
+.quickActions button{min-height:55px;box-shadow:inset 0 0 0 1px #00000005;transition:transform .15s ease}
+.quickActions button:active{transform:scale(.98)}
+.activityPanel{margin-bottom:12px}
+@media(max-width:620px){
+ header{padding:12px 14px;gap:8px}
+ header h2{font-size:20px}
+ header p{font-size:10px}
+ #logoutBtn{padding:8px 11px;font-size:12px}
+ .topnav:before{display:none}
+ .topnav{width:100%}
+ .container{min-height:0}
+ .card{min-height:118px}
+}
+
 </style></head><body><header><button id="logoutBtn" style="display:none">Logout</button><h2>🛒 DailyBasket</h2><p>Admin Management Dashboard</p></header>
 <section id="loginPanel" style="display:none"><h2>Admin Login</h2><p>Only the registered administrator can access this panel.</p><form id="adminLoginForm"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required value="tdipu4770@gmail.com"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="btn" type="submit">Login Securely</button></form><p id="loginMessage" role="status"></p></section>
 <div id="adminApp"><nav class="topnav" aria-label="Admin navigation">
