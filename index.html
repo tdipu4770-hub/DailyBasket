@@ -360,10 +360,9 @@ async function placeOrder(){
     setCartMessage("Pehle apna account details bhariye. Save hote hi order place ho jayega.");
     closePanel("cartPanel");showAccount();return;
    }
-   if(hour<7){setShopMessage("🕖 Shop subah 7 AM par open hoga. Order 7 AM se 8 PM tak karein.");setCartMessage("Abhi order timing band hai. Subah 7 AM se 8 PM tak order karein.");return}
-   const afterOrderHours=hour>=20;
-   setShopMessage(afterOrderHours?"🌙 Shop abhi band hai. Orders kal subah 7 AM delivery ke liye liye ja rahe hain.":"🟢 Shop open hai! Aap order place kar sakte hain.");
-   setCartMessage("Order place ho raha hai…");
+   const afterOrderHours=hour<7||hour>=20;
+   setShopMessage(afterOrderHours?(hour<7?"🕖 Shop abhi band hai. Aapka order accept hoga aur delivery subah 7 AM ke baad hogi.":"🌙 Shop abhi band hai. Aapka order accept hoga aur delivery kal subah 7 AM ke baad hogi."):"🟢 Shop open hai! Aap order place kar sakte hain.");
+   setCartMessage(afterOrderHours?"Shop timing band hai, lekin aapka order accept ho raha hai…":"Order place ho raha hai…");
    const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
    const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",deliveryNote:afterOrderHours?"Delivery tomorrow 7 AM":"",deliveryScheduled:afterOrderHours,createdAt:serverTimestamp()};
    const ref=await addDoc(collection(db,"Orders"),order);
