@@ -326,9 +326,11 @@ async function showOrders(){
    }).join("");
    box.querySelectorAll("[data-cancel-order]").forEach(button=>button.addEventListener("click",async()=>{
     const orderId=button.dataset.cancelOrder;
-    if(!confirm("Kya aap is order ko cancel karna chahte hain?"))return;
+    const cancelReason=prompt("Aap order cancel kyun karna chahte hain? Kripya cancellation ka karan likhein:");
+    if(cancelReason===null)return;
+    if(!cancelReason.trim()){alert("Order cancel karne ke liye karan likhna zaroori hai.");return}
     button.disabled=true;button.textContent="Cancelling…";
-    try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelledAt:serverTimestamp()})}
+    try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelReason:cancelReason.trim(),cancelledAt:serverTimestamp()})}
     catch(error){button.disabled=false;button.textContent="Cancel Order";alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.")}
    }));
   },err=>{box.textContent="Orders load nahi hue: "+(err.message||err.code||"Unknown error")});
