@@ -326,11 +326,15 @@ async function showOrders(){
    }).join("");
    box.querySelectorAll("[data-cancel-order]").forEach(button=>button.addEventListener("click",async()=>{
     const orderId=button.dataset.cancelOrder;
-    const cancelReason=prompt("Aap order cancel kyun karna chahte hain? Kripya cancellation ka karan likhein:");
-    if(cancelReason===null)return;
-    if(!cancelReason.trim()){alert("Order cancel karne ke liye karan likhna zaroori hai.");return}
+    const cancelOptions=["Order by mistake","Late delivery","High price","Wrong item or quantity ordered","No longer needed","Found the product somewhere else","Other"];
+    const cancelChoice=prompt("Order cancel karne ka karan select karein:\n\n1. Order by mistake\n2. Late delivery\n3. High price\n4. Wrong item or quantity ordered\n5. No longer needed\n6. Found the product somewhere else\n7. Other\n\nApna option number (1-7) likhein:");
+    if(cancelChoice===null)return;
+    const cancelIndex=Number(cancelChoice.trim())-1;
+    if(!Number.isInteger(cancelIndex)||cancelIndex<0||cancelIndex>=cancelOptions.length){alert("Kripya 1 se 7 ke beech sahi option select karein.");return}
+    let cancelReason=cancelOptions[cancelIndex];
+    if(cancelIndex===6){const otherReason=prompt("Please apna cancellation reason likhein:");if(otherReason===null)return;if(!otherReason.trim()){alert("Other reason likhna zaroori hai.");return}cancelReason="Other: "+otherReason.trim()}
     button.disabled=true;button.textContent="Cancelling…";
-    try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelReason:cancelReason.trim(),cancelledAt:serverTimestamp()})}
+    try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelReason,cancelledAt:serverTimestamp()})}
     catch(error){button.disabled=false;button.textContent="Cancel Order";alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.")}
    }));
   },err=>{box.textContent="Orders load nahi hue: "+(err.message||err.code||"Unknown error")});
