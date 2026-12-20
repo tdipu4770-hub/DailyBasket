@@ -299,6 +299,32 @@ async function placeOrder(){
   }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"));}
  }
  
+async function chooseOrderCancelReason(){
+ return new Promise(resolve=>{
+  const overlay=document.createElement("div");
+  overlay.id="orderCancelReasonModal";
+  overlay.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(8,25,14,.68);display:flex;align-items:center;justify-content:center;padding:18px";
+  overlay.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="cancelReasonTitle" style="width:100%;max-width:410px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px;padding:21px;box-shadow:0 22px 65px #001d0d55"><div style="font-size:25px;margin-bottom:5px">🛍️</div><h3 id="cancelReasonTitle" style="font-size:20px;color:#176d3c;margin-bottom:6px">Why are you cancelling?</h3><p style="font-size:13px;color:#687568;margin-bottom:15px">Please select the reason for cancelling this order.</p><div id="cancelReasonChoices" style="display:grid;gap:9px">'+["Order by mistake","Late delivery","High price","Wrong item or quantity ordered","No longer needed","Found the product somewhere else","Other"].map((x,i)=>'<label style="display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #dce8dc;border-radius:12px;background:#fbfdfb;font-size:14px;font-weight:650;color:#26372a;cursor:pointer"><input type="radio" name="dbCancelReason" value="'+i+'" style="width:18px;height:18px;accent-color:#16834a"> <span>'+x+'</span></label>').join("")+'</div><textarea id="cancelOtherReason" placeholder="Please tell us your reason..." style="display:none;width:100%;min-height:76px;margin-top:11px;padding:12px;border:1px solid #dce8dc;border-radius:11px;font:14px Arial;resize:vertical"></textarea><div style="display:flex;gap:9px;margin-top:17px"><button type="button" id="cancelReasonBack" style="flex:1;background:#eef4ee;color:#334;border:1px solid #dce8dc;box-shadow:none;text-shadow:none">Go Back</button><button type="button" id="cancelReasonConfirm" style="flex:1">Confirm Cancellation</button></div></div>';
+  const finish=value=>{overlay.remove();resolve(value)};
+  overlay.addEventListener("click",e=>{if(e.target===overlay)finish(null)});
+  overlay.querySelector("#cancelReasonBack").addEventListener("click",()=>finish(null));
+  overlay.querySelectorAll('input[name="dbCancelReason"]').forEach(radio=>radio.addEventListener("change",()=>{
+   overlay.querySelector("#cancelOtherReason").style.display=radio.value==="6"?"block":"none";
+  }));
+  overlay.querySelector("#cancelReasonConfirm").addEventListener("click",()=>{
+   const selected=overlay.querySelector('input[name="dbCancelReason"]:checked');
+   if(!selected){alert("Please select a cancellation reason.");return}
+   const labels=["Order by mistake","Late delivery","High price","Wrong item or quantity ordered","No longer needed","Found the product somewhere else","Other"];
+   if(selected.value==="6"){
+    const other=overlay.querySelector("#cancelOtherReason").value.trim();
+    if(!other){alert("Please enter your reason.");return}
+    finish("Other: "+other);
+   }else finish(labels[Number(selected.value)]);
+  });
+  document.body.appendChild(overlay);
+ });
+}
+
 let customerOrdersUnsubscribe=null;
 async function showOrders(){
  openPanel("ordersPanel");
@@ -326,13 +352,8 @@ async function showOrders(){
    }).join("");
    box.querySelectorAll("[data-cancel-order]").forEach(button=>button.addEventListener("click",async()=>{
     const orderId=button.dataset.cancelOrder;
-    const cancelOptions=["Order by mistake","Late delivery","High price","Wrong item or quantity ordered","No longer needed","Found the product somewhere else","Other"];
-    const cancelChoice=prompt("Order cancel karne ka karan select karein:\n\n1. Order by mistake\n2. Late delivery\n3. High price\n4. Wrong item or quantity ordered\n5. No longer needed\n6. Found the product somewhere else\n7. Other\n\nApna option number (1-7) likhein:");
-    if(cancelChoice===null)return;
-    const cancelIndex=Number(cancelChoice.trim())-1;
-    if(!Number.isInteger(cancelIndex)||cancelIndex<0||cancelIndex>=cancelOptions.length){alert("Kripya 1 se 7 ke beech sahi option select karein.");return}
-    let cancelReason=cancelOptions[cancelIndex];
-    if(cancelIndex===6){const otherReason=prompt("Please apna cancellation reason likhein:");if(otherReason===null)return;if(!otherReason.trim()){alert("Other reason likhna zaroori hai.");return}cancelReason="Other: "+otherReason.trim()}
+    const cancelReason=await chooseOrderCancelReason();
+    if(!cancelReason)return;
     button.disabled=true;button.textContent="Cancelling…";
     try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelReason,cancelledAt:serverTimestamp()})}
     catch(error){button.disabled=false;button.textContent="Cancel Order";alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.")}
