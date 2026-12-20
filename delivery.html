@@ -200,6 +200,33 @@ function setDeliveryOnlineUI(){const bar=document.getElementById("deliveryOnline
 document.getElementById("deliveryOnlineSwitch").addEventListener("click",async()=>{if(!currentDeliveryUser)return;const sw=document.getElementById("deliveryOnlineSwitch");const next=!deliveryIsOnline;sw.disabled=true;try{await updateDoc(doc(deliveryDb,"Users",currentDeliveryUser.uid),{presenceOnline:next,presenceLastSeen:serverTimestamp()});deliveryIsOnline=next;setDeliveryOnlineUI();}catch(e){alert("Online status update nahi hua: "+(e.message||e.code));}finally{sw.disabled=false;}});
 onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.style.display="none";document.getElementById("deliveryNav").style.display="none";logout.style.display="none";return}try{await verifyDelivery(user)}catch(e){msg.textContent="Account verify nahi hua: "+(e.message||e.code)}});
 document.getElementById("deliveryLoginBtn").addEventListener("click",async()=>{const email=document.getElementById("deliveryLoginEmail").value.trim(),password=document.getElementById("deliveryLoginPassword").value;if(!email||!password){msg.textContent="Email aur password bhariye.";return}msg.textContent="Login ho raha hai…";try{const c=await signInWithEmailAndPassword(auth,email,password);await verifyDelivery(c.user)}catch(e){msg.textContent=e.code==="auth/invalid-credential"?"Email ya password galat hai.":(e.message||e.code)}});
+let deliveryLocationWatchId=null;
+let deliveryLocationLastSent=0;
+function stopDeliveryLocationSharing(){
+ if(deliveryLocationWatchId!==null && navigator.geolocation){navigator.geolocation.clearWatch(deliveryLocationWatchId);deliveryLocationWatchId=null;}
+}
+function startDeliveryLocationSharing(activeOrderIds){
+ if(!navigator.geolocation){console.warn("GPS location is not supported on this device.");return;}
+ if(!activeOrderIds.length){stopDeliveryLocationSharing();return;}
+ if(deliveryLocationWatchId!==null)return;
+ deliveryLocationWatchId=navigator.geolocation.watchPosition(async position=>{
+  const now=Date.now();if(now-deliveryLocationLastSent<10000)return;deliveryLocationLastSent=now;
+  const latitude=position.coords.latitude,longitude=position.coords.longitude;
+  for(const orderId of activeOrderIds){
+   try{
+    await updateDoc(doc(deliveryDb,"Orders",orderId),{
+     deliveryLocationLat:latitude,
+     deliveryLocationLng:longitude,
+     deliveryLocationUpdatedAt:serverTimestamp()
+    });
+   }catch(error){console.warn("Delivery location update failed:",error.code||error.message);}
+  }
+ },error=>{
+  console.warn("Delivery location permission/error:",error.message);
+  alert("Live tracking ke liye phone ki Location permission allow karein aur GPS ON rakhein.");
+  stopDeliveryLocationSharing();
+ },{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+}
 async function loadAssignedOrders(){
  const box=document.getElementById("assignedOrders");if(!currentDeliveryUser)return;
  try{
@@ -207,6 +234,8 @@ async function loadAssignedOrders(){
   const q=query(collection(deliveryDb,"Orders"),where("deliveryBoyId","==",currentDeliveryUser.uid));
   assignedOrdersUnsubscribe=onSnapshot(q,snap=>{
    const rows=snap.docs.map(x=>({id:x.id,...x.data()}));
+   const activeTrackingOrders=rows.filter(o=>o.status==="Out for Delivery").map(o=>o.id);
+   if(activeTrackingOrders.length)startDeliveryLocationSharing(activeTrackingOrders);else stopDeliveryLocationSharing();
    const delivered=rows.filter(o=>String(o.status||"").toLowerCase()==="delivered").length;
    const transit=rows.filter(o=>String(o.status||"").toLowerCase().includes("delivery")||String(o.status||"").toLowerCase().includes("transit")).length;
    document.getElementById("statAssigned").textContent=rows.length;document.getElementById("statDelivered").textContent=delivered;document.getElementById("statTransit").textContent=transit;document.getElementById("statPending").textContent=Math.max(0,rows.length-delivered-transit);
@@ -239,7 +268,7 @@ async function loadDeliveryComplaints(){
 }
 document.getElementById("deliveryComplaintSend").addEventListener("click",async()=>{const input=document.getElementById("deliveryComplaintText"),out=document.getElementById("deliveryComplaintMessage"),message=input.value.trim();if(!message){out.textContent="Pehle complaint likhiye.";return}if(!currentDeliveryUser){out.textContent="Pehle login karein.";return}try{const userDoc=await getDoc(doc(deliveryDb,"Users",currentDeliveryUser.uid));await addDoc(collection(deliveryDb,"Complaints"),{ownerId:currentDeliveryUser.uid,ownerRole:"delivery",ownerName:userDoc.data()?.name||"Delivery Partner",message,status:"Open",adminReply:"",createdAt:serverTimestamp()});input.value="";out.textContent="Complaint admin ko bhej di gayi.";await loadDeliveryComplaints()}catch(e){out.textContent="Complaint send nahi hui: "+(e.message||e.code)}});
 
-logout.addEventListener("click",async()=>{const u=currentDeliveryUser;if(assignedOrdersUnsubscribe){assignedOrdersUnsubscribe();assignedOrdersUnsubscribe=null}if(deliveryComplaintsUnsubscribe){deliveryComplaintsUnsubscribe();deliveryComplaintsUnsubscribe=null}if(window.deliveryPresenceTimer)clearInterval(window.deliveryPresenceTimer);currentDeliveryUser=null;if(u)try{await updateDoc(doc(deliveryDb,"Users",u.uid),{presenceOnline:false,presenceLastSeen:serverTimestamp()})}catch(e){}deliveryIsOnline=false;setDeliveryOnlineUI();await signOut(auth)});
+logout.addEventListener("click",async()=>{stopDeliveryLocationSharing();const u=currentDeliveryUser;if(assignedOrdersUnsubscribe){assignedOrdersUnsubscribe();assignedOrdersUnsubscribe=null}if(deliveryComplaintsUnsubscribe){deliveryComplaintsUnsubscribe();deliveryComplaintsUnsubscribe=null}if(window.deliveryPresenceTimer)clearInterval(window.deliveryPresenceTimer);currentDeliveryUser=null;if(u)try{await updateDoc(doc(deliveryDb,"Users",u.uid),{presenceOnline:false,presenceLastSeen:serverTimestamp()})}catch(e){}deliveryIsOnline=false;setDeliveryOnlineUI();await signOut(auth)});
 </script>
 <script>
 if ("serviceWorker" in navigator) {
