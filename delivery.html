@@ -202,17 +202,20 @@ onAuthStateChanged(auth,async user=>{if(!user){login.style.display="block";dash.
 document.getElementById("deliveryLoginBtn").addEventListener("click",async()=>{const email=document.getElementById("deliveryLoginEmail").value.trim(),password=document.getElementById("deliveryLoginPassword").value;if(!email||!password){msg.textContent="Email aur password bhariye.";return}msg.textContent="Login ho raha hai…";try{const c=await signInWithEmailAndPassword(auth,email,password);await verifyDelivery(c.user)}catch(e){msg.textContent=e.code==="auth/invalid-credential"?"Email ya password galat hai.":(e.message||e.code)}});
 let deliveryLocationWatchId=null;
 let deliveryLocationLastSent=0;
+let deliveryActiveTrackingOrderIds=[];
 function stopDeliveryLocationSharing(){
  if(deliveryLocationWatchId!==null && navigator.geolocation){navigator.geolocation.clearWatch(deliveryLocationWatchId);deliveryLocationWatchId=null;}
+ deliveryActiveTrackingOrderIds=[];
 }
 function startDeliveryLocationSharing(activeOrderIds){
  if(!navigator.geolocation){console.warn("GPS location is not supported on this device.");return;}
- if(!activeOrderIds.length){stopDeliveryLocationSharing();return;}
+ deliveryActiveTrackingOrderIds=activeOrderIds.slice();
+ if(!deliveryActiveTrackingOrderIds.length){stopDeliveryLocationSharing();return;}
  if(deliveryLocationWatchId!==null)return;
  deliveryLocationWatchId=navigator.geolocation.watchPosition(async position=>{
   const now=Date.now();if(now-deliveryLocationLastSent<10000)return;deliveryLocationLastSent=now;
   const latitude=position.coords.latitude,longitude=position.coords.longitude;
-  for(const orderId of activeOrderIds){
+  for(const orderId of deliveryActiveTrackingOrderIds){
    try{
     await updateDoc(doc(deliveryDb,"Orders",orderId),{
      deliveryLocationLat:latitude,
