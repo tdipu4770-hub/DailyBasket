@@ -220,6 +220,7 @@ function openSection(id,fromPhoneBack=false){
  }
  document.querySelectorAll("#adminApp main .section").forEach(el=>el.style.display=(!home&&el.id===id)?"block":"none");
  document.querySelectorAll("#adminApp .heading,#adminApp .stats").forEach(el=>el.style.display=home?"":"none");
+ document.querySelectorAll("#adminHome > .dashboardGrid,#adminHome > .activityPanel").forEach(el=>el.style.display=home?"":"none");
  document.querySelectorAll(".topnav button").forEach(btn=>btn.classList.toggle("active",btn.getAttribute("onclick").includes("'"+id+"'")));
  window.scrollTo({top:0,behavior:"smooth"});
 }
