@@ -35,6 +35,17 @@ body{background:linear-gradient(180deg,#f1f8f1 0,#f8faf7 260px);font-family:Inte
 .db-chat-list-head{display:flex;justify-content:space-between;align-items:center;padding:0 17px 11px}.db-chat-list-head h3{font-size:16px;color:#1b5431}.db-chat-list-head span{font-size:10px;color:#16834a;background:#e3f5e8;padding:6px 9px;border-radius:20px}
 .db-chat-list{padding:0 12px 20px}.db-chat-thread{background:#fff;border:1px solid #e5eee5;border-radius:18px;margin:0 0 15px;overflow:hidden;box-shadow:0 8px 20px #153b1d12}.db-chat-thread-top{padding:13px 14px;background:linear-gradient(110deg,#f3fbf4,#fff);display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #edf2ed}.db-chat-thread-top b{font-size:13px;color:#285b39}.db-chat-status{font-size:10px;font-weight:800;color:#8a5b08;background:#fff1ce;padding:6px 9px;border-radius:20px}.db-chat-status.resolved{color:#17663a;background:#def5e5}.db-chat-messages{padding:13px 11px;background:radial-gradient(circle at top,#f4faf4,#f8faf8);max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:10px}.db-chat-bubble{max-width:86%;padding:10px 12px;border-radius:15px;font-size:13px;line-height:1.45;box-shadow:0 3px 8px #183c2010;overflow-wrap:anywhere}.db-chat-bubble.customer{align-self:flex-end;background:linear-gradient(145deg,#d9f5e1,#c6ebd1);color:#194b2c;border-bottom-right-radius:5px}.db-chat-bubble.admin{align-self:flex-start;background:#fff;color:#334b39;border:1px solid #e8eee8;border-bottom-left-radius:5px}.db-chat-bubble small{display:block;text-align:right;font-size:9px;color:#718174;margin-top:5px}.db-chat-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #edf2ed;background:#fff}.db-chat-input{min-width:0;flex:1;resize:none;max-height:100px}.db-chat-send{width:48px;min-width:48px;border:0;border-radius:14px;color:#fff;font-size:19px;background:linear-gradient(145deg,#28a766,#08713b);box-shadow:0 5px 0 #075b32,0 8px 13px #08713b25}.db-chat-empty{text-align:center;padding:22px;color:#728174;font-size:13px;background:#fff;border:1px dashed #cbdccb;border-radius:16px}
 @media(min-width:650px){#complaintPanel{padding:18px!important}#complaintPanel .db-chat-shell{min-height:calc(100vh - 36px);border-radius:24px}}
+
+/* Customer order cancellation: cinematic snap-to-dust effect */
+.db-order-card{position:relative;overflow:hidden}
+.db-order-card.db-snap-dissolve{animation:dbSnapCard .95s ease-in forwards;pointer-events:none}
+.db-snap-particle{position:absolute;z-index:20;width:5px;height:5px;border-radius:2px;background:linear-gradient(135deg,#fff7b0,#d8ffcf 45%,#31a85d);box-shadow:0 0 9px #a8ffbd;pointer-events:none;animation:dbSnapDust .95s cubic-bezier(.15,.65,.25,1) forwards}
+.db-snap-flash{position:absolute;z-index:19;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff 0,#fffbd0 9%,#baffc8 20%,transparent 65%);animation:dbSnapFlash .38s ease-out forwards}
+@keyframes dbSnapCard{0%{opacity:1;filter:brightness(1);transform:scale(1)}18%{filter:brightness(1.8);transform:scale(1.015)}100%{opacity:0;filter:blur(5px);transform:scale(.94) rotate(-1deg)}}
+@keyframes dbSnapDust{0%{opacity:0;transform:translate(0,0) scale(.25) rotate(0)}15%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1) rotate(var(--rot))}}
+@keyframes dbSnapFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.db-order-card.db-snap-dissolve,.db-snap-particle,.db-snap-flash{animation-duration:.01ms!important}}
+
 </style><style id="dailybasket-premium-home">
 body{background:#f7faf7;color:#17251b;font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
 .db-header{background:linear-gradient(125deg,#008b35,#16a344 58%,#70d934);color:#fff;padding:17px 16px 19px;border-radius:0 0 27px 27px;box-shadow:0 7px 22px #08752b26}
@@ -498,12 +509,31 @@ async function showOrders(){
     const cancelReason=await chooseOrderCancelReason();
     if(!cancelReason)return;
     button.disabled=true;button.textContent="Cancelling…";
-    try{await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelReason,cancelledAt:serverTimestamp()})}
-    catch(error){button.disabled=false;button.textContent="Cancel Order";alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.")}
+    try{const orderCard=button.closest(".db-order-card");await playCustomerCancelSnap(orderCard);await window.updateDoc(doc(db,"Orders",orderId),{status:"Cancelled",customerCancelled:true,cancelReason,cancelledAt:serverTimestamp()})}
+    catch(error){const orderCard=button.closest(".db-order-card");if(orderCard){orderCard.classList.remove("db-snap-dissolve");orderCard.querySelectorAll(".db-snap-particle,.db-snap-flash").forEach(p=>p.remove());orderCard.style.minHeight=""}button.disabled=false;button.textContent="Cancel Order";alert("Order cancel nahi hua: "+(error.message||error.code||"Unknown error")+". Firestore Rules mein customer cancellation permission deni pad sakti hai.")}
    }));
   },err=>{box.textContent="Orders load nahi hue: "+(err.message||err.code||"Unknown error")});
  }catch(e){box.textContent="Orders load nahi hue: "+(e.message||e.code||"Unknown error")}
 }
+
+async function playCustomerCancelSnap(card){
+ if(!card)return;
+ const rect=card.getBoundingClientRect();
+ card.style.minHeight=rect.height+"px";
+ const flash=document.createElement("span");flash.className="db-snap-flash";card.appendChild(flash);
+ for(let i=0;i<34;i++){
+  const p=document.createElement("span");p.className="db-snap-particle";
+  const x=8+Math.random()*84,y=8+Math.random()*84;
+  p.style.left=x+"%";p.style.top=y+"%";
+  p.style.setProperty("--dx",((Math.random()-.5)*Math.max(180,rect.width*1.2))+"px");
+  p.style.setProperty("--dy",((Math.random()-.65)*Math.max(170,rect.height*1.1))+"px");
+  p.style.setProperty("--rot",(Math.random()*540-270)+"deg");
+  p.style.animationDelay=(Math.random()*.12)+"s";card.appendChild(p);
+ }
+ card.classList.add("db-snap-dissolve");
+ await new Promise(resolve=>setTimeout(resolve,1050));
+}
+
 window.showOrders=showOrders;
 
 let customerComplaintUnsubscribe=null;let customerMessageUnsubs={};let customerChatUser=null;
