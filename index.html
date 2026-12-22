@@ -535,7 +535,7 @@ async function placeOrder(){
   setCartMessage("Account aur delivery pincode check ho raha hai…");
   const customerUser=await window.ensureCustomerAuth();
   if(!customerUser){setCartMessage("Customer account connect nahi hua. Internet check karke page refresh karein.");return}
-  const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q)}:null}).filter(Boolean);
+  const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q),imageData:p.imageData||p.imageUrl||""}:null}).filter(Boolean);
   if(!items.length){setCartMessage("Cart khaali hai. Pehle product add kijiye.");return}
   await window.loadAllowedPincodes();
   const profileRef=doc(db,"Users",customerUser.uid);let profileSnap=await getDoc(profileRef);
