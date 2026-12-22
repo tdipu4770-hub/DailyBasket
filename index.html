@@ -323,7 +323,35 @@ nav button#db-cart-nav{position:relative;overflow:visible}
  .db-pay-head:after,.db-pay-head .db-pay-tick,.db-pay-option,.db-pay-option:before,.db-pay-option.selected:after,.db-cash-note,.db-customer-arm,.db-driver-arm,.db-qr-scanline,.db-phone-customer,.db-phone-driver,.db-pay-continue,.db-pay-continue:before,.db-pay-tag{animation:none!important}
 }
 
-</style></head><body>
+</style>
+<style id="dailybasket-payment-motion-v2">
+/* Cash hand-off: reach, handover pause, and return loop. */
+#dbCashChoice .db-pay-art{background:linear-gradient(135deg,#ffe8cf 0%,#e1f7e6 100%)}
+#dbCashChoice .db-pay-art svg{transform-origin:50% 75%;animation:dbCashSceneFloat 4.8s ease-in-out infinite}
+#dbCashChoice .db-customer-arm{transform-box:view-box;transform-origin:260px 210px;animation:dbCustomerGiveV2 3.1s cubic-bezier(.45,0,.25,1) infinite}
+#dbCashChoice .db-driver-arm{transform-box:view-box;transform-origin:490px 210px;animation:dbDriverReceiveV2 3.1s cubic-bezier(.45,0,.25,1) infinite}
+#dbCashChoice .db-cash-note{transform-box:view-box;transform-origin:317px 165px;animation:dbCashHandoverV2 3.1s cubic-bezier(.42,0,.28,1) infinite}
+#dbCashChoice .db-pay-art:before{content:"";position:absolute;z-index:2;inset:auto 8% 9% 8%;height:13px;border-radius:50%;background:#08783e24;filter:blur(7px);animation:dbCashFloorGlow 3.1s ease-in-out infinite;pointer-events:none}
+@keyframes dbCashSceneFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.012)}}
+@keyframes dbCustomerGiveV2{0%,12%,100%{transform:rotate(0)}34%,58%{transform:rotate(-8deg)}76%{transform:rotate(-3deg)}}
+@keyframes dbDriverReceiveV2{0%,18%,100%{transform:rotate(8deg)}42%,65%{transform:rotate(-8deg)}82%{transform:rotate(2deg)}}
+@keyframes dbCashHandoverV2{0%,10%{transform:translate(0,0) rotate(-7deg) scale(.94)}35%{transform:translate(35px,-5px) rotate(0) scale(1.05)}58%,72%{transform:translate(92px,3px) rotate(7deg) scale(1.04)}100%{transform:translate(0,0) rotate(-7deg) scale(.94)}}
+@keyframes dbCashFloorGlow{0%,100%{opacity:.35;transform:scaleX(.78)}55%{opacity:.9;transform:scaleX(1)}}
+/* Preserve the two-phone preview artwork and animate the scan interaction over it. */
+#dbOnlineChoice .db-pay-art{isolation:isolate;background:linear-gradient(135deg,#e9f7ff,#e9fff2)}
+#dbOnlineChoice .db-online-preview-art{transform-origin:50% 55%;animation:dbOnlinePhonesFloat 3.8s ease-in-out infinite;will-change:transform}
+#dbOnlineChoice .db-pay-art:before{content:"";position:absolute;z-index:2;left:4%;right:4%;top:4%;height:5px;border-radius:99px;background:linear-gradient(90deg,transparent,#00ff9d 22%,#eaffff 50%,#00ff9d 78%,transparent);box-shadow:0 0 8px #00ff9d,0 0 19px #00e88c;animation:dbOnlineScanBeam 2.15s cubic-bezier(.55,0,.25,1) infinite;pointer-events:none}
+#dbOnlineChoice .db-pay-art:after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 53% 52%,#00ff9d30 0%,transparent 39%);animation:dbOnlineQrPulse 2.15s ease-in-out infinite}
+@keyframes dbOnlinePhonesFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.025)}}
+@keyframes dbOnlineScanBeam{0%{top:5%;opacity:.25}18%{opacity:1}82%{opacity:1}100%{top:92%;opacity:.25}}
+@keyframes dbOnlineQrPulse{0%,100%{opacity:.22}45%,65%{opacity:1}}
+#dbCashChoice .db-pay-tag,#dbOnlineChoice .db-pay-tag{animation:dbTagFloat 2.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+ #dbCashChoice .db-pay-art svg,#dbCashChoice .db-customer-arm,#dbCashChoice .db-driver-arm,#dbCashChoice .db-cash-note,#dbCashChoice .db-pay-art:before,#dbOnlineChoice .db-online-preview-art,#dbOnlineChoice .db-pay-art:before,#dbOnlineChoice .db-pay-art:after{animation:none!important}
+}
+</style>
+
+</head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
   <button id="installNow" type="button">Install</button>
