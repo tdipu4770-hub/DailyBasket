@@ -373,6 +373,27 @@ nav button#db-cart-nav{position:relative;overflow:visible}
 }
 </style>
 
+
+<style id="dailybasket-cash-animation-v4">
+/* Cash handover rebuilt: move the note from the customer's hand to the rider's hand. */
+#dbCashChoice .db-pay-art{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#fffdf0 0%,#eaf8ed 52%,#ccebd7 100%);background-size:160% 160%;animation:dbCashBgV4 4.2s ease-in-out infinite;box-shadow:inset 0 0 0 1px #fff,0 8px 24px #08783e24}
+#dbCashChoice .db-pay-art:before{content:"";position:absolute;z-index:2;left:8%;right:8%;bottom:12%;height:13px;border-radius:50%;background:#078b4533;filter:blur(9px);animation:dbCashShadowV4 2.8s ease-in-out infinite;pointer-events:none}
+#dbCashChoice .db-pay-art:after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 53% 52%,#fff8b866 0%,transparent 32%),linear-gradient(115deg,transparent 25%,#ffffff38 48%,transparent 68%);background-size:100% 100%,220% 100%;background-position:center,-130% 0;animation:dbCashShineV4 3.1s ease-in-out infinite}
+#dbCashChoice .db-pay-art svg{position:relative;z-index:0;transform-origin:50% 78%;filter:drop-shadow(0 8px 9px #16452b30) saturate(1.12) contrast(1.035);animation:dbCashFloatV4 3.6s ease-in-out infinite}
+#dbCashChoice .db-customer-arm{transform-box:view-box;transform-origin:195px 210px;animation:dbCustomerGiveV4 2.8s cubic-bezier(.45,0,.2,1) infinite}
+#dbCashChoice .db-driver-arm{transform-box:view-box;transform-origin:420px 216px;animation:dbDriverTakeV4 2.8s cubic-bezier(.45,0,.2,1) infinite}
+#dbCashChoice .db-cash-note{transform-box:view-box;transform-origin:317px 165px;filter:drop-shadow(0 0 5px #fff9a8) drop-shadow(0 5px 6px #075d3370);animation:dbCashTransferV4 2.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes dbCashBgV4{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes dbCashFloatV4{0%,100%{transform:translateY(1px) scale(1)}50%{transform:translateY(-5px) scale(1.022)}}
+@keyframes dbCustomerGiveV4{0%,12%,100%{transform:translate(0,0) rotate(0)}28%,45%{transform:translate(5px,-5px) rotate(-3deg)}62%{transform:translate(2px,-2px) rotate(-1deg)}}
+@keyframes dbDriverTakeV4{0%,18%,100%{transform:translate(-3px,3px) rotate(2deg)}35%,55%{transform:translate(5px,-5px) rotate(-4deg)}70%{transform:translate(2px,-2px) rotate(-1deg)}}
+@keyframes dbCashTransferV4{0%,10%{transform:translate(28px,-3px) rotate(-7deg) scale(.9)}25%{transform:translate(20px,-10px) rotate(-2deg) scale(1.12)}48%,65%{transform:translate(-10px,1px) rotate(5deg) scale(1.08)}82%{transform:translate(-6px,0) rotate(2deg) scale(1)}100%{transform:translate(28px,-3px) rotate(-7deg) scale(.9)}}
+@keyframes dbCashShadowV4{0%,100%{opacity:.25;transform:scaleX(.72)}48%,65%{opacity:1;transform:scaleX(1.08)}}
+@keyframes dbCashShineV4{0%,35%{background-position:center,-130% 0}75%,100%{background-position:center,130% 0}}
+@media(max-width:560px){#dbCashChoice .db-pay-art{min-height:190px}#dbCashChoice .db-pay-art svg{min-height:190px}}
+@media(prefers-reduced-motion:reduce){#dbCashChoice .db-pay-art,#dbCashChoice .db-pay-art:before,#dbCashChoice .db-pay-art:after,#dbCashChoice .db-pay-art svg,#dbCashChoice .db-customer-arm,#dbCashChoice .db-driver-arm,#dbCashChoice .db-cash-note{animation:none!important}}
+</style>
+
 </head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
