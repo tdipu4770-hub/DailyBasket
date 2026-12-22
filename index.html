@@ -225,7 +225,51 @@ nav button#db-cart-nav{position:relative;overflow:visible}
 @keyframes dbSparkle{0%{opacity:0;transform:scale(.25) rotate(-35deg)}35%{opacity:1;transform:scale(1.3) rotate(12deg)}100%{opacity:0;transform:scale(.65) translateY(-18px) rotate(35deg)}}
 @media(prefers-reduced-motion:reduce){#db-cart-nav.db-cart-bounce .db-nav-icon,#db-cart-nav.db-cart-bounce .db-cart-count,.db-cart-sparkle{animation:none!important}.db-cart-sparkle{display:none!important}}
 </style>
-</head><body>
+<style id="dailybasket-payment-animation">
+/* DailyBasket animated payment choice */
+#paymentChoicePanel{display:none;position:fixed;inset:0;z-index:2147483000;overflow-y:auto;background:radial-gradient(circle at 50% 0,#e7ffe9,#f4faf4 55%,#e7f3e9);padding:18px 12px calc(22px + env(safe-area-inset-bottom))}
+#paymentChoicePanel.show{display:block}
+.db-pay-wrap{max-width:560px;margin:0 auto}
+.db-pay-head{text-align:center;padding:12px 8px 16px}
+.db-pay-head .db-pay-tick{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#d8f6df;color:#087b39;font-size:34px;box-shadow:0 7px 18px #16834a20;animation:dbPayPop .6s ease-out}
+.db-pay-head h2{color:#126b39;font-size:24px;margin-bottom:6px}
+.db-pay-head p{font-size:13px;color:#657568;line-height:1.45}
+.db-pay-option{position:relative;width:100%;display:block;text-align:left;border:2px solid #dfe9df;border-radius:21px;background:#fff;padding:12px;margin:0 0 14px;box-shadow:0 7px 20px #174b2410;transition:border-color .2s,transform .2s}
+.db-pay-option.selected{border-color:#119447;box-shadow:0 0 0 3px #18a34a19,0 10px 25px #174b2418;transform:translateY(-2px)}
+.db-pay-option:focus-visible{outline:3px solid #82d99c;outline-offset:3px}
+.db-pay-option-head{display:flex;align-items:center;gap:10px;padding:2px 3px 10px}
+.db-pay-radio{width:23px;height:23px;flex:0 0 23px;border:2px solid #9aa99b;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.db-pay-option.selected .db-pay-radio{border-color:#0b9143;background:#0b9143}
+.db-pay-option-head b{font-size:17px;color:#1b3825}
+.db-pay-option-head small{display:block;color:#6b7a6d;font-size:11px;margin-top:3px}
+.db-pay-scene{height:164px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(120deg,#e9f9e8,#f8fff2 55%,#e4f5e9);display:flex;align-items:center;justify-content:space-around}
+.db-pay-person{font-size:57px;position:relative;z-index:2;filter:drop-shadow(0 5px 3px #315a3325)}
+.db-pay-customer{transform:scaleX(-1)}
+.db-pay-cash{position:absolute;z-index:3;left:43%;top:69px;font-size:30px;animation:dbCashExchange 2.1s ease-in-out infinite}
+.db-pay-hand{position:absolute;left:28%;top:104px;font-size:25px;animation:dbHandReach 2.1s ease-in-out infinite}
+.db-pay-hand.delivery{left:auto;right:27%;animation:dbHandReceive 2.1s ease-in-out infinite}
+.db-pay-scene-caption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:#267144;letter-spacing:.2px}
+.db-pay-phone{position:relative;z-index:3;width:61px;height:105px;border:5px solid #263a32;border-radius:13px;background:#fff;box-shadow:0 5px 10px #173a2440;display:grid;place-items:center;overflow:hidden}
+.db-pay-phone.customer-phone{transform:rotate(-9deg);animation:dbPhoneScan 2.2s ease-in-out infinite}
+.db-pay-phone.driver-phone{transform:rotate(8deg);animation:dbPhoneShow 2.2s ease-in-out infinite}
+.db-pay-qr{font-size:34px;line-height:1;color:#102f22;letter-spacing:-5px}
+.db-pay-scanline{position:absolute;left:3px;right:3px;height:3px;background:#17d65b;box-shadow:0 0 9px #00c853;top:20px;animation:dbQrScan 1.4s linear infinite}
+.db-pay-beam{position:absolute;z-index:1;left:42%;right:42%;height:75px;background:linear-gradient(90deg,transparent,#57e77b88,transparent);transform:skewY(-12deg);animation:dbBeam 2.2s ease-in-out infinite}
+.db-pay-done{position:absolute;z-index:4;right:8%;top:10px;background:#e0f9e6;color:#087a39;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:900;animation:dbDonePulse 1.1s ease-in-out infinite alternate}
+.db-pay-continue{width:100%;border:0;border-radius:15px;padding:16px;color:#fff;background:linear-gradient(110deg,#08763c,#20a65a);font-size:17px;font-weight:900;box-shadow:0 6px 0 #075b32,0 12px 20px #08713b28}
+.db-pay-continue:disabled{opacity:.45;filter:grayscale(.4);box-shadow:none}
+.db-pay-foot{text-align:center;color:#718071;font-size:11px;line-height:1.5;margin-top:12px}
+@keyframes dbPayPop{0%{opacity:0;transform:scale(.4)}75%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes dbCashExchange{0%,12%{transform:translateX(-28px) translateY(9px) rotate(-15deg)}48%,65%{transform:translateX(30px) translateY(-5px) rotate(12deg)}100%{transform:translateX(-28px) translateY(9px) rotate(-15deg)}}
+@keyframes dbHandReach{0%,10%{transform:translateX(-5px) rotate(-15deg)}48%,70%{transform:translateX(30px) rotate(15deg)}100%{transform:translateX(-5px) rotate(-15deg)}}
+@keyframes dbHandReceive{0%,10%{transform:translateX(5px) rotate(15deg)}48%,70%{transform:translateX(-25px) rotate(-12deg)}100%{transform:translateX(5px) rotate(15deg)}}
+@keyframes dbPhoneScan{0%,20%{transform:translate(-7px,8px) rotate(-13deg)}55%,80%{transform:translate(7px,-3px) rotate(-4deg)}100%{transform:translate(-7px,8px) rotate(-13deg)}}
+@keyframes dbPhoneShow{0%,20%{transform:translate(5px,-3px) rotate(10deg)}55%,80%{transform:translate(-5px,4px) rotate(4deg)}100%{transform:translate(5px,-3px) rotate(10deg)}}
+@keyframes dbQrScan{0%{top:10px}100%{top:83px}}
+@keyframes dbBeam{0%,100%{opacity:.2;left:43%;right:43%}50%{opacity:1;left:30%;right:30%}}
+@keyframes dbDonePulse{from{transform:scale(.94)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.db-pay-scene *{animation-duration:4s!important}}
+</style></head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
   <button id="installNow" type="button">Install</button>
@@ -244,10 +288,10 @@ nav button#db-cart-nav{position:relative;overflow:visible}
 <section id="accountPanel"><div class="accountCard"><div class="closeRow"><h2>DailyBasket Account</h2></div><div id="profileArea" style="display:block"><p id="signedInText">Apni delivery details save kijiye. OTP verification nahi hai.</p><label for="profileName">Full Name</label><input id="profileName" type="text" autocomplete="name" placeholder="Your full name"><label for="profilePhone">Mobile Number (contact only)</label><input id="profilePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 9876543210"><label for="profileAddress">Full Address</label><input id="profileAddress" type="text" autocomplete="street-address" placeholder="House, street, area"><label for="profileNearby">Nearby Location / Landmark (Optional)</label><input id="profileNearby" type="text" placeholder="Near school, temple, market..."><label for="profileFloor">Floor Number (Optional)</label><input id="profileFloor" type="text" placeholder="Ground Floor, 1st Floor, 2nd Floor..."><label for="profilePincode">Pincode</label><select id="profilePincode"><option value="">Pincode select karein</option></select><button class="accountBtn" onclick="saveProfile()">Save Details</button><button class="secondaryBtn" id="editProfileButton" style="display:none" onclick="editProfile()">✏️ Edit Details</button></div><p id="accountMessage" role="status"></p></div></section>
 <section id="cartPanel"><div class="db-cart-shell"><div class="db-cart-top"><div class="db-cart-heading"><span class="db-cart-icon">🛒</span><div><h2>Your Cart</h2><p>Review your items before checkout</p></div></div><button class="db-cart-clear" onclick="clearCart()">▣ Clear Cart</button></div><div id="cartItems" class="db-cart-items"></div><div id="cartSummary" class="db-cart-summary"></div><div class="db-cart-delivery-note">🚚 Free Delivery on orders of ₹30 or more</div><div class="db-cart-actions"><button class="db-continue-btn" onclick="continueShopping()">← Continue Shopping</button><button class="db-place-btn" onclick="placeOrder()">🔒 Place Order <span>›</span></button></div><p id="cartMessage" role="status"></p><button class="db-cart-close" onclick="closePanel('cartPanel')">Close</button></div></section>
 <section id="successPanel" role="dialog" aria-modal="true" aria-label="Order confirmed"><div class="successCard"><div class="successBasket" aria-hidden="true">🧺</div><div class="successCheck" aria-hidden="true"></div><h2>🎉 Order Confirmed!</h2><p>Thank you for shopping with DailyBasket. Your fresh groceries are getting ready.</p><p id="successOrderId" style="font-weight:700;color:#176d3c;word-break:break-all"></p><p>📦 Aap apne order ka status <b>My Orders</b> mein dekh sakte hain.</p><button class="accountBtn" onclick="closeSuccess()">Continue Shopping</button></div></section>
-<section id="ordersPanel"><div class="accountCard"><div class="db-orders-title"><div class="db-order-title-icon">📦</div><div><h2>My Orders</h2><p>Track your orders and view details</p></div><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('ordersPanel')">Close</button></div><div id="ordersList">Login karke apne orders dekhiye.</div></div></section>
+<section id="paymentChoicePanel" aria-modal="true" role="dialog" aria-label="Choose payment method"><div class="db-pay-wrap"><div class="db-pay-head"><div class="db-pay-tick">✓</div><h2>Choose Payment Method</h2><p>Apna payment option select kijiye. Animation select karne tak chalti rahegi.</p></div><button type="button" class="db-pay-option" id="dbCashChoice" aria-pressed="false"><div class="db-pay-option-head"><span class="db-pay-radio">✓</span><span><b>Cash Payment</b><small>Delivery Boy ko delivery par cash dein</small></span></div><div class="db-pay-scene"><span class="db-pay-person db-pay-customer">🙋‍♀️</span><span class="db-pay-person">🧑‍💼</span><span class="db-pay-hand">🤲</span><span class="db-pay-hand delivery">🫴</span><span class="db-pay-cash">💵</span><div class="db-pay-scene-caption">Customer cash de raha hai • Delivery Boy receive kar raha hai</div></div></button><button type="button" class="db-pay-option" id="dbOnlineChoice" aria-pressed="false"><div class="db-pay-option-head"><span class="db-pay-radio">✓</span><span><b>Online Payment (UPI / QR)</b><small>Delivery Boy ke phone ka QR apne phone se scan karein</small></span></div><div class="db-pay-scene"><span class="db-pay-person db-pay-customer">🙋‍♀️</span><div class="db-pay-phone customer-phone"><span class="db-pay-qr">▦<br>▥</span><span class="db-pay-scanline"></span></div><div class="db-pay-beam"></div><div class="db-pay-phone driver-phone"><span class="db-pay-qr">▦<br>▥</span></div><span class="db-pay-person">🧑‍💼</span><span class="db-pay-done">QR SCAN</span><div class="db-pay-scene-caption">Customer apne phone se Delivery Boy ka QR scan kar raha hai</div></div></button><button type="button" class="db-pay-continue" id="dbPaymentContinue" disabled>Select a payment method</button><p class="db-pay-foot">UPI payment delivery ke waqt QR scan karke karein. Payment successful hone ke baad hi paid status confirm hoga.</p></div></section><section id="ordersPanel"><div class="accountCard"><div class="db-orders-title"><div class="db-order-title-icon">📦</div><div><h2>My Orders</h2><p>Track your orders and view details</p></div><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('ordersPanel')">Close</button></div><div id="ordersList">Login karke apne orders dekhiye.</div></div></section>
 <section id="complaintPanel"><div class="db-chat-shell"><div class="db-chat-head"><button class="db-chat-back" onclick="closePanel('complaintPanel')" aria-label="Back">‹</button><div class="db-chat-avatar">🎧</div><div class="db-chat-headcopy"><h2>DailyBasket Support</h2><p><span class="db-live-dot"></span> Customer Care</p></div><span class="db-chat-shield">● Secure</span></div><div class="db-chat-intro"><div class="db-chat-intro-icon">💬</div><div><b>We're here to help!</b><p>Apni problem batayein, hamari team reply karegi.</p></div></div><div class="db-chat-compose-start"><label for="customerComplaintText">Start a new complaint</label><textarea id="customerComplaintText" rows="3" placeholder="Aapko kya problem aa rahi hai?"></textarea><button id="customerComplaintSend" class="db-chat-newbtn">＋ Submit New Complaint</button><p id="customerComplaintMessage" role="status"></p></div><div class="db-chat-list-head"><h3>Your Support Chats</h3><span>Live updates</span></div><div id="customerComplaintList" class="db-chat-list">Complaints load ho rahi hain...</div></div></section>
 <script>
-var products=[];var cart={};const CART_STORAGE_KEY="dailyBasketCart_v1";try{const savedCart=localStorage.getItem(CART_STORAGE_KEY);if(savedCart){const parsedCart=JSON.parse(savedCart);if(parsedCart&&typeof parsedCart==="object"&&!Array.isArray(parsedCart))cart=parsedCart}}catch(e){console.warn("Saved cart could not be loaded:",e)}function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(e){console.warn("Cart could not be saved:",e)}}let activeNav=null;let allowedPincodes=[];let pendingCheckout=false;let selectedCategory="";
+var products=[];var cart={};const CART_STORAGE_KEY="dailyBasketCart_v1";try{const savedCart=localStorage.getItem(CART_STORAGE_KEY);if(savedCart){const parsedCart=JSON.parse(savedCart);if(parsedCart&&typeof parsedCart==="object"&&!Array.isArray(parsedCart))cart=parsedCart}}catch(e){console.warn("Saved cart could not be loaded:",e)}function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(e){console.warn("Cart could not be saved:",e)}}let activeNav=null;let allowedPincodes=[];let pendingCheckout=false;let selectedCategory="";let pendingOrderData=null;let selectedPaymentMethod="";
 let activePanelId=null;
 function openPanel(id){
  const panel=document.getElementById(id);
@@ -271,14 +315,7 @@ function closePanel(id){
 }
 window.addEventListener("popstate",()=>{
  const successPanel=document.getElementById("successPanel");
- if(successPanel&&successPanel.classList.contains("show")){
-  successPanel.classList.remove("show");
-  successPanel.setAttribute("aria-hidden","true");
-  activePanelId=null;
-  setActive(document.querySelectorAll("nav button")[0]);
-  window.scrollTo({top:0,behavior:"smooth"});
-  return;
- }
+ if(successPanel&&successPanel.classList.contains("show")){return;}
  if(activePanelId){
   const panel=document.getElementById(activePanelId);
   if(panel)panel.style.display="none";
@@ -288,15 +325,7 @@ window.addEventListener("popstate",()=>{
  window.scrollTo({top:0,behavior:"smooth"});
 });
 let successOrdersTimer=null;
-function closeSuccess(){
- if(successOrdersTimer){clearTimeout(successOrdersTimer);successOrdersTimer=null;}
- const panel=document.getElementById("successPanel");
- if(panel){panel.classList.remove("show");panel.setAttribute("aria-hidden","true");panel.removeAttribute("style");}
- activePanelId=null;
- if(history.state&&history.state.dailyBasketSuccess)history.back();
- const shopButton=document.querySelectorAll("nav button")[0];
- if(shopButton)goProducts(shopButton);
-}
+function closeSuccess(){const panel=document.getElementById("successPanel");if(panel){panel.classList.remove("show");panel.setAttribute("aria-hidden","true");panel.removeAttribute("style")}openPaymentChoice()}
 async function openOrdersAfterSuccess(){
  const panel=document.getElementById("successPanel");
  if(panel){
@@ -344,93 +373,74 @@ function renderCart(){
 }
 function clearCart(){cart={};saveCart();updateCartCount();renderCart();}function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();updateCartCount();renderCart()}function removeItem(id){delete cart[id];saveCart();updateCartCount();renderCart()}
 async function placeOrder(){
-  const msg=document.getElementById("cartMessage");
-  const setCartMessage=value=>{if(msg)msg.textContent=value;};
-  const shopMessage=document.getElementById("shopMessage");
-  const setShopMessage=value=>{if(shopMessage)shopMessage.textContent=value;};
-  const hour=new Date().getHours();
-  try{
-   setCartMessage("Account aur delivery pincode check ho raha hai…");
-   const customerUser=await window.ensureCustomerAuth();
-   if(!customerUser){setCartMessage("Customer account connect nahi hua. Internet check karke page refresh karein.");return}
-   const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q)}:null}).filter(Boolean);
-   if(!items.length){setCartMessage("Cart khaali hai. Pehle product add kijiye.");return}
-   await window.loadAllowedPincodes();
-   const profileRef=doc(db,"Users",customerUser.uid);
-   let profileSnap=await getDoc(profileRef);
-   if(!profileSnap.exists()){
-    await setDoc(profileRef,{phone:"",role:"customer",blocked:false,name:"",address:"",nearbyLocation:"",floorNumber:"",pincode:""});
-    profileSnap=await getDoc(profileRef);
-   }
-   const profile=profileSnap.data()||{};
-   if(profile.blocked===true){setCartMessage("Aapka account blocked hai. Admin se sampark kijiye.");return}
-   if(!profile.name||!profile.phone||!profile.address||!allowedPincodes.includes(String(profile.pincode||""))){
-    pendingCheckout=true;await window.loadProfile(customerUser);
-    const pin=document.getElementById("profilePincode");
-    if(pin)pin.value=allowedPincodes.includes(String(profile.pincode||""))?String(profile.pincode):"";
-    setCartMessage("Pehle apna account details bhariye. Save hote hi order place ho jayega.");
-    closePanel("cartPanel");showAccount();return;
-   }
-   const afterOrderHours=hour<7||hour>=20;
-   setShopMessage(afterOrderHours?(hour<7?"🕖 Shop abhi band hai. Aapka order accept hoga aur delivery subah 7 AM ke baad hogi.":"🌙 Shop abhi band hai. Aapka order accept hoga aur delivery kal subah 7 AM ke baad hogi."):"🟢 Shop open hai! Aap order place kar sakte hain.");
-   setCartMessage(afterOrderHours?"Shop timing band hai, lekin aapka order accept ho raha hai…":"Order place ho raha hai…");
-   const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
-   const order={customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",deliveryNote:afterOrderHours?"Delivery tomorrow 7 AM":"",deliveryScheduled:afterOrderHours,createdAt:serverTimestamp()};
-   const ref=await addDoc(collection(db,"Orders"),order);
-   cart={};saveCart();updateCartCount();
-   try{renderCart();}catch(uiError){console.warn("Cart refresh UI error:",uiError);}
-   setCartMessage("");
-   const cartPanel=document.getElementById("cartPanel");
-   if(cartPanel)cartPanel.style.display="none";
-   activePanelId=null;
-   history.replaceState({dailyBasketHome:true},"",location.pathname+location.search+location.hash);
-   const successPanel=document.getElementById("successPanel");
-   if(successPanel){
-    const orderId=document.getElementById("successOrderId");
-    if(orderId)orderId.textContent="Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":"");
-    const successCard=successPanel.querySelector(".successCard");
-    successPanel.classList.add("show");
-    successPanel.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 38%,#1c9a55 0,#07552f 72%)!important;padding:22px!important;";
-    if(successCard){
-     successCard.style.cssText+=";display:block!important;visibility:visible!important;opacity:1!important;";
-     if(typeof successCard.animate==="function"){
-      successCard.animate([{opacity:0,transform:"translateY(35px) scale(.82)"},{opacity:1,transform:"translateY(-5px) scale(1.02)",offset:.75},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:650,easing:"cubic-bezier(.2,.9,.25,1.2)"});
-      const basket=successCard.querySelector(".successBasket"),tick=successCard.querySelector(".successCheck");
-      if(basket)basket.animate([{transform:"translateY(-30px) rotate(-12deg) scale(.65)",opacity:0},{transform:"translateY(7px) rotate(5deg) scale(1.12)",opacity:1,offset:.7},{transform:"translateY(0) rotate(0) scale(1)",opacity:1}],{duration:750,easing:"ease-out"});
-      if(tick)tick.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.75},{transform:"scale(1)",opacity:1}],{duration:600,easing:"ease-out"});
-     }
-    }
-    successPanel.setAttribute("aria-hidden","false");
-    if(!(history.state&&history.state.dailyBasketSuccess))history.pushState({dailyBasketSuccess:true},"");
-    if(successOrdersTimer)clearTimeout(successOrdersTimer);
-    successOrdersTimer=window.setTimeout(async()=>{
-     successOrdersTimer=null;
-     try{
-      successPanel.classList.remove("show");
-      successPanel.setAttribute("aria-hidden","true");
-      successPanel.style.display="none";
-      successPanel.style.visibility="hidden";
-      successPanel.style.opacity="0";
-      activePanelId=null;
-      history.replaceState({dailyBasketHome:true},"",location.pathname+location.search+location.hash);
-      const ordersPanel=document.getElementById("ordersPanel");
-      if(ordersPanel)ordersPanel.style.display="block";
-      activePanelId="ordersPanel";
-      const navButtons=document.querySelectorAll("nav button");
-      if(navButtons[3])setActive(navButtons[3]);
-      await showOrders();
-     }catch(autoOpenError){
-      console.error("My Orders auto-open failed:",autoOpenError);
-      const ordersPanel=document.getElementById("ordersPanel");
-      if(ordersPanel)ordersPanel.style.display="block";
-      const ordersList=document.getElementById("ordersList");
-      if(ordersList)ordersList.textContent="Order place ho gaya. My Orders kholne ke liye neeche My Orders dabayein.";
-     }
-    },1800);
-   }else{alert("🎉 Order Confirmed! Order ID: "+ref.id+(afterOrderHours?"\nDelivery: Tomorrow 7 AM":""));}
-  }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"));}
- }
- 
+ const msg=document.getElementById("cartMessage"),setCartMessage=v=>{if(msg)msg.textContent=v};
+ const shopMessage=document.getElementById("shopMessage"),setShopMessage=v=>{if(shopMessage)shopMessage.textContent=v};
+ const hour=new Date().getHours();
+ try{
+  setCartMessage("Account aur delivery pincode check ho raha hai…");
+  const customerUser=await window.ensureCustomerAuth();
+  if(!customerUser){setCartMessage("Customer account connect nahi hua. Internet check karke page refresh karein.");return}
+  const items=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{productId:id,name:p.name,price:Number(p.price),unit:p.unit,quantity:q,quantityLabel:displayQuantity(p,q),lineTotal:itemPrice(p,q)}:null}).filter(Boolean);
+  if(!items.length){setCartMessage("Cart khaali hai. Pehle product add kijiye.");return}
+  await window.loadAllowedPincodes();
+  const profileRef=doc(db,"Users",customerUser.uid);let profileSnap=await getDoc(profileRef);
+  if(!profileSnap.exists()){await setDoc(profileRef,{phone:"",role:"customer",blocked:false,name:"",address:"",nearbyLocation:"",floorNumber:"",pincode:""});profileSnap=await getDoc(profileRef)}
+  const profile=profileSnap.data()||{};
+  if(profile.blocked===true){setCartMessage("Aapka account blocked hai. Admin se sampark kijiye.");return}
+  if(!profile.name||!profile.phone||!profile.address||!allowedPincodes.includes(String(profile.pincode||""))){
+   pendingCheckout=true;await window.loadProfile(customerUser);const pin=document.getElementById("profilePincode");if(pin)pin.value=allowedPincodes.includes(String(profile.pincode||""))?String(profile.pincode):"";
+   setCartMessage("Pehle apna account details bhariye. Save hote hi order place ho jayega.");closePanel("cartPanel");showAccount();return;
+  }
+  const afterOrderHours=hour<7||hour>=20;
+  setShopMessage(afterOrderHours?(hour<7?"🕖 Shop abhi band hai. Aapka order accept hoga aur delivery subah 7 AM ke baad hogi.":"🌙 Shop abhi band hai. Aapka order accept hoga aur delivery kal subah 7 AM ke baad hogi."):"🟢 Shop open hai! Aap order place kar sakte hain.");
+  const subtotal=items.reduce((sum,x)=>sum+x.lineTotal,0),fee=deliveryCharge(subtotal),total=subtotal+fee;
+  pendingOrderData={order:{customerId:customerUser.uid,customerName:profile.name,phone:profile.phone,address:[profile.address,profile.nearbyLocation?"Near: "+profile.nearbyLocation:"",profile.floorNumber?"Floor: "+profile.floorNumber:""].filter(Boolean).join(", "),nearbyLocation:profile.nearbyLocation||"",floorNumber:profile.floorNumber||"",pincode:String(profile.pincode),items,subtotal,deliveryCharge:fee,total,status:"New",deliveryNote:afterOrderHours?(hour<7?"Delivery today 7 AM":"Delivery tomorrow 7 AM"):"",deliveryScheduled:afterOrderHours,createdAt:serverTimestamp()},afterOrderHours};
+  const cartPanel=document.getElementById("cartPanel");if(cartPanel)cartPanel.style.display="none";activePanelId=null;
+  history.replaceState({dailyBasketHome:true},"",location.pathname+location.search+location.hash);
+  const successPanel=document.getElementById("successPanel");
+  if(successPanel){
+   const orderId=document.getElementById("successOrderId");if(orderId)orderId.textContent="Please choose Cash or Online Payment to place your order.";
+   const title=successPanel.querySelector(".successCard h2");if(title)title.textContent="🎉 Order Ready!";
+   const copy=successPanel.querySelector(".successCard p");if(copy)copy.textContent="Your groceries are ready for checkout. Select your payment method next.";
+   const button=successPanel.querySelector(".successCard .accountBtn");if(button)button.style.display="none";
+   const card=successPanel.querySelector(".successCard");successPanel.classList.add("show");
+   successPanel.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 38%,#1c9a55 0,#07552f 72%)!important;padding:22px!important;";
+   if(card&&typeof card.animate==="function")card.animate([{opacity:0,transform:"translateY(35px) scale(.82)"},{opacity:1,transform:"translateY(-5px) scale(1.02)",offset:.75},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:650,easing:"cubic-bezier(.2,.9,.25,1.2)"});
+   successPanel.setAttribute("aria-hidden","false");if(!(history.state&&history.state.dailyBasketSuccess))history.pushState({dailyBasketSuccess:true},"");
+   if(successOrdersTimer)clearTimeout(successOrdersTimer);
+   successOrdersTimer=window.setTimeout(()=>{successOrdersTimer=null;successPanel.classList.remove("show");successPanel.style.display="none";successPanel.setAttribute("aria-hidden","true");openPaymentChoice()},1900);
+  }else{openPaymentChoice()}
+ }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"))}
+}
+function openPaymentChoice(){
+ const panel=document.getElementById("paymentChoicePanel");if(!panel)return;
+ selectedPaymentMethod="";panel.classList.add("show");panel.setAttribute("aria-hidden","false");
+ const cash=document.getElementById("dbCashChoice"),online=document.getElementById("dbOnlineChoice"),go=document.getElementById("dbPaymentContinue");
+ [cash,online].forEach(b=>{b.classList.remove("selected");b.setAttribute("aria-pressed","false")});
+ go.disabled=true;go.textContent="Select a payment method";
+ cash.onclick=()=>selectPaymentMethod("cash");online.onclick=()=>selectPaymentMethod("upi");
+ go.onclick=completePaymentChoice;
+}
+function selectPaymentMethod(method){
+ selectedPaymentMethod=method;
+ const cash=document.getElementById("dbCashChoice"),online=document.getElementById("dbOnlineChoice"),go=document.getElementById("dbPaymentContinue");
+ cash.classList.toggle("selected",method==="cash");online.classList.toggle("selected",method==="upi");
+ cash.setAttribute("aria-pressed",String(method==="cash"));online.setAttribute("aria-pressed",String(method==="upi"));
+ go.disabled=false;go.textContent=method==="cash"?"✓ OK — Place Order":"Continue — Place Order";
+}
+async function completePaymentChoice(){
+ if(!pendingOrderData||!selectedPaymentMethod)return;
+ const go=document.getElementById("dbPaymentContinue");go.disabled=true;go.textContent="Placing your order…";
+ try{
+  const paymentMethod=selectedPaymentMethod==="cash"?"Cash on Delivery":"UPI / QR at Delivery";
+  const paymentStatus=selectedPaymentMethod==="cash"?"Cash due on delivery":"Pending — pay by QR at delivery";
+  const ref=await addDoc(collection(db,"Orders"),{...pendingOrderData.order,paymentMethod,paymentStatus});
+  pendingOrderData=null;cart={};saveCart();updateCartCount();try{renderCart()}catch(e){}
+  const panel=document.getElementById("paymentChoicePanel");
+  panel.innerHTML='<div class="db-pay-wrap" style="padding-top:25vh;text-align:center"><div class="db-pay-head"><div class="db-pay-tick" style="width:90px;height:90px;font-size:54px">✓</div><h2>Order Placed!</h2><p>Your DailyBasket order has been successfully placed.</p><p style="font-weight:800;color:#176d3c;overflow-wrap:anywhere">Order ID: '+escapeHtml(ref.id)+'</p><p>'+escapeHtml(paymentMethod)+' selected</p></div></div>';
+  if(successOrdersTimer)clearTimeout(successOrdersTimer);successOrdersTimer=window.setTimeout(async()=>{successOrdersTimer=null;panel.classList.remove("show");panel.setAttribute("aria-hidden","true");panel.innerHTML='';await openOrdersAfterSuccess()},2300);
+ }catch(e){go.disabled=false;go.textContent="Try Again";alert("Order place nahi hua: "+(e.message||e.code||"Unknown error"))}
+}
 async function chooseOrderCancelReason(){
  return new Promise(resolve=>{
   const overlay=document.createElement("div");
