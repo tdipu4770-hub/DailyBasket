@@ -351,6 +351,28 @@ nav button#db-cart-nav{position:relative;overflow:visible}
 }
 </style>
 
+
+<style id="dailybasket-cash-match-online-v3">
+/* Bring Cash Payment up to the same lively, polished motion level as Online. */
+#dbCashChoice .db-pay-art{background:radial-gradient(circle at 50% 45%,#fff8df 0%,#f8f5e8 42%,#dff6e6 100%);background-size:180% 180%;animation:dbCashBackdrop 5s ease-in-out infinite}
+#dbCashChoice .db-pay-art svg{filter:drop-shadow(0 8px 10px #16452b28) saturate(1.15) contrast(1.035);animation:dbCashSceneFloatV3 3.8s ease-in-out infinite}
+#dbCashChoice .db-customer-arm{animation:dbCustomerReachV3 3.2s cubic-bezier(.35,0,.2,1) infinite}
+#dbCashChoice .db-driver-arm{animation:dbDriverTakeV3 3.2s cubic-bezier(.35,0,.2,1) infinite}
+#dbCashChoice .db-cash-note{filter:drop-shadow(0 0 5px #fff9a8) drop-shadow(0 5px 5px #075d3370);animation:dbCashPassV3 3.2s cubic-bezier(.35,0,.2,1) infinite}
+#dbCashChoice .db-pay-art svg:has(.db-cash-note){overflow:visible}
+#dbCashChoice .db-pay-art{box-shadow:inset 0 0 0 1px #ffffffb8,0 6px 18px #08783e20}
+#dbCashChoice .db-pay-art:before{height:16px;background:#08783e30;filter:blur(9px);animation:dbCashFloorGlowV3 3.2s ease-in-out infinite}
+@keyframes dbCashBackdrop{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes dbCashSceneFloatV3{0%,100%{transform:translateY(1px) scale(1)}50%{transform:translateY(-5px) scale(1.025)}}
+@keyframes dbCustomerReachV3{0%,10%,100%{transform:rotate(0) translateY(0)}28%{transform:rotate(-7deg) translateY(-3px)}48%,62%{transform:rotate(-10deg) translateY(-1px)}80%{transform:rotate(-2deg)}}
+@keyframes dbDriverTakeV3{0%,17%,100%{transform:rotate(8deg) translateY(0)}38%{transform:rotate(-6deg) translateY(-3px)}55%,68%{transform:rotate(-10deg) translateY(-1px)}85%{transform:rotate(2deg)}}
+@keyframes dbCashPassV3{0%,8%{transform:translate(0,0) rotate(-8deg) scale(.9)}24%{transform:translate(25px,-12px) rotate(-2deg) scale(1.12)}48%,65%{transform:translate(100px,2px) rotate(8deg) scale(1.08)}78%{transform:translate(82px,0) rotate(4deg) scale(1)}100%{transform:translate(0,0) rotate(-8deg) scale(.9)}}
+@keyframes dbCashFloorGlowV3{0%,100%{opacity:.28;transform:scaleX(.7)}48%,65%{opacity:1;transform:scaleX(1.08)}}
+@media(prefers-reduced-motion:reduce){
+ #dbCashChoice .db-pay-art,#dbCashChoice .db-pay-art svg,#dbCashChoice .db-customer-arm,#dbCashChoice .db-driver-arm,#dbCashChoice .db-cash-note{animation:none!important}
+}
+</style>
+
 </head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
