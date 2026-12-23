@@ -553,18 +553,9 @@ async function placeOrder(){
   const cartPanel=document.getElementById("cartPanel");if(cartPanel)cartPanel.style.display="none";activePanelId=null;
   history.replaceState({dailyBasketHome:true},"",location.pathname+location.search+location.hash);
   const successPanel=document.getElementById("successPanel");
-  if(successPanel){
-   const orderId=document.getElementById("successOrderId");if(orderId)orderId.textContent="Please choose Cash or Online Payment to place your order.";
-   const title=successPanel.querySelector(".successCard h2");if(title)title.textContent="🎉 Order Ready!";
-   const copy=successPanel.querySelector(".successCard p");if(copy)copy.textContent="Your groceries are ready for checkout. Select your payment method next.";
-   const button=successPanel.querySelector(".successCard .accountBtn");if(button)button.style.display="none";
-   const card=successPanel.querySelector(".successCard");successPanel.classList.add("show");
-   successPanel.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 38%,#1c9a55 0,#07552f 72%)!important;padding:22px!important;";
-   if(card&&typeof card.animate==="function")card.animate([{opacity:0,transform:"translateY(35px) scale(.82)"},{opacity:1,transform:"translateY(-5px) scale(1.02)",offset:.75},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:650,easing:"cubic-bezier(.2,.9,.25,1.2)"});
-   successPanel.setAttribute("aria-hidden","false");if(!(history.state&&history.state.dailyBasketSuccess))history.pushState({dailyBasketSuccess:true},"");
-   if(successOrdersTimer)clearTimeout(successOrdersTimer);
-   successOrdersTimer=window.setTimeout(()=>{successOrdersTimer=null;successPanel.classList.remove("show");successPanel.style.display="none";successPanel.setAttribute("aria-hidden","true");openPaymentChoice()},1900);
-  }else{openPaymentChoice()}
+  if(successPanel){successPanel.classList.remove("show");successPanel.setAttribute("aria-hidden","true");successPanel.removeAttribute("style")}
+  if(successOrdersTimer){clearTimeout(successOrdersTimer);successOrdersTimer=null}
+  openPaymentChoice();
  }catch(e){setCartMessage("Order place nahi hua: "+(e.message||e.code||"Unknown error"))}
 }
 function openPaymentChoice(){
