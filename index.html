@@ -482,15 +482,45 @@ nav span{font-size:23px!important}
 @media(max-width:390px){.db-header .logo{font-size:23px!important}.accountTop{font-size:11px!important;padding:10px!important}.hero{min-height:175px!important}.heroCopy{max-width:72%!important}.hero h2{font-size:21px!important}.trustCard small{font-size:8px!important}.product img,.product .emoji{height:120px!important}}
 @media(min-width:700px){.hero{min-height:235px!important;padding:30px!important}.hero h2{font-size:34px!important}.hero p{font-size:16px!important}.heroBasket span{font-size:88px!important}.trustCard{min-height:116px!important}.product img,.product .emoji{height:175px!important}}
 </style>
-</head><body>
+<style id="db-family-premium-redesign">
+/* Approved new DailyBasket direction: family-led editorial grocery storefront */
+.db-family-header{padding:15px 15px 21px!important;border-radius:0 0 28px 28px!important;background:linear-gradient(125deg,#073e29,#087747 56%,#159b54)!important}
+.db-family-header .top{display:grid!important;grid-template-columns:42px 1fr auto!important;gap:9px!important}
+.db-menu-button{width:40px;height:40px;border-radius:13px;border:1px solid #ffffff40;background:#ffffff17;color:white;font-size:23px;font-weight:700}
+.db-family-header .brandMark{gap:8px!important}.db-family-header .brandIcon{width:39px;height:39px;border-radius:12px;font-size:24px!important}
+.db-family-header .logo{font-size:23px!important}.db-family-header .tagline{font-size:8px!important;letter-spacing:1px!important}
+.db-profile-button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#fff;font-size:10px;font-weight:800;padding:0}
+.db-avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8ffc9,#a6e77c);border:2px solid #ffffffa8;color:#075b34;font-size:19px;box-shadow:0 3px 10px #002b1740}
+.db-family-header .search{margin-top:15px!important}.db-family-header .search input{height:50px!important;border-radius:15px!important;background:#fff!important}
+.db-menu-backdrop{position:fixed;inset:0;background:#061b10a8;z-index:1000;opacity:0;visibility:hidden;transition:.22s}
+.db-menu-drawer{position:fixed;z-index:1001;left:0;top:0;bottom:0;width:min(82vw,310px);padding:20px 15px;background:#fbfffa;box-shadow:12px 0 35px #001d1240;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;gap:9px}
+body.db-menu-open .db-menu-backdrop{opacity:1;visibility:visible}body.db-menu-open .db-menu-drawer{transform:translateX(0)}
+.db-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 20px;color:#075b34;font-size:22px}
+.db-drawer-head button{border:0;background:#eaf5e9;border-radius:50%;width:35px;height:35px;font-size:23px;color:#16452a}
+.db-menu-drawer>button{border:0;border-radius:13px;background:#f0f7ef;text-align:left;padding:14px;color:#193c26;font-size:14px;font-weight:750}
+.db-family-hero{min-height:218px!important;display:block!important;position:relative!important;padding:23px 18px!important;overflow:hidden;border:0!important;border-radius:25px!important;background:linear-gradient(115deg,#f1ffdf 0%,#d9f6bd 54%,#a4e58d 100%)!important;box-shadow:0 12px 28px #255e2b19!important}
+.db-family-copy{position:relative;z-index:3;width:64%;max-width:330px}
+.db-family-copy h2{font-size:clamp(27px,7vw,36px)!important;line-height:1.02!important;letter-spacing:-1.2px!important;font-weight:950!important;color:#123c24!important;margin:7px 0 9px!important}
+.db-family-copy p{font-size:12px!important;line-height:1.45!important;color:#3c6045!important;max-width:250px}
+.db-family-copy .heroHours{font-size:9px!important;margin-top:12px!important;padding:8px 11px!important}
+.db-family-art{position:absolute;right:0;top:0;width:47%;height:100%;overflow:hidden}
+.db-art-sun{position:absolute;width:135px;height:135px;border-radius:50%;right:-8px;top:12px;background:#f8ffcb80}
+.db-art-basket{position:absolute;right:12px;bottom:12px;font-size:65px;filter:drop-shadow(0 9px 6px #315c2830);transform:rotate(-7deg)}
+.db-art-basket span{position:absolute;left:7px;top:0;font-size:18px;letter-spacing:-6px;transform:rotate(7deg)}
+.db-art-family{position:absolute;right:24px;top:34px;font-size:53px;filter:drop-shadow(0 5px 5px #38652b35);z-index:2}
+.db-art-leaf{position:absolute;font-size:23px}.leaf-one{right:104px;top:15px}.leaf-two{right:7px;top:91px}
+.db-family-pill{position:absolute;right:13px;bottom:11px;z-index:4;font-size:7px;font-weight:950;letter-spacing:1px;color:#fff;background:#087a3d;border-radius:30px;padding:6px 9px}
+@media(max-width:390px){.db-profile-label{display:none}.db-family-copy{width:66%}.db-family-copy h2{font-size:26px!important}.db-art-family{right:17px;font-size:46px}.db-art-basket{right:4px;font-size:58px}}
+@media(min-width:700px){.db-family-hero{min-height:280px!important;padding:34px!important}.db-family-copy h2{font-size:44px!important}.db-art-family{font-size:75px}.db-art-basket{font-size:90px}}
+</style></head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
   <button id="installNow" type="button">Install</button>
   <button id="installDismiss" type="button" aria-label="Close">×</button>
 </div>
-<header class="db-header"><div class="top"><div class="brandMark"><div class="brandIcon">🛒</div><div><div class="logo">Daily<span>Basket</span></div><div class="tagline">Fresh · Healthy · Happy</div></div></div><button class="accountTop" onclick="showAccount()">👤 My Account ✓</button></div><div class="search"><input id="search" type="search" placeholder="🔍 Search vegetables, fruits, groceries..." oninput="renderProducts()"></div></header>
+<header class="db-header db-family-header"><div class="top"><button class="db-menu-button" type="button" onclick="toggleDbMenu()" aria-label="Open menu">☰</button><div class="brandMark"><div class="brandIcon">🛒</div><div><div class="logo">Daily<span>Basket</span></div><div class="tagline">FRESHNESS AT YOUR DOORSTEP</div></div></div><button class="db-profile-button" type="button" onclick="showAccount()" aria-label="My Account"><span class="db-avatar">👤</span><span class="db-profile-label">My Account</span></button></div><div class="search"><input id="search" type="search" placeholder="Search fresh vegetables, fruits & groceries" oninput="renderProducts()"></div></header><div class="db-menu-backdrop" id="dbMenuBackdrop" onclick="toggleDbMenu(false)"></div><aside class="db-menu-drawer" id="dbMenuDrawer" aria-hidden="true"><div class="db-drawer-head"><b>DailyBasket</b><button type="button" onclick="toggleDbMenu(false)" aria-label="Close menu">×</button></div><button onclick="toggleDbMenu(false);goProducts(document.querySelector('nav button'))">🏠 Shop Home</button><button onclick="toggleDbMenu(false);showCart()">🛒 My Cart</button><button onclick="toggleDbMenu(false);showAccount()">👤 My Account</button><button onclick="toggleDbMenu(false);showOrders()">📦 My Orders</button><button onclick="toggleDbMenu(false);showComplaints()">💬 Help & Complaints</button></aside>
 <main class="db-main">
-<section class="hero"><div class="heroCopy"><div class="heroEyebrow">WELCOME TO DAILYBASKET</div><h2>Fresh groceries, seedha aapke doorstep tak!</h2><p>Har din fresh sabzi, fruits aur grocery — quality par bharosa.</p><div class="heroHours">◷ Shop aaj 7 AM se 8 PM tak khuli hai</div></div><div class="heroBasket" aria-hidden="true">🥬🥕🍅🧅<span>🧺</span></div><div class="freshBadge">Fresh<br>Products</div></section>
+<section class="hero db-family-hero"><div class="db-family-copy"><div class="heroEyebrow">WELCOME TO DAILYBASKET</div><h2>Good food.<br>Happy family.</h2><p>Fresh sabzi, fruits aur daily groceries — ab seedha aapke ghar.</p><div class="heroHours">◷ Open daily · 7 AM – 8 PM</div></div><div class="db-family-art" aria-label="Family shopping for fresh groceries"><div class="db-art-sun"></div><div class="db-art-basket">🧺<span>🥬🍅🥕</span></div><div class="db-art-family">👨‍👩‍👧‍👦</div><div class="db-art-leaf leaf-one">🌿</div><div class="db-art-leaf leaf-two">🍊</div></div><div class="db-family-pill">FRESH EVERY DAY</div></section>
 <div id="shopMessage" class="statusMessage" role="status"></div>
 <section class="trustGrid"><div class="trustCard"><span>🛵</span><b>Fast Delivery</b><small>Ghar tak suvidha</small></div><div class="trustCard"><span>🛡️</span><b>Safe & Secure</b><small>Your Data Safe</small></div><div class="trustCard"><span>🎧</span><b>Support</b><small>Hum hamesha saath</small></div><div class="trustCard"><span>％</span><b>Best Price</b><small>Har din behtar daam</small></div></section>
 <section class="timingStrip"><div><span>◷</span><div><b>Shop Timing</b><strong>7 AM Open&nbsp; | &nbsp;8 PM Close</strong></div></div><div><span>📣</span><div><b>Next Delivery</b><strong>Tomorrow 7 AM</strong></div></div></section>
@@ -547,7 +577,7 @@ function openPanel(id){
  const navIndex={"cartPanel":1,"accountPanel":2,"ordersPanel":3,"complaintPanel":4}[id];
  if(navIndex!==undefined)setActive(document.querySelectorAll("nav button")[navIndex]);
 }
-function showAccount(){openPanel("accountPanel")}
+function toggleDbMenu(force){const open=typeof force==="boolean"?force:!document.body.classList.contains("db-menu-open");document.body.classList.toggle("db-menu-open",open);const drawer=document.getElementById("dbMenuDrawer");if(drawer)drawer.setAttribute("aria-hidden",String(!open));}\nfunction showAccount(){openPanel("accountPanel")}
 function closePanel(id){
  const panel=document.getElementById(id);
  if(panel)panel.style.display="none";
