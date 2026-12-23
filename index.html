@@ -772,4 +772,12 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<style id="dailybasket-payment-radio-visibility-fix">
+/* Make the selected payment tick clearly visible on every phone theme. */
+.db-pay-option .db-pay-radio{box-sizing:border-box!important;width:35px!important;height:35px!important;min-width:35px!important;flex:0 0 35px!important;border:3px solid #68756d!important;border-radius:50%!important;background:#fff!important;color:transparent!important;-webkit-text-fill-color:transparent!important;display:grid!important;place-items:center!important;font-size:22px!important;line-height:1!important;font-weight:900!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #fff!important;transition:background .18s,border-color .18s,transform .18s!important}
+.db-pay-option.selected .db-pay-radio{border:3px solid #075b2e!important;background:#075b2e!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px #003d1b!important;box-shadow:0 0 0 4px #bde8ca!important;transform:scale(1.06)!important}
+.db-pay-option.selected{border:3px solid #087c3d!important;background:#f4fff6!important;box-shadow:0 0 0 3px #0b914326,0 12px 28px #174b2420!important}
+.db-pay-option.selected:after{border:2px solid #087c3d!important}
+</style>
 </body></html>
