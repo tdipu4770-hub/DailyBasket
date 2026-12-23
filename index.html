@@ -394,6 +394,39 @@ nav button#db-cart-nav{position:relative;overflow:visible}
 @media(prefers-reduced-motion:reduce){#dbCashChoice .db-pay-art,#dbCashChoice .db-pay-art:before,#dbCashChoice .db-pay-art:after,#dbCashChoice .db-pay-art svg,#dbCashChoice .db-customer-arm,#dbCashChoice .db-driver-arm,#dbCashChoice .db-cash-note{animation:none!important}}
 </style>
 
+<style id="dailybasket-order-confirmed-animation-v1">
+#paymentChoicePanel:has(.db-order-success-scene){display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#effff1 0,#dff7e5 36%,#f5fff7 72%,#eaf6ee 100%);padding:18px}
+.db-order-success-scene{position:relative;isolation:isolate;width:100%;max-width:470px;min-height:min(690px,88dvh);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:30px 22px 26px;border:1px solid #d8f0dd;border-radius:30px;background:linear-gradient(155deg,#fff 0%,#f8fff9 56%,#e9f9ed 100%);box-shadow:0 24px 75px #075b3528;text-align:center;animation:dbSuccessCardIn .65s cubic-bezier(.18,.8,.2,1) both}
+.db-success-glow{position:absolute;z-index:-1;width:290px;height:290px;top:90px;border-radius:50%;background:radial-gradient(circle,#a7efb7a8 0,transparent 70%);animation:dbSuccessGlow 2.2s ease-in-out infinite alternate}
+.db-success-burst{width:142px;height:142px;margin:4px auto 20px;filter:drop-shadow(0 10px 18px #1b9c4b30);animation:dbSuccessIconIn .8s .12s cubic-bezier(.2,1.5,.4,1) both}
+.db-success-burst svg{width:100%;height:100%;overflow:visible}
+.db-success-ring{fill:#e4f9e9;stroke:#18a653;stroke-width:5;stroke-dasharray:302;stroke-dashoffset:302;animation:dbSuccessDraw .85s .18s ease-out forwards}
+.db-success-tick{fill:none;stroke:#07833d;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:dbSuccessDraw .48s .82s ease-out forwards}
+.db-success-basket{font-size:47px;line-height:1;margin:0 0 9px;animation:dbSuccessBasket 1.6s .3s ease-in-out infinite}
+.db-success-pill{font-size:10px;letter-spacing:2.8px;font-weight:950;color:#16834a;background:#e6f8eb;border:1px solid #c9ebd1;border-radius:30px;padding:7px 13px;margin-bottom:10px}
+.db-order-success-scene h2{font-size:clamp(27px,7vw,36px);font-weight:950;letter-spacing:-1px;color:#075b35;margin:2px 0 9px;animation:dbSuccessText .6s .35s both}
+.db-success-thanks{max-width:300px;color:#627367;font-size:14px;line-height:1.55;margin:0 auto 19px;animation:dbSuccessText .6s .48s both}
+.db-success-order{width:100%;max-width:340px;padding:12px 13px;border:1px dashed #a9d9b4;border-radius:14px;background:#f3fff5;color:#58715e;font-size:11px;letter-spacing:.5px;animation:dbSuccessText .6s .6s both}
+.db-success-order b{display:block;margin-top:5px;color:#176d3c;font-size:13px;overflow-wrap:anywhere;letter-spacing:0}
+.db-success-payment{margin-top:11px;padding:9px 15px;border-radius:30px;background:#e8f6eb;color:#176d3c;font-size:12px;font-weight:800;animation:dbSuccessText .6s .7s both}
+.db-success-progress{width:145px;height:4px;margin-top:24px;border-radius:9px;background:#dcefe0;overflow:hidden}
+.db-success-progress span{display:block;width:35%;height:100%;border-radius:9px;background:#16a34a;animation:dbSuccessProgress 3.1s linear forwards}
+.db-success-next{margin-top:10px;color:#7b8c7f;font-size:11px}
+.db-confirm-confetti{position:absolute;z-index:-1;top:-25px;left:var(--x);width:8px;height:13px;border-radius:2px;background:hsl(calc(var(--i)*29),70%,55%);opacity:0;transform:rotate(var(--rot));animation:dbSuccessConfetti 2.5s var(--delay) ease-in infinite}
+.db-confirm-confetti:nth-of-type(3n){width:6px;height:6px;border-radius:50%}
+.db-success-spark{position:absolute;color:#f0b72e;font-size:30px;animation:dbSuccessSpark 1.7s ease-in-out infinite}
+.db-success-spark-one{top:22%;left:13%}.db-success-spark-two{top:27%;right:12%;animation-delay:.55s}
+@keyframes dbSuccessCardIn{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dbSuccessIconIn{0%{opacity:0;transform:scale(.25) rotate(-30deg)}75%{transform:scale(1.12) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes dbSuccessDraw{to{stroke-dashoffset:0}}
+@keyframes dbSuccessGlow{from{transform:scale(.8);opacity:.55}to{transform:scale(1.18);opacity:1}}
+@keyframes dbSuccessBasket{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes dbSuccessText{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dbSuccessProgress{from{width:0}to{width:100%}}
+@keyframes dbSuccessConfetti{0%{opacity:0;transform:translateY(-10px) rotate(0) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translateY(760px) rotate(650deg) scale(1)}}
+@keyframes dbSuccessSpark{0%,100%{opacity:.35;transform:scale(.7) rotate(-15deg)}50%{opacity:1;transform:scale(1.25) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.db-order-success-scene *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
 </head><body>
 <div id="installBanner" role="dialog" aria-label="Install DailyBasket">
   <div class="installText"><strong>Install DailyBasket</strong><small>App ko home screen par add karein.</small></div>
@@ -620,42 +653,10 @@ function downloadOrderInvoice(orderId){
  if(!o){alert("Invoice details abhi available nahi hain. Orders refresh karke dobara try karein.");return}
  const safe=value=>escapeHtml(value);
  const rows=(o.items||[]).map(i=>'<tr><td>'+safe(i.name||"Product")+'</td><td>'+safe(i.quantityLabel||String(i.quantity||1)+" "+(i.unit||""))+'</td><td>₹'+Number(i.lineTotal||((Number(i.price)||0)*(Number(i.quantity)||1))).toFixed(2)+'</td></tr>').join("");
- const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DailyBasket Invoice</title><style>body{font-family:Arial,sans-serif;color:#203326;padding:24px;max-width:720px;margin:auto}h1{color:#16834a}table{width:100%;border-collapse:collapse;margin:22px 0}th,td{text-align:left;padding:11px 7px;border-bottom:1px solid #ddd;font-size:13px}th{background:#eef8ef}.total{text-align:right;font-weight:bold;margin-top:10px}.muted{color:#667568;font-size:12px;line-height:1.5}.print{background:#16834a;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:20px}@media print{.print{display:none}body{padding:0}}</style></head><body><h1>DailyBasket</h1><p class="muted">Fresh · Healthy · Happy</p><h2>Order Invoice</h2><p><b>Order ID:</b> '+safe(o.id)+'<br><b>Date:</b> '+safe(o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"")+'<br><b>Customer:</b> '+safe(o.customerName||"Customer")+'<br><b>Phone:</b> '+safe(o.phone||"")+'<br><b>Address:</b> '+safe(o.address||"")+'</p><table><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total">Items Total: ₹'+Number(o.subtotal||0).toFixed(2)+'</p><p class="total">Delivery Fee: '+(Number(o.deliveryCharge||0)>0?'₹'+Number(o.deliveryCharge).toFixed(2):"FREE")+'</p><h3 class="total">Grand Total: ₹'+Number(o.total||0).toFixed(2)+'</h3><p class="muted">Thank you for shopping with DailyBasket.</p><button class="print" onclick="window.print()">Print / Save as PDF</button>
-<style id="dailybasket-order-confirmed-animation-v1">
-#paymentChoicePanel:has(.db-order-success-scene){display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#effff1 0,#dff7e5 36%,#f5fff7 72%,#eaf6ee 100%);padding:18px}
-.db-order-success-scene{position:relative;isolation:isolate;width:100%;max-width:470px;min-height:min(690px,88dvh);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:30px 22px 26px;border:1px solid #d8f0dd;border-radius:30px;background:linear-gradient(155deg,#fff 0%,#f8fff9 56%,#e9f9ed 100%);box-shadow:0 24px 75px #075b3528;text-align:center;animation:dbSuccessCardIn .65s cubic-bezier(.18,.8,.2,1) both}
-.db-success-glow{position:absolute;z-index:-1;width:290px;height:290px;top:90px;border-radius:50%;background:radial-gradient(circle,#a7efb7a8 0,transparent 70%);animation:dbSuccessGlow 2.2s ease-in-out infinite alternate}
-.db-success-burst{width:142px;height:142px;margin:4px auto 20px;filter:drop-shadow(0 10px 18px #1b9c4b30);animation:dbSuccessIconIn .8s .12s cubic-bezier(.2,1.5,.4,1) both}
-.db-success-burst svg{width:100%;height:100%;overflow:visible}
-.db-success-ring{fill:#e4f9e9;stroke:#18a653;stroke-width:5;stroke-dasharray:302;stroke-dashoffset:302;animation:dbSuccessDraw .85s .18s ease-out forwards}
-.db-success-tick{fill:none;stroke:#07833d;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:dbSuccessDraw .48s .82s ease-out forwards}
-.db-success-basket{font-size:47px;line-height:1;margin:0 0 9px;animation:dbSuccessBasket 1.6s .3s ease-in-out infinite}
-.db-success-pill{font-size:10px;letter-spacing:2.8px;font-weight:950;color:#16834a;background:#e6f8eb;border:1px solid #c9ebd1;border-radius:30px;padding:7px 13px;margin-bottom:10px}
-.db-order-success-scene h2{font-size:clamp(27px,7vw,36px);font-weight:950;letter-spacing:-1px;color:#075b35;margin:2px 0 9px;animation:dbSuccessText .6s .35s both}
-.db-success-thanks{max-width:300px;color:#627367;font-size:14px;line-height:1.55;margin:0 auto 19px;animation:dbSuccessText .6s .48s both}
-.db-success-order{width:100%;max-width:340px;padding:12px 13px;border:1px dashed #a9d9b4;border-radius:14px;background:#f3fff5;color:#58715e;font-size:11px;letter-spacing:.5px;animation:dbSuccessText .6s .6s both}
-.db-success-order b{display:block;margin-top:5px;color:#176d3c;font-size:13px;overflow-wrap:anywhere;letter-spacing:0}
-.db-success-payment{margin-top:11px;padding:9px 15px;border-radius:30px;background:#e8f6eb;color:#176d3c;font-size:12px;font-weight:800;animation:dbSuccessText .6s .7s both}
-.db-success-progress{width:145px;height:4px;margin-top:24px;border-radius:9px;background:#dcefe0;overflow:hidden}
-.db-success-progress span{display:block;width:35%;height:100%;border-radius:9px;background:#16a34a;animation:dbSuccessProgress 3.1s linear forwards}
-.db-success-next{margin-top:10px;color:#7b8c7f;font-size:11px}
-.db-confirm-confetti{position:absolute;z-index:-1;top:-25px;left:var(--x);width:8px;height:13px;border-radius:2px;background:hsl(calc(var(--i)*29),70%,55%);opacity:0;transform:rotate(var(--rot));animation:dbSuccessConfetti 2.5s var(--delay) ease-in infinite}
-.db-confirm-confetti:nth-of-type(3n){width:6px;height:6px;border-radius:50%}
-.db-success-spark{position:absolute;color:#f0b72e;font-size:30px;animation:dbSuccessSpark 1.7s ease-in-out infinite}
-.db-success-spark-one{top:22%;left:13%}.db-success-spark-two{top:27%;right:12%;animation-delay:.55s}
-@keyframes dbSuccessCardIn{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes dbSuccessIconIn{0%{opacity:0;transform:scale(.25) rotate(-30deg)}75%{transform:scale(1.12) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes dbSuccessDraw{to{stroke-dashoffset:0}}
-@keyframes dbSuccessGlow{from{transform:scale(.8);opacity:.55}to{transform:scale(1.18);opacity:1}}
-@keyframes dbSuccessBasket{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
-@keyframes dbSuccessText{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@keyframes dbSuccessProgress{from{width:0}to{width:100%}}
-@keyframes dbSuccessConfetti{0%{opacity:0;transform:translateY(-10px) rotate(0) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translateY(760px) rotate(650deg) scale(1)}}
-@keyframes dbSuccessSpark{0%,100%{opacity:.35;transform:scale(.7) rotate(-15deg)}50%{opacity:1;transform:scale(1.25) rotate(18deg)}}
-@media(prefers-reduced-motion:reduce){.db-order-success-scene *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style>
+ const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DailyBasket Invoice</title><style>body{font-family:Arial,sans-serif;color:#203326;padding:24px;max-width:720px;margin:auto}h1{color:#16834a}table{width:100%;border-collapse:collapse;margin:22px 0}th,td{text-align:left;padding:11px 7px;border-bottom:1px solid #ddd;font-size:13px}th{background:#eef8ef}.total{text-align:right;font-weight:bold;margin-top:10px}.muted{color:#667568;font-size:12px;line-height:1.5}.print{background:#16834a;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:20px}@media print{.print{display:none}body{padding:0}}</style></head><body><h1>DailyBasket</h1><p class="muted">Fresh · Healthy · Happy</p><h2>Order Invoice</h2><p><b>Order ID:</b> '+safe(o.id)+'<br><b>Date:</b> '+safe(o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"")+'<br><b>Customer:</b> '+safe(o.customerName||"Customer")+'<br><b>Phone:</b> '+safe(o.phone||"")+'<br><b>Address:</b> '+safe(o.address||"")+'</p><table><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total">Items Total: ₹'+Number(o.subtotal||0).toFixed(2)+'</p><p class="total">Delivery Fee: '+(Number(o.deliveryCharge||0)>0?'₹'+Number(o.deliveryCharge).toFixed(2):"FREE")+'</p><h3 class="total">Grand Total: ₹'+Number(o.total||0).toFixed(2)+'</h3><p class="muted">Thank you for shopping with DailyBasket.</p><button class="print" onclick="window.print()">Print / Save as PDF</button>
 
-</body></html>';
+
+</body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
