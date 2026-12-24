@@ -1246,4 +1246,14 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>span{font-size
 body .db-main section.categorySection>.categoryGrid>.categoryCard>b{font-size:6px!important}
 }
 </style>
+
+<style id="dailybasket-category-boxes-one-row-final">
+/* Four category BOXES stay side by side; shrink each box to fit phone width. */
+.db-main .categorySection{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+.db-main .categorySection .categoryGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+.db-main .categorySection .categoryCard{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;padding:5px 1px!important;gap:2px!important;overflow:hidden!important}
+.db-main .categorySection .categoryCard span{display:block!important;width:100%!important;min-width:0!important;min-height:0!important;text-align:center!important;font-size:12px!important;line-height:1.1!important;letter-spacing:-2px!important;white-space:nowrap!important}
+.db-main .categorySection .categoryCard b{display:block!important;width:100%!important;min-width:0!important;padding:4px 0!important;font-size:8px!important;line-height:1.1!important;white-space:nowrap!important;text-align:center!important}
+@media(max-width:380px){.db-main .categorySection .categoryGrid{gap:3px!important}.db-main .categorySection .categoryCard{padding:4px 0!important}.db-main .categorySection .categoryCard span{font-size:10px!important;letter-spacing:-2px!important}.db-main .categorySection .categoryCard b{font-size:7px!important}}
+</style>
 </body></html>
