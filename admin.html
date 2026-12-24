@@ -204,6 +204,60 @@ button[style*="background: #b42318"] {
  #orders #orderList .row button{width:100%;margin-top:3px}
  #orders #orderList .row button[data-delete-order]{grid-column:1/-1}
 }
+
+/* Order desk: refined premium dashboard skin */
+#orders{max-width:100%;padding:0 0 24px!important}
+#orders .orders-hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:154px;
+ padding:26px 27px!important;border:1px solid #164d35!important;border-radius:23px!important;
+ background:radial-gradient(circle at 88% 12%,#ffffff26 0 2px,transparent 3px 100%),linear-gradient(120deg,#092f22 0%,#0e5135 52%,#167346 100%)!important;
+ box-shadow:0 16px 34px #082e201f,inset 0 1px #ffffff20!important
+}
+#orders .orders-hero:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-55px;top:-95px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 22px #ffffff0a,0 0 0 48px #ffffff08}
+#orders .orders-eyebrow{color:#c4f2d2!important;font-size:10px!important;letter-spacing:2px!important}
+#orders .orders-hero h3{color:#fff!important;font-size:27px!important;letter-spacing:-.7px!important}
+#orders .orders-hero p{color:#d1e8d9!important;font-size:12px!important;max-width:360px}
+#orders .orders-hero-icon{color:#fff;background:linear-gradient(145deg,#ffffff35,#ffffff12)!important;border:1px solid #ffffff38;box-shadow:0 10px 24px #001c1238,inset 0 1px 2px #ffffff55!important}
+#orders .orders-list-head{margin:23px 3px 13px!important}
+#orders .orders-list-head b{font-size:18px!important;color:#123d29!important;letter-spacing:-.3px}
+#orders .orders-list-head small{font-size:11px!important;color:#829187!important}
+#orders .orders-live{background:#e5f5e9!important;color:#176d3c!important;border:1px solid #cce8d3;padding:8px 12px!important}
+#orders #orderList{gap:15px!important}
+#orders #orderList>.item{
+ position:relative;min-width:0;padding:19px!important;border:1px solid #e1eae3!important;
+ border-radius:19px!important;background:linear-gradient(145deg,#fff 0%,#fcfefc 100%)!important;
+ box-shadow:0 8px 24px #163d2410,0 1px 2px #163d2408!important;transition:transform .18s ease,box-shadow .18s ease
+}
+#orders #orderList>.item:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:4px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#2a9b5c,#b5dfbf)}
+#orders #orderList>.item>strong{font-size:15px!important;color:#123d29!important;letter-spacing:.1px;padding-left:5px;margin-bottom:8px!important}
+#orders #orderList>.item>div{font-size:12px;line-height:1.65;color:#52675a!important}
+#orders #orderList>.item>div:nth-of-type(1),#orders #orderList>.item>div:nth-of-type(2){padding-left:5px}
+#orders #orderList>.item>div[style*="display:grid"]{margin:15px 0!important;padding:12px!important;border:1px solid #eaf0eb;background:#f7faf7!important;border-radius:15px!important}
+#orders #orderList>.item>div[style*="display:grid"]>div{padding:9px 10px!important;min-width:0;box-shadow:0 2px 6px #183b2208}
+#orders #orderList>.item>div[style*="display:grid"] img{width:58px!important;height:58px!important;flex-basis:58px!important;border-radius:11px!important}
+#orders #orderList .status{display:inline-flex;align-items:center;padding:5px 10px;border-radius:30px;font-size:10px!important;font-weight:850;letter-spacing:.2px}
+#orders #orderList .row{display:flex;align-items:center;gap:9px!important;margin-top:10px!important}
+#orders #orderList .row select{min-width:0;min-height:42px;padding:10px 12px;border:1px solid #dce8de;border-radius:11px;color:#244b32;font-size:12px;font-weight:650;box-shadow:inset 0 1px 2px #163d2406}
+#orders #orderList .row button{min-height:42px;border:0!important;border-radius:11px!important;background:linear-gradient(135deg,#197b45,#105b34)!important;color:#fff!important;font-size:11px!important;font-weight:800;box-shadow:0 4px 10px #176d3c26!important}
+#orders #orderList .row button[data-delete-order]{background:linear-gradient(135deg,#d94a4a,#a91f2b)!important;box-shadow:0 4px 10px #a91f2b20!important}
+#orders #orderList .row button:active{transform:translateY(1px);box-shadow:none!important}
+@media(max-width:620px){
+ #orders .orders-hero{min-height:136px;padding:21px 17px!important;border-radius:19px!important}
+ #orders .orders-hero h3{font-size:22px!important}
+ #orders .orders-hero p{max-width:245px;font-size:11px!important}
+ #orders .orders-hero-icon{width:47px;height:47px;flex-basis:47px;font-size:23px}
+ #orders .orders-list-head{margin-top:19px!important}
+ #orders #orderList>.item{padding:16px 13px 16px 17px!important;border-radius:16px!important}
+ #orders #orderList>.item:before{top:15px;bottom:15px}
+ #orders #orderList>.item>div[style*="display:grid"]{padding:8px!important}
+ #orders #orderList>.item>div[style*="display:grid"]>div{gap:8px!important;padding:8px!important}
+ #orders #orderList>.item>div[style*="display:grid"] img{width:52px!important;height:52px!important;flex-basis:52px!important}
+ #orders #orderList .row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important}
+ #orders #orderList .row select{grid-column:1/-1;width:100%!important}
+ #orders #orderList .row button{width:100%;margin-top:0!important}
+ #orders #orderList .row button[data-delete-order]{grid-column:1/-1}
+}
+
 </style></head><body><header><button id="logoutBtn" style="display:none">Logout</button><h2>🛒 DailyBasket</h2><p>Admin Management Dashboard</p></header>
 <section id="loginPanel" style="display:none"><h2>Admin Login</h2><p>Only the registered administrator can access this panel.</p><form id="adminLoginForm"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required value="tdipu4770@gmail.com"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="btn" type="submit">Login Securely</button></form><p id="loginMessage" role="status"></p></section>
 <div id="adminApp"><nav class="topnav" aria-label="Admin navigation">
