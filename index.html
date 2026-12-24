@@ -1043,6 +1043,44 @@ body{touch-action:pan-y pinch-zoom!important}
 .categorySection>.section-title .viewAll{flex:0 0 auto!important;white-space:nowrap!important;font-size:clamp(10px,2.8vw,12px)!important}
 </style>
 
+
+<style id="dailybasket-category-four-in-one-row">
+/* Show all four category cards separately in one row on phones. */
+.db-main .categorySection .categoryGrid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:5px!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+.db-main .categorySection .categoryCard{
+  min-width:0!important;
+  width:100%!important;
+  padding:5px 2px 0!important;
+  gap:4px!important;
+  border-radius:12px!important;
+}
+.db-main .categorySection .categoryCard span{
+  min-width:0!important;
+  min-height:29px!important;
+  font-size:18px!important;
+  letter-spacing:-4px!important;
+  white-space:nowrap!important;
+}
+.db-main .categorySection .categoryCard b{
+  padding:7px 1px!important;
+  font-size:9px!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+@media(max-width:360px){
+  .db-main .categorySection .categoryGrid{gap:4px!important}
+  .db-main .categorySection .categoryCard span{font-size:16px!important;letter-spacing:-4px!important}
+  .db-main .categorySection .categoryCard b{font-size:8px!important}
+}
+</style>
+
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
