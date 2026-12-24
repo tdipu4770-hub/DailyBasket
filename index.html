@@ -1231,4 +1231,19 @@ body>.db-header,body>.db-main,body>main,body>header{width:100%!important;max-wid
 .db-main img,.db-main video,.db-main canvas,.db-main svg{max-width:100%!important}
 @media(min-width:650px){.db-main .products,.db-main .categoryGrid,.db-main .brandGrid,.db-main .trustGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
+
+<style id="dailybasket-category-single-line-real-page-v2">
+/* Keep each category icon and name together, with all four cards on one row. */
+body .db-main section.categorySection{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+body .db-main section.categorySection>.categoryGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:column!important;gap:3px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+body .db-main section.categorySection>.categoryGrid>.categoryCard{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:1px!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:5px 1px!important;overflow:hidden!important;white-space:nowrap!important}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>span{display:inline!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;min-height:0!important;font-size:9px!important;line-height:1!important;letter-spacing:-2px!important;white-space:nowrap!important}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>b{display:inline!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;padding:0!important;font-size:7px!important;line-height:1!important;white-space:nowrap!important;text-align:center!important}
+@media(max-width:360px){
+body .db-main section.categorySection>.categoryGrid{gap:2px!important}
+body .db-main section.categorySection>.categoryGrid>.categoryCard{padding:5px 0!important}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>span{font-size:8px!important;letter-spacing:-2.5px!important}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>b{font-size:6px!important}
+}
+</style>
 </body></html>
