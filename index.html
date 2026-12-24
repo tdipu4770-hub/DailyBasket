@@ -933,6 +933,108 @@ body>.db-header,body>.db-main{
 }
 </style>
 
+
+<style id="dailybasket-shop-screen-fit-v3">
+/* Final mobile layout correction: allow header to wrap and constrain every shop section. */
+html,body{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-x:none!important;
+  -webkit-text-size-adjust:100%!important;
+}
+body{touch-action:pan-y pinch-zoom!important}
+.db-header,.db-main{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+}
+.db-header{padding-left:12px!important;padding-right:12px!important}
+.db-header .top{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+}
+.db-header .brandMark{
+  flex:1 1 165px!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+.db-header .brandMark>div{min-width:0!important}
+.db-header .logo{font-size:clamp(19px,6vw,27px)!important;white-space:nowrap!important}
+.db-header .accountTop{
+  flex:0 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  padding:9px 10px!important;
+  font-size:clamp(10px,3vw,13px)!important;
+}
+.db-header .search,.db-header .search input{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.db-main{
+  padding:14px 10px 112px!important;
+}
+.db-main>*{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.db-main .hero{width:100%!important;min-width:0!important;max-width:100%!important}
+.db-main .heroCopy{min-width:0!important;max-width:76%!important}
+.db-main .trustGrid,
+.db-main .timingStrip,
+.db-main .categoryGrid,
+.db-main .brandGrid,
+.db-main .products{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.db-main .trustGrid,
+.db-main .categoryGrid,
+.db-main .brandGrid,
+.db-main .products{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.db-main .trustCard,.db-main .categoryCard,.db-main .brandCard,.db-main .product{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.db-main .section-title{width:100%!important;max-width:100%!important;min-width:0!important}
+.db-main img,.db-main video,.db-main canvas,.db-main svg{max-width:100%!important}
+@media(max-width:360px){
+  .db-header .brandMark{flex-basis:145px!important}
+  .db-header .accountTop{padding:8px 7px!important}
+  .db-main{padding-left:8px!important;padding-right:8px!important}
+  .db-main .hero{padding-left:10px!important;padding-right:10px!important}
+}
+@media(min-width:650px){
+  .db-main .products,.db-main .categoryGrid,.db-main .trustGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+</style>
+
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
