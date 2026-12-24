@@ -1054,6 +1054,99 @@ body{touch-action:pan-y pinch-zoom!important}
 @media(max-width:360px){.categorySection .categoryGrid{gap:3px!important}.categorySection .categoryCard span{font-size:12px!important}.categorySection .categoryCard b{font-size:7px!important}}
 </style>
 
+
+<style id="dailybasket-category-premium-3d-v1">
+/* Premium category section: glossy green title bar and four colorful 3D cards. */
+body .db-main section.categorySection{
+  margin:22px 0 18px!important;padding:0!important;
+  border:1px solid #d7ead7!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#ffffff,#f1f8ef)!important;
+  box-shadow:0 9px 22px #153e1d18, inset 0 1px 0 #fff!important;
+  overflow:hidden!important;
+}
+body .db-main section.categorySection>.section-title{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;margin:0 0 12px!important;padding:14px 13px!important;
+  min-height:62px!important;border-radius:20px 20px 15px 15px!important;
+  background:linear-gradient(115deg,#034c28 0%,#087239 55%,#15964a 100%)!important;
+  box-shadow:inset 0 1px 0 #ffffff45,0 5px 12px #064a2a30!important;
+}
+body .db-main section.categorySection>.section-title h3{
+  color:#fff!important;font-size:17px!important;font-weight:900!important;
+  letter-spacing:-.35px!important;line-height:1.2!important;
+  text-shadow:0 2px 3px #003c1e70!important;
+}
+body .db-main section.categorySection>.section-title .viewAll{
+  flex:0 0 auto!important;border:1px solid #b8efc7!important;border-radius:30px!important;
+  padding:9px 11px!important;color:#07552c!important;font-size:11px!important;
+  font-weight:900!important;background:linear-gradient(180deg,#ffffff,#dff8e5)!important;
+  box-shadow:0 3px 0 #8ac99c,0 5px 10px #002e1838!important;
+}
+body .db-main section.categorySection>.categoryGrid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;gap:7px!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  padding:0 8px 11px!important;overflow:hidden!important;
+}
+body .db-main section.categorySection>.categoryGrid>.categoryCard{
+  display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:7px!important;min-width:0!important;width:100%!important;
+  min-height:132px!important;height:auto!important;padding:10px 3px 5px!important;
+  border:1px solid #ffffffb8!important;border-radius:17px!important;
+  overflow:hidden!important;white-space:normal!important;
+  box-shadow:0 6px 0 #00000012,0 9px 15px #183b2020,inset 0 1px 0 #ffffffd9!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+body .db-main section.categorySection>.categoryGrid>.categoryCard:active{
+  transform:translateY(3px) scale(.98)!important;box-shadow:0 2px 0 #00000012,0 4px 8px #183b2020!important;
+}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>span{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;
+  font-size:clamp(19px,5.7vw,29px)!important;line-height:1.25!important;
+  letter-spacing:-2px!important;white-space:nowrap!important;
+  filter:drop-shadow(0 3px 2px #17351c25)!important;
+}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
+  display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;
+  padding:9px 1px!important;border-radius:11px!important;
+  color:#fff!important;font-size:clamp(9px,2.8vw,12px)!important;
+  line-height:1.15!important;font-weight:900!important;text-align:center!important;
+  white-space:nowrap!important;text-shadow:0 1px 2px #0005!important;
+  box-shadow:inset 0 1px 0 #ffffff65,0 3px 5px #00000020!important;
+}
+body .db-main section.categorySection>.categoryGrid>.vegCat{
+  background:linear-gradient(145deg,#efffdc,#c8f3a4 60%,#a7e47c)!important;
+  border-color:#b8e98d!important;
+}
+body .db-main section.categorySection>.categoryGrid>.vegCat>b{background:linear-gradient(180deg,#20b653,#087a35)!important}
+body .db-main section.categorySection>.categoryGrid>.fruitCat{
+  background:linear-gradient(145deg,#fff4d4,#ffe3a0 60%,#ffd16d)!important;
+  border-color:#f6d17d!important;
+}
+body .db-main section.categorySection>.categoryGrid>.fruitCat>b{background:linear-gradient(180deg,#ffad27,#e66b08)!important}
+body .db-main section.categorySection>.categoryGrid>.dairyCat{
+  background:linear-gradient(145deg,#e5f6ff,#bfe7ff 60%,#9bd5ff)!important;
+  border-color:#9ed8fa!important;
+}
+body .db-main section.categorySection>.categoryGrid>.dairyCat>b{background:linear-gradient(180deg,#269ce9,#0866bd)!important}
+body .db-main section.categorySection>.categoryGrid>.groceryCat{
+  background:linear-gradient(145deg,#f5e8ff,#e4c9ff 60%,#d1a8f7)!important;
+  border-color:#d8b6f5!important;
+}
+body .db-main section.categorySection>.categoryGrid>.groceryCat>b{background:linear-gradient(180deg,#a34be1,#6720a9)!important}
+@media(max-width:380px){
+ body .db-main section.categorySection>.categoryGrid{gap:5px!important;padding-left:6px!important;padding-right:6px!important}
+ body .db-main section.categorySection>.categoryGrid>.categoryCard{min-height:119px!important;padding:8px 2px 4px!important;border-radius:14px!important}
+ body .db-main section.categorySection>.categoryGrid>.categoryCard>span{font-size:clamp(17px,5.2vw,23px)!important;letter-spacing:-2.5px!important}
+ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{font-size:9px!important;padding:8px 0!important}
+ body .db-main section.categorySection>.section-title{padding:12px 10px!important;min-height:56px!important}
+ body .db-main section.categorySection>.section-title h3{font-size:15px!important}
+ body .db-main section.categorySection>.section-title .viewAll{font-size:10px!important;padding:8px 9px!important}
+}
+</style>
+
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
