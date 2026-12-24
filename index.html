@@ -1035,6 +1035,14 @@ body{touch-action:pan-y pinch-zoom!important}
 }
 </style>
 
+
+<style id="dailybasket-category-heading-one-line">
+/* Keep the Shop by Category title on a single line on narrow phones. */
+.categorySection>.section-title{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important}
+.categorySection>.section-title h3{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;font-size:clamp(14px,4.4vw,19px)!important;letter-spacing:-.4px!important}
+.categorySection>.section-title .viewAll{flex:0 0 auto!important;white-space:nowrap!important;font-size:clamp(10px,2.8vw,12px)!important}
+</style>
+
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
