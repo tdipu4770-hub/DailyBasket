@@ -1247,42 +1247,6 @@ body .db-main .db-product-search-box:focus-within>span{
 </style>
 
 
-<style id="dailybasket-promo-touch-carousel-v2">
-/* Faster auto-slide with native finger swipe on phones. */
-.db-promo-carousel{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
-.db-promo-carousel::-webkit-scrollbar{display:none!important}
-.db-promo-track{width:400%!important;animation:none!important;transform:none!important;transition:none!important}
-.db-promo-slide{scroll-snap-align:start!important;scroll-snap-stop:always!important}
-@media(prefers-reduced-motion:reduce){.db-promo-carousel{scroll-behavior:auto!important}}
-</style>
-<script>
-(function(){
- const carousel=document.querySelector('.db-promo-carousel');
- if(!carousel||carousel.dataset.touchCarouselReady==='1')return;
- carousel.dataset.touchCarouselReady='1';
- const slides=Array.from(carousel.querySelectorAll('.db-promo-slide'));
- if(slides.length<2)return;
- let index=0,timer=null,resumeTimer=null,interacting=false;
- function moveNext(){
-   if(interacting)return;
-   index=(index+1)%slides.length;
-   carousel.scrollTo({left:index*carousel.clientWidth,behavior:'smooth'});
- }
- function start(){clearInterval(timer);timer=setInterval(moveNext,4200)}
- function pause(){interacting=true;clearInterval(timer);clearTimeout(resumeTimer)}
- function resume(){clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;const w=carousel.clientWidth;index=Math.round(carousel.scrollLeft/Math.max(1,w))%slides.length;start()},1800)}
- carousel.addEventListener('touchstart',pause,{passive:true});
- carousel.addEventListener('touchend',resume,{passive:true});
- carousel.addEventListener('pointerdown',pause);
- carousel.addEventListener('pointerup',resume);
- carousel.addEventListener('pointercancel',resume);
- carousel.addEventListener('scroll',()=>{
-   if(interacting){index=Math.round(carousel.scrollLeft/Math.max(1,carousel.clientWidth))%slides.length}
- },{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else if(!interacting)start()});
- start();
-})();
-</script>
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -1510,4 +1474,34 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
  body .db-main section.categorySection>.categoryGrid>.categoryCard>b{font-size:9px!important}
 }
 </style>
+
+<style id="dailybasket-promo-touch-carousel-v2">
+.db-promo-carousel{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+.db-promo-carousel::-webkit-scrollbar{display:none!important}
+.db-promo-track{width:400%!important;animation:none!important;transform:none!important;transition:none!important}
+.db-promo-slide{scroll-snap-align:start!important;scroll-snap-stop:always!important}
+@media(prefers-reduced-motion:reduce){.db-promo-carousel{scroll-behavior:auto!important}}
+</style>
+<script>
+(function(){
+ const carousel=document.querySelector('.db-promo-carousel');
+ if(!carousel||carousel.dataset.touchCarouselReady==='1')return;
+ carousel.dataset.touchCarouselReady='1';
+ const slides=Array.from(carousel.querySelectorAll('.db-promo-slide'));
+ if(slides.length<2)return;
+ let index=0,timer=null,resumeTimer=null,interacting=false;
+ function moveNext(){if(interacting)return;index=(index+1)%slides.length;carousel.scrollTo({left:index*carousel.clientWidth,behavior:'smooth'});}
+ function start(){clearInterval(timer);timer=setInterval(moveNext,4200);}
+ function pause(){interacting=true;clearInterval(timer);clearTimeout(resumeTimer);}
+ function resume(){clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;index=Math.round(carousel.scrollLeft/Math.max(1,carousel.clientWidth))%slides.length;start();},1800);}
+ carousel.addEventListener('touchstart',pause,{passive:true});
+ carousel.addEventListener('touchend',resume,{passive:true});
+ carousel.addEventListener('pointerdown',pause);
+ carousel.addEventListener('pointerup',resume);
+ carousel.addEventListener('pointercancel',resume);
+ carousel.addEventListener('scroll',()=>{if(interacting)index=Math.round(carousel.scrollLeft/Math.max(1,carousel.clientWidth))%slides.length;},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else if(!interacting)start();});
+ start();
+})();
+</script>
 </body></html>
