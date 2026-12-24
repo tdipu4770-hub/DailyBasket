@@ -832,6 +832,43 @@ img,video,canvas,svg{
   max-width:100%!important;
 }
 </style>
+
+<style id="dailybasket-bottom-nav-fit-v1">
+/* Keep all five bottom navigation items evenly inside the phone screen. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body>nav,nav{
+  position:fixed!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:2px!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+  overflow:hidden!important;
+}
+nav button{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  flex:none!important;
+  box-sizing:border-box!important;
+  padding:5px 1px!important;
+  margin:0!important;
+  font-size:clamp(8px,2.55vw,10px)!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  text-align:center!important;
+  justify-content:center!important;
+}
+nav button span{font-size:20px!important;line-height:1.1!important}
+</style>
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
