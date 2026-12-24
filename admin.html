@@ -263,7 +263,7 @@ button[style*="background: #b42318"] {
 #orders #orderList .order-control-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #orders #orderList .order-control-row select{width:100%;min-width:0}
 #orders #orderList .order-action-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#orders #orderList .order-action-row button{width:100%;min-width:0;margin:0!important;padding:9px 5px!important;font-size:11px!important;white-space:nowrap}
+#orders #orderList .order-action-row button{grid-column:auto!important;justify-self:stretch;width:100%;min-width:0;margin:0!important;padding:9px 5px!important;font-size:11px!important;white-space:nowrap}
 @media(max-width:380px){
  #orders #orderList .order-action-row{gap:4px}
  #orders #orderList .order-action-row button{font-size:10px!important;padding:8px 2px!important}
