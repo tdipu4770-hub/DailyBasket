@@ -172,6 +172,16 @@ button[style*="background: #b42318"] {
 
 
 
+/* Separate each order clearly when the list gets long */
+#orders #orderList > .item{
+  border:1.5px solid #cbdccf;
+  border-radius:15px;
+  padding:14px;
+  margin:0 0 14px;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(24,72,39,.07);
+}
+#orders #orderList > .item:last-child{margin-bottom:0}
 /* Order controls: each action sits directly below its own selector */
 #orders #orderList .order-management-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 #orders #orderList .order-control-group{display:flex;flex-direction:column;gap:7px;min-width:0}
