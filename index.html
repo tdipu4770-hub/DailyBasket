@@ -583,7 +583,7 @@ nav span{font-size:23px!important}
  </button>
  <button type="button" class="db-pay-continue" id="dbPaymentContinue" disabled>Select a payment method</button>
  <p class="db-pay-foot">UPI payment delivery ke waqt Delivery Boy ke actual QR code ko scan karke karein. Payment successful hone ke baad hi paid status confirm hoga.</p>
-</div></section><section id="ordersPanel"><div class="accountCard"><div class="db-orders-title"><div class="db-order-title-icon">📦</div><div><h2>My Orders</h2><p>Track active orders and view your order history</p></div><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('ordersPanel')">Close</button></div><div class="db-order-tabs"><button type="button" id="dbOrderHistoryTab" onclick="setCustomerOrderView('history')">🕘 Order History</button></div><div id="ordersList">Login karke apne orders dekhiye.</div></div></section>
+</div></section><section id="ordersPanel"><div class="accountCard"><div class="db-orders-title"><div class="db-order-title-icon">📦</div><div><h2>My Orders</h2><p>Track active orders and view your order history</p></div><button class="secondaryBtn" style="width:auto;margin:0;padding:8px 12px" onclick="closePanel('ordersPanel')">Close</button></div><div class="db-order-tabs"><button type="button" id="dbOrderHistoryTab" onclick="setCustomerOrderView(customerOrderView==='history'?'active':'history')">🕘 Order History</button></div><div id="ordersList">Login karke apne orders dekhiye.</div></div></section>
 <section id="complaintPanel"><div class="db-chat-shell"><div class="db-chat-head"><button class="db-chat-back" onclick="closePanel('complaintPanel')" aria-label="Back">‹</button><div class="db-chat-avatar">🎧</div><div class="db-chat-headcopy"><h2>DailyBasket Support</h2><p><span class="db-live-dot"></span> Customer Care</p></div><span class="db-chat-shield">● Secure</span></div><div class="db-chat-intro"><div class="db-chat-intro-icon">💬</div><div><b>We're here to help!</b><p>Apni problem batayein, hamari team reply karegi.</p></div></div><div class="db-chat-compose-start"><label for="customerComplaintText">Start a new complaint</label><textarea id="customerComplaintText" rows="3" placeholder="Aapko kya problem aa rahi hai?"></textarea><button id="customerComplaintSend" class="db-chat-newbtn">＋ Submit New Complaint</button><p id="customerComplaintMessage" role="status"></p></div><div class="db-chat-list-head"><h3>Your Support Chats</h3><span>Live updates</span></div><div id="customerComplaintList" class="db-chat-list">Complaints load ho rahi hain...</div></div></section>
 <script>
 var products=[];var cart={};const CART_STORAGE_KEY="dailyBasketCart_v1";try{const savedCart=localStorage.getItem(CART_STORAGE_KEY);if(savedCart){const parsedCart=JSON.parse(savedCart);if(parsedCart&&typeof parsedCart==="object"&&!Array.isArray(parsedCart))cart=parsedCart}}catch(e){console.warn("Saved cart could not be loaded:",e)}function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(e){console.warn("Cart could not be saved:",e)}}let activeNav=null;let allowedPincodes=[];let pendingCheckout=false;let selectedCategory="";let pendingOrderData=null;let selectedPaymentMethod="";
@@ -722,6 +722,7 @@ async function completePaymentChoice(){
   const paymentMethod=selectedPaymentMethod==="cash"?"Cash on Delivery":"UPI / QR at Delivery";
   const paymentStatus=selectedPaymentMethod==="cash"?"Cash due on delivery":"Pending — pay by QR at delivery";
   const ref=await addDoc(collection(db,"Orders"),{...pendingOrderData.order,paymentMethod,paymentStatus});
+  customerOrderView="active";
   pendingOrderData=null;cart={};saveCart();updateCartCount();try{renderCart()}catch(e){}
   const panel=document.getElementById("paymentChoicePanel");
   const confetti=Array.from({length:22},(_,i)=>'<i class="db-confirm-confetti" style="--i:'+i+';--x:'+((i*47)%100)+'%;--delay:'+((i%7)*.09)+'s;--rot:'+((i*37)%300)+'deg"></i>').join("");
@@ -1267,13 +1268,13 @@ async function showOrders(){
   if(customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null}
   const q=query(collection(db,"Orders"),where("customerId","==",customerUser.uid));
   customerOrdersUnsubscribe=onSnapshot(q,snap=>{
-   if(snap.empty){box.textContent="Abhi koi order nahi hai.";return}
+   if(snap.empty){const historyTab=document.getElementById("dbOrderHistoryTab");if(historyTab)historyTab.textContent=customerOrderView==="history"?"← My Orders":"🕘 Order History";box.innerHTML=customerOrderView==="history"?'<div class="db-order-empty"><div>🕘</div><b>No order history yet</b><span>Delivered aur cancelled orders yahan dikhenge.</span></div>':'<div class="db-order-empty"><div>🛍️</div><b>No active orders</b><span>Aapke naye orders yahan dikhenge.</span></div>';return}
    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
    const isHistoryOrder=o=>["delivered","completed","cancelled"].includes(String(o.status||"").toLowerCase());
    const visibleRows=rows.filter(o=>customerOrderView==="history"?isHistoryOrder(o):!isHistoryOrder(o));
    const activeTab=document.getElementById("dbActiveOrdersTab"),historyTab=document.getElementById("dbOrderHistoryTab");
    if(activeTab)activeTab.classList.toggle("active",customerOrderView==="active");
-   if(historyTab)historyTab.classList.toggle("active",customerOrderView==="history");
+   if(historyTab){historyTab.classList.toggle("active",customerOrderView==="history");historyTab.textContent=customerOrderView==="history"?"← My Orders":"🕘 Order History";}
    if(!visibleRows.length){box.innerHTML=customerOrderView==="history"?'<div class="db-order-empty"><div>🕘</div><b>No order history yet</b><span>Delivered aur cancelled orders yahan dikhenge.</span></div>':'<div class="db-order-empty"><div>🛍️</div><b>No active orders</b><span>Aapke naye orders yahan dikhenge.</span></div>';return}
    box.innerHTML=visibleRows.map(o=>{
     const when=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"";
