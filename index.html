@@ -711,6 +711,49 @@ function downloadOrderInvoice(orderId){
  const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DailyBasket Invoice</title><style>body{font-family:Arial,sans-serif;color:#203326;padding:24px;max-width:720px;margin:auto}h1{color:#16834a}table{width:100%;border-collapse:collapse;margin:22px 0}th,td{text-align:left;padding:11px 7px;border-bottom:1px solid #ddd;font-size:13px}th{background:#eef8ef}.total{text-align:right;font-weight:bold;margin-top:10px}.muted{color:#667568;font-size:12px;line-height:1.5}.print{background:#16834a;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:20px}@media print{.print{display:none}body{padding:0}}</style></head><body><h1>DailyBasket</h1><p class="muted">Fresh · Healthy · Happy</p><h2>Order Invoice</h2><p><b>Order ID:</b> '+safe(o.id)+'<br><b>Date:</b> '+safe(o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("en-IN"):"")+'<br><b>Customer:</b> '+safe(o.customerName||"Customer")+'<br><b>Phone:</b> '+safe(o.phone||"")+'<br><b>Address:</b> '+safe(o.address||"")+'</p><table><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table><p class="total">Items Total: ₹'+Number(o.subtotal||0).toFixed(2)+'</p><p class="total">Delivery Fee: '+(Number(o.deliveryCharge||0)>0?'₹'+Number(o.deliveryCharge).toFixed(2):"FREE")+'</p><h3 class="total">Grand Total: ₹'+Number(o.total||0).toFixed(2)+'</h3><p class="muted">Thank you for shopping with DailyBasket.</p><button class="print" onclick="window.print()">Print / Save as PDF</button>
 
 
+
+<style id="dailybasket-responsive-fit-fix">
+/* Responsive fit: keep the page inside the device width and prevent form-focus zoom. */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+header,main,.db-header,.db-main,#accountPanel,#cartPanel,#ordersPanel,#complaintPanel{max-width:100%;min-width:0}
+img,video,svg,canvas{max-width:100%}
+input,select,textarea,button{max-width:100%;font-family:inherit}
+input,select,textarea{font-size:16px!important}
+.search input,.accountCard input,.accountCard select,.qtyEntry input,.qtyEntry select,.qtyPick,.db-chat-compose-start textarea,.db-chat-input{font-size:16px!important;min-width:0}
+.products,.categoryGrid,.brandGrid,.trustGrid{min-width:0}
+.product,.categoryCard,.brandCard,.trustCard{min-width:0;overflow-wrap:anywhere}
+.product img,.product .emoji{width:100%;max-width:100%;object-fit:cover}
+.db-main,main{width:100%;margin-left:auto;margin-right:auto}
+#accountPanel,#cartPanel,#ordersPanel,#complaintPanel{width:100%;max-width:100%;padding-left:10px;padding-right:10px}
+#accountPanel .accountCard,#cartPanel .accountCard,#ordersPanel .accountCard,#complaintPanel .accountCard{width:100%;max-width:720px;min-width:0;padding:clamp(14px,4vw,23px)}
+.db-chat-shell{width:100%;max-width:720px;min-width:0}
+.db-chat-compose,.db-chat-thread-top,.closeRow{min-width:0;flex-wrap:wrap}
+.db-chat-input{width:0}
+@media(max-width:380px){
+ .db-header{padding-left:12px;padding-right:12px}
+ .db-main,main{padding-left:10px;padding-right:10px}
+ .hero{padding:16px 12px;min-height:150px}
+ .heroCopy{max-width:73%}
+ .hero h2{font-size:18px}
+ .trustGrid{gap:5px}
+ .trustCard{padding-left:2px;padding-right:2px}
+ .categoryGrid{gap:6px}
+ .products{gap:8px}
+ .product{padding:7px}
+ .product img,.product .emoji{height:92px}
+ .product h4{font-size:13px}
+ .product button{font-size:12px;padding:10px 3px}
+ .qtyEntry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ nav{gap:1px;padding-left:3px;padding-right:3px}
+ nav button{font-size:9px;padding-left:1px;padding-right:1px}
+}
+@media(min-width:650px){
+ .db-main,main{width:100%}
+ .products{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
