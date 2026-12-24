@@ -795,6 +795,43 @@ body{position:relative!important}
  .heroBasket{right:1%!important;top:24px!important}
 }
 </style>
+
+<style id="dailybasket-no-horizontal-drag-v2">
+/* Lock the customer app to the phone width: vertical scrolling only. */
+html,body{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-x:none!important;
+}
+body{
+  touch-action:pan-y pinch-zoom!important;
+}
+.db-header,.db-main,main,header{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.db-header,.db-main{
+  overflow-x:hidden!important;
+}
+#accountPanel,#cartPanel,#ordersPanel,#complaintPanel,#successPanel,#paymentChoicePanel{
+  width:100%!important;
+  max-width:100vw!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-x:none!important;
+}
+nav{
+  left:0!important;
+  right:0!important;
+  max-width:100vw!important;
+  overflow-x:hidden!important;
+}
+img,video,canvas,svg{
+  max-width:100%!important;
+}
+</style>
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
