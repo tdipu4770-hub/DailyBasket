@@ -1256,4 +1256,29 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{font-size:6p
 .db-main .categorySection .categoryCard b{display:block!important;width:100%!important;min-width:0!important;padding:5px 0!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;text-align:center!important}
 @media(max-width:380px){.db-main .categorySection .categoryGrid{gap:2px!important}.db-main .categorySection .categoryCard{min-height:66px!important;padding:7px 1px!important}.db-main .categorySection .categoryCard span{font-size:15px!important;letter-spacing:-1.8px!important}.db-main .categorySection .categoryCard b{font-size:9px!important}}
 </style>
+
+<style id="dailybasket-category-image-above-text-fix">
+/* Strong override: larger emoji row, category name directly underneath. */
+body .db-main section.categorySection>.categoryGrid>.categoryCard{
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:center!important;
+ min-height:82px!important;height:auto!important;padding:8px 2px!important;
+ gap:6px!important;white-space:normal!important;
+}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>span{
+ display:block!important;flex:0 0 auto!important;width:100%!important;
+ font-size:22px!important;line-height:1.25!important;letter-spacing:-1px!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
+ display:block!important;flex:0 0 auto!important;width:100%!important;
+ padding:4px 0!important;font-size:10px!important;line-height:1.2!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+@media(max-width:380px){
+ body .db-main section.categorySection>.categoryGrid>.categoryCard{min-height:76px!important;padding:7px 1px!important;gap:5px!important}
+ body .db-main section.categorySection>.categoryGrid>.categoryCard>span{font-size:19px!important}
+ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{font-size:9px!important}
+}
+</style>
 </body></html>
