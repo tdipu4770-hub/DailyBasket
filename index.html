@@ -754,6 +754,11 @@ input,select,textarea{font-size:16px!important}
 }
 </style>
 
+
+<style id="dailybasket-bottom-gap-fix">
+/* Reduce excess blank space above the fixed bottom navigation. */
+.db-main, main{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+</style>
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
