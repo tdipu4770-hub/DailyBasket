@@ -1250,14 +1250,6 @@ body .db-main .db-product-search-box:focus-within>span{
 
 
 \n<style id="dailybasket-order-history">\n.db-order-tabs{display:grid;grid-template-columns:1fr;gap:9px;margin:18px 0 16px;padding:5px;background:#edf4ed;border-radius:15px}.db-order-tabs button{min-width:0;border:1px solid transparent;border-radius:11px;padding:12px 8px;background:transparent;color:#607064;font-size:13px;font-weight:800;box-shadow:none;text-shadow:none}.db-order-tabs button.active{background:linear-gradient(145deg,#168c49,#08713b);color:#fff;box-shadow:0 4px 0 #075b32,0 7px 13px #08713b22}.db-order-empty{display:grid;justify-items:center;gap:7px;padding:30px 16px;margin-top:12px;border:1px dashed #cbdccb;border-radius:17px;background:#fbfdfb;text-align:center;color:#657568}.db-order-empty div{font-size:32px}.db-order-empty b{font-size:15px;color:#21432b}.db-order-empty span{font-size:12px;line-height:1.5}\n@media(max-width:380px){.db-order-tabs button{font-size:12px;padding:11px 5px}}\n</style>\n
-<style id="dailybasket-order-history-premium-right">
-/* Align the single Order History action to the right and give it a premium finish. */
-#ordersPanel .db-order-tabs{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin:14px 0 16px!important;padding:0!important;background:transparent!important;border-radius:0!important}
-#ordersPanel .db-order-tabs #dbOrderHistoryTab{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:158px!important;max-width:100%!important;padding:12px 18px!important;border:1px solid #0b7139!important;border-radius:13px!important;background:linear-gradient(135deg,#20a45b 0%,#08723a 100%)!important;color:#fff!important;font-size:13px!important;font-weight:850!important;letter-spacing:.15px!important;box-shadow:0 4px 0 #07582e,0 8px 16px rgba(8,114,58,.2),inset 0 1px 0 rgba(255,255,255,.25)!important;text-shadow:0 1px 1px rgba(0,0,0,.12)!important;transition:transform .18s ease,box-shadow .18s ease!important}
-#ordersPanel .db-order-tabs #dbOrderHistoryTab:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #07582e,0 4px 9px rgba(8,114,58,.16)!important}
-#ordersPanel .db-order-tabs #dbOrderHistoryTab.active{background:linear-gradient(135deg,#168c49 0%,#075f32 100%)!important;color:#fff!important}
-@media(max-width:380px){#ordersPanel .db-order-tabs #dbOrderHistoryTab{min-width:145px!important;padding:11px 14px!important;font-size:12px!important}}
-</style>
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -1521,4 +1513,12 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
  start();
 })();
 </script>
+<style id="dailybasket-order-history-live-page">
+/* Order History control: right aligned, compact and premium on the real customer page. */
+#ordersPanel .db-order-tabs{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin:14px 0 16px!important;padding:0!important;background:transparent!important;border-radius:0!important}
+#ordersPanel .db-order-tabs #dbOrderHistoryTab{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:154px!important;max-width:100%!important;margin-left:auto!important;padding:12px 18px!important;border:1px solid #086b37!important;border-radius:14px!important;background:linear-gradient(135deg,#25a85d 0%,#08733b 100%)!important;color:#fff!important;font-size:13px!important;font-weight:850!important;letter-spacing:.2px!important;box-shadow:0 4px 0 #07582e,0 8px 17px rgba(8,114,58,.22),inset 0 1px 0 rgba(255,255,255,.28)!important;text-shadow:0 1px 1px rgba(0,0,0,.14)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+#ordersPanel .db-order-tabs #dbOrderHistoryTab:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #07582e,0 4px 9px rgba(8,114,58,.16)!important}
+#ordersPanel .db-order-tabs #dbOrderHistoryTab.active{background:linear-gradient(135deg,#168c49 0%,#075f32 100%)!important;color:#fff!important}
+@media(max-width:380px){#ordersPanel .db-order-tabs #dbOrderHistoryTab{min-width:142px!important;padding:11px 14px!important;font-size:12px!important}}
+</style>
 </body></html>
