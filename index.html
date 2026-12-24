@@ -1045,40 +1045,13 @@ body{touch-action:pan-y pinch-zoom!important}
 
 
 <style id="dailybasket-category-four-in-one-row">
-/* Show all four category cards separately in one row on phones. */
-.db-main .categorySection .categoryGrid{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:5px!important;
-  width:100%!important;
-  max-width:100%!important;
-}
-.db-main .categorySection .categoryCard{
-  min-width:0!important;
-  width:100%!important;
-  padding:5px 2px 0!important;
-  gap:4px!important;
-  border-radius:12px!important;
-}
-.db-main .categorySection .categoryCard span{
-  min-width:0!important;
-  min-height:29px!important;
-  font-size:18px!important;
-  letter-spacing:-4px!important;
-  white-space:nowrap!important;
-}
-.db-main .categorySection .categoryCard b{
-  padding:7px 1px!important;
-  font-size:9px!important;
-  line-height:1.15!important;
-  white-space:nowrap!important;
-  text-align:center!important;
-}
-@media(max-width:360px){
-  .db-main .categorySection .categoryGrid{gap:4px!important}
-  .db-main .categorySection .categoryCard span{font-size:16px!important;letter-spacing:-4px!important}
-  .db-main .categorySection .categoryCard b{font-size:8px!important}
-}
+/* Compact category tiles: four small cards in one straight row on every phone. */
+.categorySection{width:100%!important;max-width:100%!important;min-width:0!important}
+.categorySection .categoryGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+.categorySection .categoryCard{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;max-width:100%!important;padding:4px 1px!important;gap:3px!important;border-radius:10px!important;overflow:hidden!important}
+.categorySection .categoryCard span{display:block!important;min-width:0!important;min-height:0!important;width:100%!important;text-align:center!important;font-size:14px!important;line-height:1.25!important;letter-spacing:-3px!important;white-space:nowrap!important}
+.categorySection .categoryCard b{display:block!important;width:100%!important;padding:6px 0!important;font-size:8px!important;line-height:1.1!important;white-space:nowrap!important;text-align:center!important;border-radius:7px!important}
+@media(max-width:360px){.categorySection .categoryGrid{gap:3px!important}.categorySection .categoryCard span{font-size:12px!important}.categorySection .categoryCard b{font-size:7px!important}}
 </style>
 
 </body></html>`;
