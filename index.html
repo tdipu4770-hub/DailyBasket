@@ -1196,4 +1196,20 @@ if ("serviceWorker" in navigator) {
 .db-pay-option.selected{border:3px solid #087c3d!important;background:#f4fff6!important;box-shadow:0 0 0 3px #0b914326,0 12px 28px #174b2420!important}
 .db-pay-option.selected:after{border:2px solid #087c3d!important}
 </style>
+
+<style id="dailybasket-real-page-horizontal-lock-v1">
+/* Apply to the real customer page (not the invoice preview template). */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;overflow-x:hidden!important;overscroll-behavior-x:none!important}
+body{position:relative!important;touch-action:pan-y pinch-zoom!important}
+body>.db-header,body>.db-main,body>main,body>header{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+.db-header,.db-main{overflow-x:hidden!important;min-width:0!important;box-sizing:border-box!important}
+.db-header *,.db-main *{box-sizing:border-box!important;min-width:0}
+.db-main>*{max-width:100%!important}
+.db-main .categories{display:flex!important;flex-wrap:wrap!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.db-main .category{white-space:normal!important;max-width:100%!important}
+.db-main .products,.db-main .categoryGrid,.db-main .brandGrid,.db-main .trustGrid,.db-main .timingStrip{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.db-main .product,.db-main .categoryCard,.db-main .brandCard,.db-main .trustCard{width:100%!important;max-width:100%!important;min-width:0!important}
+.db-main img,.db-main video,.db-main canvas,.db-main svg{max-width:100%!important}
+@media(min-width:650px){.db-main .products,.db-main .categoryGrid,.db-main .brandGrid,.db-main .trustGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
 </body></html>
