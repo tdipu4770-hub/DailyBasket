@@ -685,7 +685,7 @@ async function placeOrder(){
   if(profile.blocked===true){setCartMessage("Aapka account blocked hai. Admin se sampark kijiye.");return}
   if(!profile.name||!profile.phone||!profile.address||!allowedPincodes.includes(String(profile.pincode||""))){
    pendingCheckout=true;await window.loadProfile(customerUser);const pin=document.getElementById("profilePincode");if(pin)pin.value=allowedPincodes.includes(String(profile.pincode||""))?String(profile.pincode):"";
-   setCartMessage("Pehle apna account details bhariye. Save hote hi order place ho jayega.");closePanel("cartPanel");showAccount();return;
+   setCartMessage("Pehle apna account details bhariye. Save hote hi order place ho jayega.");const cartPanel=document.getElementById("cartPanel");if(cartPanel)cartPanel.style.display="none";activePanelId=null;showAccount();return;
   }
   const afterOrderHours=hour<7||hour>=20;
   setShopMessage(afterOrderHours?(hour<7?"🕖 Shop abhi band hai. Aapka order accept hoga aur delivery subah 7 AM ke baad hogi.":"🌙 Shop abhi band hai. Aapka order accept hoga aur delivery kal subah 7 AM ke baad hogi."):"🟢 Shop open hai! Aap order place kar sakte hain.");
