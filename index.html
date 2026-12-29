@@ -1562,30 +1562,10 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
 #dbWelcomeIntro.db-welcome-hide{opacity:0;visibility:hidden;pointer-events:none}
 #dbWelcomeIntro .db-welcome-card{position:relative;z-index:2;width:min(100%,760px);max-height:95vh;overflow:hidden;text-align:center;padding:clamp(14px,3vw,25px);border:1px solid #b9ffb35c;border-radius:30px;background:linear-gradient(150deg,#0a3c2bea,#031b17f5 75%);box-shadow:0 25px 90px #000c,inset 0 1px 0 #ffffff38;animation:dbWelcomePop .9s cubic-bezier(.2,.8,.2,1) both}
 #dbWelcomeIntro .db-welcome-top{display:inline-flex;padding:7px 15px;border:1px solid #b5ff9b88;border-radius:30px;background:#0a6b35aa;color:#edffe5;font-size:10px;font-weight:900;letter-spacing:2px;box-shadow:0 0 25px #53ff7544}
-#dbWelcomeIntro .db-cinema-scene{position:relative;height:clamp(190px,34vh,285px);margin:10px -8px 2px;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#071d2a 0%,#0b4637 62%,#092719 100%);box-shadow:inset 0 -35px 55px #020d0a99}
-#dbWelcomeIntro .db-cinema-moon{position:absolute;z-index:1;top:10%;right:15%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbd6,#e9c96c 60%,#b47a31);box-shadow:0 0 35px #ffe58b99}
-#dbWelcomeIntro .db-city{position:absolute;z-index:1;bottom:37%;left:0;width:100%;height:42%;display:flex;align-items:flex-end;justify-content:space-around;opacity:.9}
-#dbWelcomeIntro .db-city i{display:block;width:8%;height:var(--h);background:linear-gradient(90deg,#102d30,#1b5544 55%,#0b2828);border-top:2px solid #69bb7777;box-shadow:0 0 20px #5eff8c18;position:relative}
-#dbWelcomeIntro .db-city i:after{content:"";position:absolute;inset:12% 18%;background:repeating-linear-gradient(0deg,#d7e98c99 0 3px,transparent 3px 12px);opacity:.5}
-#dbWelcomeIntro .db-cinema-art{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible}
-#dbWelcomeIntro .db-cinema-art .road-dashes{animation:dbSvgRoadMove .65s linear infinite}
-#dbWelcomeIntro .db-cinema-art .wheel-spin{transform-box:fill-box;transform-origin:center;animation:dbWheelSpin .8s linear infinite}
-#dbWelcomeIntro .db-cinema-art .bike-group{animation:dbBikeRide 1.8s ease-in-out infinite}
-#dbWelcomeIntro .db-cinema-art .rider-group{transform-origin:390px 160px;animation:dbRiderRide 1.8s ease-in-out infinite}
-#dbWelcomeIntro .db-cinema-art .crate-group{transform-origin:258px 140px;animation:dbCrateRide .9s ease-in-out infinite alternate}
-#dbWelcomeIntro .db-cinema-art .speed-streak{animation:dbSpeed .8s linear infinite}
-#dbWelcomeIntro .db-cinema-art .speed-streak.delay{animation-delay:.35s}
-#dbWelcomeIntro .db-welcome-progress{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #a5ff6988;border-radius:40px;background:#031b10;box-shadow:0 0 20px #65ff4333}
-#dbWelcomeIntro .db-welcome-progress span{font-size:11px;color:#eaffdf;font-weight:700;white-space:nowrap}
-#dbWelcomeIntro .db-progress-track{height:8px;flex:1;overflow:hidden;border-radius:20px;background:#16462a}
-#dbWelcomeIntro .db-progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#69ff54,#fff08a);box-shadow:0 0 15px #aaff62;animation:dbProgressFill 3.5s linear forwards}
-#dbWelcomeIntro .db-progress-percent{color:#eaff75!important;font-size:13px!important}
-@keyframes dbSvgRoadMove{to{stroke-dashoffset:-70}}
-@keyframes dbWheelSpin{to{transform:rotate(360deg)}}
-@keyframes dbBikeRide{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes dbRiderRide{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
-@keyframes dbCrateRide{to{transform:translateY(-3px) rotate(1deg)}}
-@keyframes dbSpeed{from{transform:translateX(-35px);opacity:0}35%{opacity:.9}to{transform:translateX(115px);opacity:0}}
+#dbWelcomeIntro .db-cinema-scene{position:relative;height:clamp(190px,34vh,285px);margin:10px -8px 2px;overflow:hidden;border-radius:22px;background:#061b17;box-shadow:inset 0 -35px 55px #020d0a99}
+#dbWelcomeIntro .db-cinema-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 58%;animation:dbPhotoRide 8s ease-in-out infinite alternate;filter:saturate(1.08) contrast(1.04)}
+#dbWelcomeIntro .db-cinema-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00130b08 55%,#00140c50 100%);pointer-events:none}
+@keyframes dbPhotoRide{from{transform:scale(1.02) translateX(-.3%)}to{transform:scale(1.09) translateX(.3%)}}
 #dbWelcomeIntro h2{margin:10px 0 0;font-size:clamp(34px,7vw,51px);line-height:1;font-weight:950;letter-spacing:-2px;text-shadow:0 4px 20px #0009}
 #dbWelcomeIntro h2 span{color:#ffe36c;text-shadow:0 0 24px #ffc92888}
 #dbWelcomeIntro .db-welcome-tag{margin:8px 0 10px;color:#d5ffd9;font-size:12px;font-weight:900;letter-spacing:2.5px}
@@ -1649,68 +1629,7 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
     intro.innerHTML=`<div class="db-welcome-card">
       <div class="db-welcome-top">✦ DAILYBASKET EXPRESS · FRESHNESS ON THE MOVE ✦</div>
       <div class="db-cinema-scene" aria-hidden="true">
-        <div class="db-cinema-moon"></div>
-        <div class="db-city"><i style="--h:54%"></i><i style="--h:82%"></i><i style="--h:63%"></i><i style="--h:96%"></i><i style="--h:70%"></i><i style="--h:88%"></i><i style="--h:58%"></i><i style="--h:76%"></i></div>
-        <svg class="db-cinema-art" viewBox="0 0 720 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="dbRoadGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#293c37"/><stop offset="1" stop-color="#101b1b"/></linearGradient>
-            <linearGradient id="dbScootGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff27b"/><stop offset=".38" stop-color="#ffc52e"/><stop offset="1" stop-color="#d66a08"/></linearGradient>
-            <linearGradient id="dbBasketGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8bd77"/><stop offset="1" stop-color="#9a5c2e"/></linearGradient>
-            <radialGradient id="dbHeadlight"><stop stop-color="#fffbd0"/><stop offset="1" stop-color="#ffc84a" stop-opacity="0"/></radialGradient>
-            <filter id="dbBikeShadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
-          </defs>
-          <path d="M0 205 L720 205 L720 330 L0 330Z" fill="url(#dbRoadGrad)"/>
-          <path d="M0 205 L720 205" stroke="#b2e8ba" stroke-opacity=".45" stroke-width="3"/>
-          <path d="M360 212 L360 330" stroke="#ffe8a1" stroke-width="8" stroke-linecap="round" stroke-dasharray="27 28" class="road-dashes" opacity=".85"/>
-          <path d="M35 220 L5 330 M685 220 L715 330" stroke="#b7d7c1" stroke-opacity=".3" stroke-width="4"/>
-          <ellipse cx="375" cy="280" rx="205" ry="22" fill="#000" opacity=".55" filter="url(#dbBikeShadow)"/>
-          <g class="speed-streak"><path d="M55 245h120" stroke="#b8ffc4" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
-          <g class="speed-streak delay"><path d="M95 265h75" stroke="#b8ffc4" stroke-width="2" stroke-linecap="round" opacity=".65"/></g>
-          <g class="bike-group">
-            <g>
-              <circle cx="255" cy="257" r="42" fill="#101719" stroke="#8b9b92" stroke-width="8"/>
-              <circle cx="255" cy="257" r="27" fill="#d8e3dc" stroke="#52615c" stroke-width="5"/>
-              <g class="wheel-spin"><path d="M255 232v50 M230 257h50 M237 239l36 36 M273 239l-36 36" stroke="#687b73" stroke-width="4"/></g>
-              <circle cx="505" cy="257" r="42" fill="#101719" stroke="#8b9b92" stroke-width="8"/>
-              <circle cx="505" cy="257" r="27" fill="#d8e3dc" stroke="#52615c" stroke-width="5"/>
-              <g class="wheel-spin"><path d="M505 232v50 M480 257h50 M487 239l36 36 M523 239l-36 36" stroke="#687b73" stroke-width="4"/></g>
-              <path d="M255 257 Q275 215 326 218 L405 235 Q455 242 505 257" fill="none" stroke="#d6e2dc" stroke-width="8" opacity=".8"/>
-              <path d="M264 251 Q263 219 292 205 L357 203 Q391 205 408 225 L466 236 Q489 240 499 257 L450 267 L421 249 L337 250 L305 271 L269 271Z" fill="url(#dbScootGrad)" stroke="#ffe477" stroke-width="4"/>
-              <path d="M278 245 Q295 224 318 223 L350 224 L340 253 L285 259Z" fill="#fff0a1" opacity=".9"/>
-              <path d="M408 229 L475 229 Q494 232 506 248 L488 253 L425 247Z" fill="#e58b14"/>
-              <path d="M495 225 Q516 222 526 234" stroke="#f6f4d1" stroke-width="8" stroke-linecap="round"/>
-              <ellipse cx="529" cy="236" rx="13" ry="8" fill="#fff5b4"/><circle cx="531" cy="236" r="22" fill="url(#dbHeadlight)"/>
-              <path d="M334 207 L392 207 L404 221 L337 222Z" fill="#263d39" stroke="#a7b9a9" stroke-width="3"/>
-              <path d="M379 206 L365 183 L417 183 L432 208Z" fill="#1b2d2b" stroke="#657c70" stroke-width="4"/>
-              <path d="M373 183 L362 165" stroke="#d5dfd7" stroke-width="7" stroke-linecap="round"/>
-              <path d="M418 183 L439 164" stroke="#d5dfd7" stroke-width="7" stroke-linecap="round"/>
-            </g>
-            <g class="crate-group">
-              <path d="M205 150 L292 150 L284 205 L215 205Z" fill="url(#dbBasketGrad)" stroke="#ffd797" stroke-width="5"/>
-              <path d="M212 164 L286 164 M210 179 L282 179 M215 194 L280 194" stroke="#754322" stroke-width="5" opacity=".85"/>
-              <path d="M216 151 Q216 113 249 113 Q283 113 283 151" fill="none" stroke="#f3d39b" stroke-width="8"/>
-              <path d="M225 148 Q224 128 245 127" fill="none" stroke="#fff0c6" stroke-width="3"/>
-              <path d="M226 151 Q218 130 232 121 Q246 116 253 141Z" fill="#e83d2d" stroke="#ff9c62" stroke-width="3"/>
-              <path d="M246 145 Q250 116 273 125 Q290 139 271 151Z" fill="#ffb52c" stroke="#ffe18a" stroke-width="3"/>
-              <path d="M248 130 Q250 111 261 110" fill="none" stroke="#a6e66b" stroke-width="7" stroke-linecap="round"/>
-              <path d="M266 148 Q267 116 292 125 Q301 145 282 155Z" fill="#63b84b" stroke="#b9ef81" stroke-width="3"/>
-              <path d="M278 128 Q282 111 294 111" fill="none" stroke="#b6ed82" stroke-width="6" stroke-linecap="round"/>
-            </g>
-            <g class="rider-group">
-              <path d="M360 190 Q352 160 371 137 L420 137 Q445 149 444 183 L426 213 L383 211Z" fill="#f2a51e" stroke="#ffd35a" stroke-width="5"/>
-              <path d="M390 150 Q410 140 428 155 L439 188 L411 195 L389 174Z" fill="#263f3a"/>
-              <path d="M376 158 Q352 147 354 126 Q356 96 386 91 Q419 89 430 116 L424 145 L400 158Z" fill="#273a38" stroke="#70847b" stroke-width="5"/>
-              <path d="M359 119 Q360 91 390 88 Q421 87 433 111 L419 119 L391 108 L370 126Z" fill="#f4c52e" stroke="#ffdf72" stroke-width="4"/>
-              <path d="M374 125 Q391 109 417 121 L415 142 Q394 157 374 141Z" fill="#91c4c2" opacity=".85"/>
-              <path d="M402 127 L420 128" stroke="#172927" stroke-width="5" stroke-linecap="round"/>
-              <path d="M385 160 L354 190 L340 205" fill="none" stroke="#e7a36a" stroke-width="13" stroke-linecap="round"/>
-              <path d="M422 162 L450 184 L470 189" fill="none" stroke="#e7a36a" stroke-width="13" stroke-linecap="round"/>
-              <circle cx="340" cy="205" r="8" fill="#e7a36a"/><circle cx="470" cy="189" r="8" fill="#e7a36a"/>
-              <path d="M375 202 L363 226" stroke="#253b36" stroke-width="15" stroke-linecap="round"/>
-              <path d="M411 204 L423 226" stroke="#253b36" stroke-width="15" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
+        <img class="db-cinema-photo" src="https://raw.githubusercontent.com/tdipu4770-hub/DailyBasket/main/Emerald%20Grocery%20Ride%20at%20Dusk.png" alt="" fetchpriority="high" decoding="async">
       </div>
       <h2>Daily<span>Basket</span></h2><div class="db-welcome-tag">FRESH · HEALTHY · HAPPY</div>
       <div class="db-welcome-title">Your Freshness is on the Way!</div>
