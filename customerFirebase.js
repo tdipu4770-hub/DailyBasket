@@ -1,6 +1,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 // Customer ke liye alag Firebase App: Admin ke login ko touch nahi karta.
 const firebaseConfig = {
@@ -13,5 +17,12 @@ const firebaseConfig = {
 };
 
 const customerApp = initializeApp(firebaseConfig, "DailyBasketCustomer");
+
+// Keep a local Firestore cache so products can appear sooner on repeat visits.
+// Multiple tabs are supported; Admin's separate Firebase app is not changed.
 export const customerAuth = getAuth(customerApp);
-export const customerDb = getFirestore(customerApp);
+export const customerDb = initializeFirestore(customerApp, {
+  localCache: persistentLocalCache({
+    tabManager: persistentMultipleTabManager()
+  })
+});
