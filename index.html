@@ -1620,9 +1620,9 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
 
   // Premium cinematic welcome screen; shown once per browser tab session.
   let alreadyWelcomed=false;
-  try{alreadyWelcomed=sessionStorage.getItem("dbWelcomeShown_v1")==="1";}catch(e){}
+  try{alreadyWelcomed=sessionStorage.getItem("dbWelcomeShown_v2")==="1";}catch(e){}
   if(!alreadyWelcomed){
-    try{sessionStorage.setItem("dbWelcomeShown_v1","1");}catch(e){}
+    try{sessionStorage.setItem("dbWelcomeShown_v2","1");}catch(e){}
     const intro=document.createElement("div");
     intro.id="dbWelcomeIntro";
     intro.innerHTML='<div class="db-welcome-card">'+
