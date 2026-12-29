@@ -1555,18 +1555,42 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
 @keyframes dbPanelEnter{from{opacity:.25;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 .db-main.db-content-enter{animation:dbContentEnter .28s ease-out both}
 @keyframes dbContentEnter{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-/* 5) Welcome intro */
-#dbWelcomeIntro{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 35%,#16834a,#064326 72%);color:#fff;opacity:1;transition:opacity .35s ease,visibility .35s ease}
+/* 5) DailyBasket cinematic welcome intro */
+#dbWelcomeIntro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:clamp(14px,3vw,30px);background:radial-gradient(ellipse at 50% 38%,#126b36 0%,#06351e 48%,#02170d 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;font-family:Arial,sans-serif}
+#dbWelcomeIntro:before,#dbWelcomeIntro:after{content:"";position:absolute;width:75vmin;height:75vmin;border:1px solid #8dff8b35;border-radius:50%;box-shadow:0 0 45px #22ff5c16,inset 0 0 45px #22ff5c12;animation:dbOrbit 12s linear infinite;pointer-events:none}
+#dbWelcomeIntro:after{width:95vmin;height:95vmin;animation-direction:reverse;opacity:.55}
 #dbWelcomeIntro.db-welcome-hide{opacity:0;visibility:hidden;pointer-events:none}
-#dbWelcomeIntro .db-welcome-card{text-align:center;animation:dbWelcomePop .65s cubic-bezier(.2,.8,.2,1) both}
-#dbWelcomeIntro .db-welcome-logo{width:104px;height:104px;margin:0 auto 18px;display:grid;place-items:center;border-radius:32px;background:linear-gradient(145deg,#fff,#dfffe6);font-size:57px;box-shadow:0 15px 40px #001d0e70,inset 0 2px 5px #fff;animation:dbWelcomeFloat 2.2s ease-in-out infinite}
-#dbWelcomeIntro h2{font-size:31px;letter-spacing:-1px;font-weight:900}
-#dbWelcomeIntro h2 span{color:#d7ff9b}
-#dbWelcomeIntro p{margin-top:9px;color:#d9f5e2;font-size:13px;letter-spacing:.4px}
-#dbWelcomeIntro .db-welcome-line{height:3px;width:90px;margin:19px auto 0;border-radius:5px;background:linear-gradient(90deg,#9bf0a9,#f1ffd2);animation:dbWelcomeLine 1.4s ease-in-out infinite}
-@keyframes dbWelcomePop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes dbWelcomeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-@keyframes dbWelcomeLine{0%,100%{transform:scaleX(.55);opacity:.55}50%{transform:scaleX(1);opacity:1}}
+#dbWelcomeIntro .db-welcome-card{position:relative;z-index:1;width:min(100%,620px);max-height:94vh;overflow:hidden;text-align:center;padding:clamp(17px,3.5vw,30px) clamp(12px,3vw,25px);border:1px solid #b7ff9a55;border-radius:28px;background:linear-gradient(155deg,#0c4829eF,#032315f5 72%);box-shadow:0 22px 75px #0009,inset 0 1px 0 #ffffff35;animation:dbWelcomePop .8s cubic-bezier(.2,.8,.2,1) both}
+#dbWelcomeIntro .db-welcome-top{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #7fff8b77;border-radius:30px;background:#0a6b35aa;color:#eaffd9;font-size:10px;font-weight:800;letter-spacing:1.5px;box-shadow:0 0 22px #2cff6240}
+#dbWelcomeIntro .db-welcome-basket{position:relative;width:clamp(104px,21vw,142px);height:clamp(94px,18vw,125px);margin:17px auto 10px;display:grid;place-items:center;font-size:clamp(65px,13vw,88px);filter:drop-shadow(0 12px 12px #0009);animation:dbBasketFloat 2.6s ease-in-out infinite}
+#dbWelcomeIntro .db-welcome-basket:before{content:"";position:absolute;inset:12px 17px 5px;border:5px solid #9bff54;border-top:0;border-radius:12px 12px 27px 27px;transform:perspective(90px) rotateX(-7deg);box-shadow:0 0 24px #65ff43aa,inset 0 -10px 20px #0a5b2c}
+#dbWelcomeIntro .db-welcome-fruit{position:absolute;font-size:clamp(19px,4vw,28px);filter:drop-shadow(0 4px 5px #0008);animation:dbFruitFloat 2.8s ease-in-out infinite}
+#dbWelcomeIntro .db-fruit-a{left:3%;top:4%}#dbWelcomeIntro .db-fruit-b{right:3%;top:0;animation-delay:.5s}#dbWelcomeIntro .db-fruit-c{left:8%;bottom:5%;animation-delay:.9s}#dbWelcomeIntro .db-fruit-d{right:8%;bottom:3%;animation-delay:1.2s}
+#dbWelcomeIntro h2{font-size:clamp(32px,7vw,49px);line-height:1.05;font-weight:950;letter-spacing:-2px;text-shadow:0 4px 18px #0008}
+#dbWelcomeIntro h2 span{color:#ffe45b;text-shadow:0 0 24px #ffc92866}
+#dbWelcomeIntro .db-welcome-tag{margin:9px 0 17px;color:#d5ffd9;font-size:clamp(11px,2.4vw,14px);font-weight:800;letter-spacing:2px}
+#dbWelcomeIntro .db-welcome-title{font-family:Georgia,serif;font-style:italic;font-size:clamp(25px,5.7vw,39px);font-weight:700;color:#fff3c4;text-shadow:0 3px 15px #0008}
+#dbWelcomeIntro .db-welcome-sub{margin:8px auto 17px;color:#e4f7e7;font-size:clamp(12px,2.6vw,15px);line-height:1.5}
+#dbWelcomeIntro .db-welcome-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 18px}
+#dbWelcomeIntro .db-benefit{padding:9px 3px;border-right:1px solid #b7ff9a2b;color:#eaffdf;font-size:clamp(9px,2vw,12px);font-weight:700;line-height:1.35}
+#dbWelcomeIntro .db-benefit:last-child{border:0}
+#dbWelcomeIntro .db-benefit b{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 6px;border:1px solid #8dff79;border-radius:50%;background:#0a6333;box-shadow:0 0 17px #50ff5b55;font-size:19px}
+#dbWelcomeIntro .db-welcome-progress{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #a5ff69;border-radius:40px;background:#031b10;box-shadow:0 0 20px #65ff4333}
+#dbWelcomeIntro .db-welcome-progress span{font-size:11px;color:#eaffdf;font-weight:700;white-space:nowrap}
+#dbWelcomeIntro .db-progress-track{height:9px;flex:1;overflow:hidden;border-radius:20px;background:#16462a}
+#dbWelcomeIntro .db-progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#69ff54,#eaff80);box-shadow:0 0 15px #aaff62;animation:dbProgressFill 3.5s linear forwards}
+#dbWelcomeIntro .db-progress-percent{color:#eaff75!important;font-size:13px!important}
+#dbWelcomeIntro .db-welcome-cta{margin:17px auto 0;padding:12px 24px;border:1px solid #b7ff7c;border-radius:40px;background:linear-gradient(180deg,#1dc45a,#08702e);box-shadow:0 7px 0 #03451f,0 0 25px #49ff5a55,inset 0 1px 0 #ffffff77;color:white;font-size:clamp(13px,3vw,16px);font-weight:900;letter-spacing:.2px;cursor:pointer;animation:dbCtaGlow 1.8s ease-in-out infinite}
+#dbWelcomeIntro .db-welcome-cta:active{transform:translateY(4px);box-shadow:0 3px 0 #03451f}
+#dbWelcomeIntro .db-welcome-foot{margin-top:13px;color:#bde7c5;font-size:10px;letter-spacing:1px}
+@keyframes dbWelcomePop{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dbBasketFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes dbFruitFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(10deg)}}
+@keyframes dbOrbit{to{transform:rotate(360deg)}}
+@keyframes dbProgressFill{to{width:100%}}
+@keyframes dbCtaGlow{0%,100%{filter:brightness(1);box-shadow:0 7px 0 #03451f,0 0 18px #49ff5a44}50%{filter:brightness(1.18);box-shadow:0 7px 0 #03451f,0 0 30px #49ff5aaa}}
+@media(max-height:650px){#dbWelcomeIntro .db-welcome-card{padding:12px;max-height:96vh}#dbWelcomeIntro .db-welcome-basket{margin:7px auto;height:75px;font-size:60px}#dbWelcomeIntro .db-welcome-benefits{margin:8px 0}#dbWelcomeIntro .db-welcome-sub{margin:5px auto 8px}#dbWelcomeIntro .db-welcome-cta{margin-top:10px;padding:9px 20px}}
+@media(prefers-reduced-motion:reduce){#dbWelcomeIntro:before,#dbWelcomeIntro:after,#dbWelcomeIntro .db-welcome-card,#dbWelcomeIntro .db-welcome-basket,#dbWelcomeIntro .db-welcome-fruit,#dbWelcomeIntro .db-progress-fill,#dbWelcomeIntro .db-welcome-cta{animation:none!important}#dbWelcomeIntro .db-progress-fill{width:100%}}
 @media(prefers-reduced-motion:reduce){.db-shimmer:after,.db-cart-empty>div:first-child,.db-cart-empty:before,.db-cart-empty:after,.db-track-head:after,.db-track-pin,#dbWelcomeIntro .db-welcome-card,#dbWelcomeIntro .db-welcome-logo,#dbWelcomeIntro .db-welcome-line{animation:none!important}#accountPanel.db-panel-enter,#cartPanel.db-panel-enter,#ordersPanel.db-panel-enter,#complaintPanel.db-panel-enter,#searchPanel.db-panel-enter,.db-main.db-content-enter{animation:none!important}}
 </style>
 <script id="dailybasket-five-premium-animations-js">
@@ -1594,20 +1618,29 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
   });
   panelIds.forEach(id=>{const panel=document.getElementById(id);if(panel)observer.observe(panel,{attributes:true,attributeFilter:["style"]})});
 
-  // Small welcome intro once per browser tab session; the customer can dismiss it.
+  // Premium cinematic welcome screen; shown once per browser tab session.
   let alreadyWelcomed=false;
   try{alreadyWelcomed=sessionStorage.getItem("dbWelcomeShown_v1")==="1";}catch(e){}
   if(!alreadyWelcomed){
     try{sessionStorage.setItem("dbWelcomeShown_v1","1");}catch(e){}
     const intro=document.createElement("div");
     intro.id="dbWelcomeIntro";
-    intro.innerHTML='<div class="db-welcome-card"><div class="db-welcome-logo" aria-hidden="true">🧺</div><h2>Daily<span>Basket</span></h2><p>FRESHNESS AT YOUR DOORSTEP</p><div class="db-welcome-line"></div></div>';
-    intro.setAttribute("role","status");
+    intro.innerHTML='<div class="db-welcome-card">'+
+      '<div class="db-welcome-top">✦ FRESHNESS AT YOUR DOORSTEP ✦</div>'+
+      '<div class="db-welcome-basket" aria-hidden="true">🧺<i class="db-welcome-fruit db-fruit-a">🍅</i><i class="db-welcome-fruit db-fruit-b">🥕</i><i class="db-welcome-fruit db-fruit-c">🥬</i><i class="db-welcome-fruit db-fruit-d">🍎</i></div>'+
+      '<h2>Daily<span>Basket</span></h2><div class="db-welcome-tag">FRESH · HEALTHY · HAPPY</div>'+
+      '<div class="db-welcome-title">Welcome to DailyBasket</div>'+
+      '<div class="db-welcome-sub">Fresh groceries, seedha aapke doorstep tak!</div>'+
+      '<div class="db-welcome-benefits"><div class="db-benefit"><b>🌿</b>Fresh<br>Products</div><div class="db-benefit"><b>🛵</b>Fast<br>Delivery</div><div class="db-benefit"><b>🛡️</b>Safe &<br>Secure</div><div class="db-benefit"><b>🤝</b>Best<br>Service</div></div>'+
+      '<div class="db-welcome-progress"><span>🛒</span><div class="db-progress-track"><div class="db-progress-fill"></div></div><span class="db-progress-percent">100%</span></div>'+
+      '<button type="button" class="db-welcome-cta">✨ Let’s Start Shopping! ✨</button>'+
+      '<div class="db-welcome-foot">SHOP SMART · LIVE HEALTHY</div></div>';
+    intro.setAttribute("role","dialog");
     intro.setAttribute("aria-label","Welcome to DailyBasket");
     document.body.appendChild(intro);
-    const hide=()=>{intro.classList.add("db-welcome-hide");setTimeout(()=>intro.remove(),420)};
-    intro.addEventListener("click",hide,{once:true});
-    setTimeout(hide,2200);
+    const hide=()=>{if(!intro.isConnected)return;intro.classList.add("db-welcome-hide");setTimeout(()=>intro.remove(),580)};
+    intro.querySelector(".db-welcome-cta").addEventListener("click",hide);
+    setTimeout(hide,3900);
   }
 
   // Animate the shop content when returning from a full-screen customer panel.
