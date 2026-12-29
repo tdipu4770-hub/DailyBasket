@@ -1252,103 +1252,6 @@ body .db-main .db-product-search-box:focus-within>span{
 
 \n<style id="dailybasket-order-history">\n.db-order-tabs{display:grid;grid-template-columns:1fr;gap:9px;margin:18px 0 16px;padding:5px;background:#edf4ed;border-radius:15px}.db-order-tabs button{min-width:0;border:1px solid transparent;border-radius:11px;padding:12px 8px;background:transparent;color:#607064;font-size:13px;font-weight:800;box-shadow:none;text-shadow:none}.db-order-tabs button.active{background:linear-gradient(145deg,#168c49,#08713b);color:#fff;box-shadow:0 4px 0 #075b32,0 7px 13px #08713b22}.db-order-empty{display:grid;justify-items:center;gap:7px;padding:30px 16px;margin-top:12px;border:1px dashed #cbdccb;border-radius:17px;background:#fbfdfb;text-align:center;color:#657568}.db-order-empty div{font-size:32px}.db-order-empty b{font-size:15px;color:#21432b}.db-order-empty span{font-size:12px;line-height:1.5}\n@media(max-width:380px){.db-order-tabs button{font-size:12px;padding:11px 5px}}\n</style>\n
 
-<style id="dailybasket-five-premium-animations">
-/* 1) Product loading shimmer */
-.db-loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
-.db-loading-card{padding:11px;border:1px solid #e8eee7;border-radius:18px;background:#fff;box-shadow:0 5px 18px #233a2410;overflow:hidden}
-.db-shimmer{position:relative;overflow:hidden;background:#e9f0e9;border-radius:11px}
-.db-shimmer:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent,#fff9,transparent);animation:dbShimmer 1.25s infinite}
-.db-loading-photo{height:132px;border-radius:14px;margin-bottom:11px}
-.db-loading-line{height:11px;margin:9px 0;width:78%}.db-loading-line.short{width:43%}
-.db-loading-button{height:37px;margin-top:12px;border-radius:11px}
-@keyframes dbShimmer{to{transform:translateX(100%)}}
-@media(min-width:650px){.db-loading-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* 2) Animated empty cart */
-.db-cart-empty{position:relative;overflow:hidden;isolation:isolate}
-.db-cart-empty>div:first-child{display:inline-grid;place-items:center;width:92px;height:92px;border-radius:30px;background:linear-gradient(145deg,#eaffed,#c9f0d1);font-size:49px;box-shadow:7px 9px 18px #176d3c20,inset 0 2px 5px #fff;animation:dbEmptyBasket 2s ease-in-out infinite}
-.db-cart-empty:before,.db-cart-empty:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#8bd99e;opacity:.65;animation:dbEmptyFloat 3s ease-in-out infinite}
-.db-cart-empty:before{top:23%;left:19%}.db-cart-empty:after{top:33%;right:17%;animation-delay:.8s}
-@keyframes dbEmptyBasket{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-@keyframes dbEmptyFloat{0%,100%{transform:translateY(5px) scale(.7);opacity:.25}50%{transform:translateY(-13px) scale(1.2);opacity:.9}}
-/* 3) Animated delivery journey */
-.db-live-track{position:relative}
-.db-track-head{position:relative}
-.db-track-head:after{content:"🚚";position:absolute;left:0;bottom:-13px;font-size:19px;filter:drop-shadow(0 3px 2px #176d3c30);animation:dbDeliveryRide 4.2s ease-in-out infinite}
-@keyframes dbDeliveryRide{0%{left:0;transform:translateX(0) scaleX(1)}45%{left:calc(100% - 25px);transform:translateX(0) scaleX(1)}50%{left:calc(100% - 25px);transform:scaleX(-1)}95%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
-.db-track-pin{animation:dbTrackPin 2s ease-in-out infinite}
-@keyframes dbTrackPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);box-shadow:0 0 0 7px #16834a12}}
-/* 4) Smooth panel/page transitions */
-#accountPanel.db-panel-enter,#cartPanel.db-panel-enter,#ordersPanel.db-panel-enter,#complaintPanel.db-panel-enter,#searchPanel.db-panel-enter{animation:dbPanelEnter .32s cubic-bezier(.2,.75,.25,1) both}
-@keyframes dbPanelEnter{from{opacity:.25;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-.db-main.db-content-enter{animation:dbContentEnter .28s ease-out both}
-@keyframes dbContentEnter{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-/* 5) Welcome intro */
-#dbWelcomeIntro{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 35%,#16834a,#064326 72%);color:#fff;opacity:1;transition:opacity .35s ease,visibility .35s ease}
-#dbWelcomeIntro.db-welcome-hide{opacity:0;visibility:hidden;pointer-events:none}
-#dbWelcomeIntro .db-welcome-card{text-align:center;animation:dbWelcomePop .65s cubic-bezier(.2,.8,.2,1) both}
-#dbWelcomeIntro .db-welcome-logo{width:104px;height:104px;margin:0 auto 18px;display:grid;place-items:center;border-radius:32px;background:linear-gradient(145deg,#fff,#dfffe6);font-size:57px;box-shadow:0 15px 40px #001d0e70,inset 0 2px 5px #fff;animation:dbWelcomeFloat 2.2s ease-in-out infinite}
-#dbWelcomeIntro h2{font-size:31px;letter-spacing:-1px;font-weight:900}
-#dbWelcomeIntro h2 span{color:#d7ff9b}
-#dbWelcomeIntro p{margin-top:9px;color:#d9f5e2;font-size:13px;letter-spacing:.4px}
-#dbWelcomeIntro .db-welcome-line{height:3px;width:90px;margin:19px auto 0;border-radius:5px;background:linear-gradient(90deg,#9bf0a9,#f1ffd2);animation:dbWelcomeLine 1.4s ease-in-out infinite}
-@keyframes dbWelcomePop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes dbWelcomeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-@keyframes dbWelcomeLine{0%,100%{transform:scaleX(.55);opacity:.55}50%{transform:scaleX(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.db-shimmer:after,.db-cart-empty>div:first-child,.db-cart-empty:before,.db-cart-empty:after,.db-track-head:after,.db-track-pin,#dbWelcomeIntro .db-welcome-card,#dbWelcomeIntro .db-welcome-logo,#dbWelcomeIntro .db-welcome-line{animation:none!important}#accountPanel.db-panel-enter,#cartPanel.db-panel-enter,#ordersPanel.db-panel-enter,#complaintPanel.db-panel-enter,#searchPanel.db-panel-enter,.db-main.db-content-enter{animation:none!important}}
-</style>
-<script id="dailybasket-five-premium-animations-js">
-(function(){
-  // Replace only the initial loading placeholder; live product rendering remains unchanged.
-  const productArea=document.getElementById("productArea");
-  if(productArea && /Loading Products/i.test(productArea.textContent||"")){
-    productArea.innerHTML='<div class="db-loading-grid" role="status" aria-label="Loading products">'+Array.from({length:4},()=>'<div class="db-loading-card"><div class="db-shimmer db-loading-photo"></div><div class="db-shimmer db-loading-line"></div><div class="db-shimmer db-loading-line short"></div><div class="db-shimmer db-loading-button"></div></div>').join("")+'</div>';
-  }
-
-  // Animate panels whenever the existing app opens them; no navigation logic is replaced.
-  const panelIds=["accountPanel","cartPanel","ordersPanel","complaintPanel","searchPanel"];
-  const animatePanel=(panel)=>{
-    if(!panel || panel.style.display!=="block")return;
-    panel.classList.remove("db-panel-enter");
-    void panel.offsetWidth;
-    panel.classList.add("db-panel-enter");
-    clearTimeout(panel._dbPanelAnimationTimer);
-    panel._dbPanelAnimationTimer=setTimeout(()=>panel.classList.remove("db-panel-enter"),420);
-  };
-  const observer=new MutationObserver(records=>{
-    for(const record of records){
-      if(record.type==="attributes" && record.attributeName==="style")animatePanel(record.target);
-    }
-  });
-  panelIds.forEach(id=>{const panel=document.getElementById(id);if(panel)observer.observe(panel,{attributes:true,attributeFilter:["style"]})});
-
-  // Small welcome intro once per browser tab session; the customer can dismiss it.
-  let alreadyWelcomed=false;
-  try{alreadyWelcomed=sessionStorage.getItem("dbWelcomeShown_v1")==="1";}catch(e){}
-  if(!alreadyWelcomed){
-    try{sessionStorage.setItem("dbWelcomeShown_v1","1");}catch(e){}
-    const intro=document.createElement("div");
-    intro.id="dbWelcomeIntro";
-    intro.innerHTML='<div class="db-welcome-card"><div class="db-welcome-logo" aria-hidden="true">🧺</div><h2>Daily<span>Basket</span></h2><p>FRESHNESS AT YOUR DOORSTEP</p><div class="db-welcome-line"></div></div>';
-    intro.setAttribute("role","status");
-    intro.setAttribute("aria-label","Welcome to DailyBasket");
-    document.body.appendChild(intro);
-    const hide=()=>{intro.classList.add("db-welcome-hide");setTimeout(()=>intro.remove(),420)};
-    intro.addEventListener("click",hide,{once:true});
-    setTimeout(hide,2200);
-  }
-
-  // Animate the shop content when returning from a full-screen customer panel.
-  document.querySelectorAll('nav button[onclick*="goProducts"]').forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const main=document.querySelector(".db-main")||document.querySelector("main");
-      if(!main)return;
-      main.classList.remove("db-content-enter");void main.offsetWidth;main.classList.add("db-content-enter");
-      setTimeout(()=>main.classList.remove("db-content-enter"),350);
-    });
-  });
-})();
-</script>
-
 </body></html>`;
  const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="DailyBasket-Invoice-"+String(orderId).replace(/[^a-z0-9_-]/gi,"")+".html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -1622,4 +1525,100 @@ body .db-main section.categorySection>.categoryGrid>.categoryCard>b{
 #ordersPanel .db-order-tabs #dbOrderHistoryTab.active{background:linear-gradient(135deg,#168c49 0%,#075f32 100%)!important;color:#fff!important}
 @media(max-width:380px){#ordersPanel .db-order-tabs #dbOrderHistoryTab{min-width:142px!important;padding:11px 14px!important;font-size:12px!important}}
 </style>
+<style id="dailybasket-five-premium-animations">
+/* 1) Product loading shimmer */
+.db-loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.db-loading-card{padding:11px;border:1px solid #e8eee7;border-radius:18px;background:#fff;box-shadow:0 5px 18px #233a2410;overflow:hidden}
+.db-shimmer{position:relative;overflow:hidden;background:#e9f0e9;border-radius:11px}
+.db-shimmer:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent,#fff9,transparent);animation:dbShimmer 1.25s infinite}
+.db-loading-photo{height:132px;border-radius:14px;margin-bottom:11px}
+.db-loading-line{height:11px;margin:9px 0;width:78%}.db-loading-line.short{width:43%}
+.db-loading-button{height:37px;margin-top:12px;border-radius:11px}
+@keyframes dbShimmer{to{transform:translateX(100%)}}
+@media(min-width:650px){.db-loading-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 2) Animated empty cart */
+.db-cart-empty{position:relative;overflow:hidden;isolation:isolate}
+.db-cart-empty>div:first-child{display:inline-grid;place-items:center;width:92px;height:92px;border-radius:30px;background:linear-gradient(145deg,#eaffed,#c9f0d1);font-size:49px;box-shadow:7px 9px 18px #176d3c20,inset 0 2px 5px #fff;animation:dbEmptyBasket 2s ease-in-out infinite}
+.db-cart-empty:before,.db-cart-empty:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#8bd99e;opacity:.65;animation:dbEmptyFloat 3s ease-in-out infinite}
+.db-cart-empty:before{top:23%;left:19%}.db-cart-empty:after{top:33%;right:17%;animation-delay:.8s}
+@keyframes dbEmptyBasket{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes dbEmptyFloat{0%,100%{transform:translateY(5px) scale(.7);opacity:.25}50%{transform:translateY(-13px) scale(1.2);opacity:.9}}
+/* 3) Animated delivery journey */
+.db-live-track{position:relative}
+.db-track-head{position:relative}
+.db-track-head:after{content:"🚚";position:absolute;left:0;bottom:-13px;font-size:19px;filter:drop-shadow(0 3px 2px #176d3c30);animation:dbDeliveryRide 4.2s ease-in-out infinite}
+@keyframes dbDeliveryRide{0%{left:0;transform:translateX(0) scaleX(1)}45%{left:calc(100% - 25px);transform:translateX(0) scaleX(1)}50%{left:calc(100% - 25px);transform:scaleX(-1)}95%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+.db-track-pin{animation:dbTrackPin 2s ease-in-out infinite}
+@keyframes dbTrackPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);box-shadow:0 0 0 7px #16834a12}}
+/* 4) Smooth panel/page transitions */
+#accountPanel.db-panel-enter,#cartPanel.db-panel-enter,#ordersPanel.db-panel-enter,#complaintPanel.db-panel-enter,#searchPanel.db-panel-enter{animation:dbPanelEnter .32s cubic-bezier(.2,.75,.25,1) both}
+@keyframes dbPanelEnter{from{opacity:.25;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.db-main.db-content-enter{animation:dbContentEnter .28s ease-out both}
+@keyframes dbContentEnter{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+/* 5) Welcome intro */
+#dbWelcomeIntro{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 35%,#16834a,#064326 72%);color:#fff;opacity:1;transition:opacity .35s ease,visibility .35s ease}
+#dbWelcomeIntro.db-welcome-hide{opacity:0;visibility:hidden;pointer-events:none}
+#dbWelcomeIntro .db-welcome-card{text-align:center;animation:dbWelcomePop .65s cubic-bezier(.2,.8,.2,1) both}
+#dbWelcomeIntro .db-welcome-logo{width:104px;height:104px;margin:0 auto 18px;display:grid;place-items:center;border-radius:32px;background:linear-gradient(145deg,#fff,#dfffe6);font-size:57px;box-shadow:0 15px 40px #001d0e70,inset 0 2px 5px #fff;animation:dbWelcomeFloat 2.2s ease-in-out infinite}
+#dbWelcomeIntro h2{font-size:31px;letter-spacing:-1px;font-weight:900}
+#dbWelcomeIntro h2 span{color:#d7ff9b}
+#dbWelcomeIntro p{margin-top:9px;color:#d9f5e2;font-size:13px;letter-spacing:.4px}
+#dbWelcomeIntro .db-welcome-line{height:3px;width:90px;margin:19px auto 0;border-radius:5px;background:linear-gradient(90deg,#9bf0a9,#f1ffd2);animation:dbWelcomeLine 1.4s ease-in-out infinite}
+@keyframes dbWelcomePop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dbWelcomeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes dbWelcomeLine{0%,100%{transform:scaleX(.55);opacity:.55}50%{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.db-shimmer:after,.db-cart-empty>div:first-child,.db-cart-empty:before,.db-cart-empty:after,.db-track-head:after,.db-track-pin,#dbWelcomeIntro .db-welcome-card,#dbWelcomeIntro .db-welcome-logo,#dbWelcomeIntro .db-welcome-line{animation:none!important}#accountPanel.db-panel-enter,#cartPanel.db-panel-enter,#ordersPanel.db-panel-enter,#complaintPanel.db-panel-enter,#searchPanel.db-panel-enter,.db-main.db-content-enter{animation:none!important}}
+</style>
+<script id="dailybasket-five-premium-animations-js">
+(function(){
+  // Replace only the initial loading placeholder; live product rendering remains unchanged.
+  const productArea=document.getElementById("productArea");
+  if(productArea && /Loading Products/i.test(productArea.textContent||"")){
+    productArea.innerHTML='<div class="db-loading-grid" role="status" aria-label="Loading products">'+Array.from({length:4},()=>'<div class="db-loading-card"><div class="db-shimmer db-loading-photo"></div><div class="db-shimmer db-loading-line"></div><div class="db-shimmer db-loading-line short"></div><div class="db-shimmer db-loading-button"></div></div>').join("")+'</div>';
+  }
+
+  // Animate panels whenever the existing app opens them; no navigation logic is replaced.
+  const panelIds=["accountPanel","cartPanel","ordersPanel","complaintPanel","searchPanel"];
+  const animatePanel=(panel)=>{
+    if(!panel || panel.style.display!=="block")return;
+    panel.classList.remove("db-panel-enter");
+    void panel.offsetWidth;
+    panel.classList.add("db-panel-enter");
+    clearTimeout(panel._dbPanelAnimationTimer);
+    panel._dbPanelAnimationTimer=setTimeout(()=>panel.classList.remove("db-panel-enter"),420);
+  };
+  const observer=new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==="attributes" && record.attributeName==="style")animatePanel(record.target);
+    }
+  });
+  panelIds.forEach(id=>{const panel=document.getElementById(id);if(panel)observer.observe(panel,{attributes:true,attributeFilter:["style"]})});
+
+  // Small welcome intro once per browser tab session; the customer can dismiss it.
+  let alreadyWelcomed=false;
+  try{alreadyWelcomed=sessionStorage.getItem("dbWelcomeShown_v1")==="1";}catch(e){}
+  if(!alreadyWelcomed){
+    try{sessionStorage.setItem("dbWelcomeShown_v1","1");}catch(e){}
+    const intro=document.createElement("div");
+    intro.id="dbWelcomeIntro";
+    intro.innerHTML='<div class="db-welcome-card"><div class="db-welcome-logo" aria-hidden="true">🧺</div><h2>Daily<span>Basket</span></h2><p>FRESHNESS AT YOUR DOORSTEP</p><div class="db-welcome-line"></div></div>';
+    intro.setAttribute("role","status");
+    intro.setAttribute("aria-label","Welcome to DailyBasket");
+    document.body.appendChild(intro);
+    const hide=()=>{intro.classList.add("db-welcome-hide");setTimeout(()=>intro.remove(),420)};
+    intro.addEventListener("click",hide,{once:true});
+    setTimeout(hide,2200);
+  }
+
+  // Animate the shop content when returning from a full-screen customer panel.
+  document.querySelectorAll('nav button[onclick*="goProducts"]').forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const main=document.querySelector(".db-main")||document.querySelector("main");
+      if(!main)return;
+      main.classList.remove("db-content-enter");void main.offsetWidth;main.classList.add("db-content-enter");
+      setTimeout(()=>main.classList.remove("db-content-enter"),350);
+    });
+  });
+})();
+</script>
 </body></html>
