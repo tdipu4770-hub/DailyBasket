@@ -1346,7 +1346,7 @@ document.getElementById("customerComplaintSend").addEventListener("click",async(
 <script type="module">
 import {customerAuth as auth,customerDb as db} from "./customerFirebase.js";
 import {signInAnonymously,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {collection,doc,getDoc,setDoc,updateDoc,addDoc,getDocs,query,where,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {collection,doc,getDoc,setDoc,updateDoc,addDoc,getDocs,query,where,serverTimestamp,onSnapshot,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 window.auth=auth;window.db=db;window.collection=collection;window.doc=doc;window.getDoc=getDoc;window.updateDoc=updateDoc;window.addDoc=addDoc;window.getDocs=getDocs;window.query=query;window.where=where;window.serverTimestamp=serverTimestamp;window.onSnapshot=onSnapshot;let persistenceError=null;try{await setPersistence(auth,browserLocalPersistence)}catch(e){persistenceError=e}let authStateResolve;const authStateReady=new Promise(resolve=>{authStateResolve=resolve});let authStateResolved=false;onAuthStateChanged(auth,user=>{if(!authStateResolved){authStateResolved=true;authStateResolve(user)}});window.ensureCustomerAuth=async()=>{if(auth.currentUser)return auth.currentUser;let user=await authStateReady;if(user)return user;const credential=await signInAnonymously(auth);return credential.user};
 let currentProfileRef=null;let customerProfileLocked=false;let customerProfileEditing=false;const message=document.getElementById("accountMessage"),profileArea=document.getElementById("profileArea");
 function showMessage(t,err=true){message.style.color=err?"#a33":"#176d3c";message.textContent=t}
@@ -1361,9 +1361,26 @@ window.editProfile=editProfile;
 async function loadAllowedPincodes(){const select=document.getElementById("profilePincode");if(!select)return;try{const oldValue=select.value;const s=await getDoc(doc(db,"Settings","deliveryPincodes"));allowedPincodes=s.exists()&&Array.isArray(s.data().codes)?s.data().codes.map(x=>String(x).trim()).filter(x=>/^\d{6}$/.test(x)):[];select.innerHTML='<option value="">Pincode select karein</option>'+allowedPincodes.map(p=>'<option value="'+escapeAttr(p)+'">'+escapeHtml(p)+'</option>').join("");select.value=allowedPincodes.includes(oldValue)?oldValue:""}catch(e){allowedPincodes=[];select.innerHTML='<option value="">Pincode load nahi hua</option>';console.warn("Pincode list load failed:",e.message||e.code)}}
 window.loadAllowedPincodes=loadAllowedPincodes;
 let customerPincodeUnsubscribe=null;
+let visitorTrackedForUid=null;
+async function trackVisitor(user){
+ if(!user||visitorTrackedForUid===user.uid)return;
+ visitorTrackedForUid=user.uid;
+ const visitorRef=doc(db,"Users",user.uid);
+ try{
+  const snap=await getDoc(visitorRef);
+  const data=snap.exists()?snap.data():{};
+  if(!snap.exists()){
+   await setDoc(visitorRef,{phone:"",role:"customer",blocked:false,name:"",address:"",pincode:"",visitorFirstSeenAt:serverTimestamp(),visitorLastSeenAt:serverTimestamp(),visitorVisits:1});
+  }else{
+   const changes={visitorLastSeenAt:serverTimestamp(),visitorVisits:increment(1)};
+   if(!data.visitorFirstSeenAt)changes.visitorFirstSeenAt=serverTimestamp();
+   await updateDoc(visitorRef,changes);
+  }
+ }catch(e){visitorTrackedForUid=null;console.warn("Visitor tracking failed:",e.message||e.code)}
+}
 onAuthStateChanged(auth,async user=>{
  if(!user)return;
- try{await window.loadAllowedPincodes();if(!customerPincodeUnsubscribe)customerPincodeUnsubscribe=onSnapshot(doc(db,"Settings","deliveryPincodes"),()=>window.loadAllowedPincodes(),e=>console.warn("Pincode live update failed:",e.message||e.code));await loadProfile(user)}
+ try{await trackVisitor(user);await window.loadAllowedPincodes();if(!customerPincodeUnsubscribe)customerPincodeUnsubscribe=onSnapshot(doc(db,"Settings","deliveryPincodes"),()=>window.loadAllowedPincodes(),e=>console.warn("Pincode live update failed:",e.message||e.code));await loadProfile(user)}
  catch(e){showMessage("Account details load nahi hui: "+(e.message||e.code))}
 });
 try{const existingCustomer=await authStateReady;if(!existingCustomer)await signInAnonymously(auth);if(persistenceError)showMessage("Login save nahi ho paya: "+(persistenceError.message||persistenceError.code)+". Chrome site storage check karein.")}catch(e){showMessage("Customer login save nahi hua: "+(e.message||e.code)+". Firebase mein Anonymous sign-in enable hona chahiye.");}
